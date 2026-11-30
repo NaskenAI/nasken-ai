@@ -1,3 +1,4 @@
+import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import {
   HeartPulse,
@@ -30,7 +31,7 @@ const techPillars = [
     icon: Cpu,
     title: "Production-grade ML",
     description:
-      "Large-scale machine learning and data engineering, the same stack used at leading global tech companies.",
+      "Machine learning and data engineering practices suited to systems that run in production.",
   },
   {
     icon: Sparkles,
@@ -42,7 +43,7 @@ const techPillars = [
     icon: Lock,
     title: "Secure by design",
     description:
-      "Consent capture, audit logging, and data minimisation built in from the first commit rather than added later.",
+      "Consent capture, audit logging and data minimisation built in from the start.",
   },
   {
     icon: Layers,
@@ -54,13 +55,13 @@ const techPillars = [
     icon: Eye,
     title: "Explainable AI",
     description:
-      "Models that surface why, not just what — supporting clinical trust and adoption.",
+      "Models that show the basis for their outputs, so clinicians can review them.",
   },
   {
     icon: Zap,
     title: "Low-latency inference",
     description:
-      "Optimised pipelines that fit into real clinical workflows, from bedside to home.",
+      "Inference pipelines designed to fit into clinical workflows in hospital and home settings.",
   },
 ];
 
@@ -78,9 +79,9 @@ export default function AboutPage() {
         eyebrow="About Nasken"
         title={
           <>
-            A healthcare-AI company built for{" "}
-            <span className="italic text-teal-600">hospitals, clinics,</span>{" "}
-            and the patients they serve.
+            An AI and software engineering company, building{" "}
+            <span className="italic text-teal-600">healthcare products</span>{" "}
+            of its own.
           </>
         }
       />
@@ -95,18 +96,16 @@ export default function AboutPage() {
                   Our story
                 </p>
                 <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
-                  Born from a simple idea — that good clinical care should
-                  scale.
+                  Company overview.
                 </h2>
               </div>
             </div>
             <div className="lg:col-span-7 lg:col-start-6 space-y-5 text-lg text-ink-600 leading-relaxed">
               <p>
                 <strong className="text-ink font-medium">Nasken AI</strong> is
-                a healthcare-AI startup developing intelligent platforms for
-                hospitals, clinics, and home-care environments. Our team is
-                based in Karnataka, India, where we run engineering, research,
-                and academic collaboration operations.
+                an AI and software engineering company. We take on consulting
+                and contract engineering projects, and we build healthcare
+                products of our own.
               </p>
               <p>
                 We&apos;re building two things: remote patient monitoring for
@@ -136,29 +135,36 @@ export default function AboutPage() {
               <p className="text-xs uppercase tracking-widest text-teal-700 font-semibold mb-5">
                 Our vision
               </p>
-              <blockquote className="font-display text-3xl md:text-4xl lg:text-5xl font-medium text-ink leading-[1.15] tracking-tight text-balance">
-                <span className="text-teal-600">&ldquo;</span>To modernise
-                healthcare delivery by making intelligent, data-driven care
-                accessible across both hospital and home settings — reducing
-                preventable complications and improving patient recovery.
-                <span className="text-teal-600">&rdquo;</span>
-              </blockquote>
+              <p className="font-display text-2xl md:text-3xl font-medium text-ink leading-[1.25] tracking-tight text-balance">
+                To make data-driven care practical in both hospital and home
+                settings, and to help reduce preventable complications after
+                discharge.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* What we offer */}
+      {/* Our products */}
       <section className="py-16 md:py-20 bg-ink-50/40 border-y border-ink-100">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="max-w-2xl mb-12">
             <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
-              What we offer
+              Our products
             </p>
             <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
-              Two things, in{" "}
+              Products in{" "}
               <span className="italic text-teal-600">development.</span>
             </h2>
+            <p className="mt-5 text-base text-ink-500 leading-relaxed">
+              Looking for engineering help instead?{" "}
+              <Link
+                href="/services"
+                className="text-teal-600 hover:text-teal-700 font-medium underline underline-offset-2"
+              >
+                See our services
+              </Link>
+            </p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -185,8 +191,8 @@ export default function AboutPage() {
               Technology &amp; approach
             </p>
             <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
-              Engineering principles that make clinical AI{" "}
-              <span className="italic text-teal-600">trustworthy.</span>
+              How we build clinical{" "}
+              <span className="italic text-teal-600">software.</span>
             </h2>
           </div>
 

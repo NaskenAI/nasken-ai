@@ -5,6 +5,7 @@ export const dynamic = "force-dynamic";
 
 // Kept in sync with the pills in app/contact/page.tsx.
 const SUBJECTS: Record<string, string> = {
+  services: "Consulting / Engineering Services",
   healthcare: "Healthcare AI / Pilot Partnership",
   careers: "Careers / Internship",
   partnership: "Partnership / Collaboration",

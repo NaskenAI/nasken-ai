@@ -19,10 +19,14 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.nasken.ai"),
-  title: "Nasken AI — Post-discharge RPM & FHIR interoperability",
+  title: "Nasken AI — AI, software engineering and consulting",
   description:
-    "Nasken AI is building remote patient monitoring for the period after discharge, and a toolkit that converts legacy clinical data into standards-conformant FHIR.",
+    "Nasken AI helps companies design, build and review AI, software and cloud systems, and builds healthcare AI products: post-discharge remote patient monitoring and a FHIR interoperability toolkit.",
   keywords: [
+    "AI consulting",
+    "Software engineering services",
+    "Cloud engineering",
+    "Custom AI agents",
     "Post-discharge RPM",
     "Remote Patient Monitoring",
     "FHIR",
@@ -30,24 +34,23 @@ export const metadata: Metadata = {
     "Diabetic foot ulcer",
     "Healthcare AI",
     "Nasken AI",
-    "Karnataka",
   ],
   alternates: {
     canonical: "https://www.nasken.ai",
   },
   openGraph: {
-    title: "Nasken AI — Post-discharge RPM & FHIR interoperability",
+    title: "Nasken AI — AI, software engineering and consulting",
     description:
-      "Nasken AI is building remote patient monitoring for the period after discharge, and a toolkit that converts legacy clinical data into standards-conformant FHIR.",
+      "Nasken AI helps companies design, build and review AI, software and cloud systems, and builds healthcare AI products: post-discharge remote patient monitoring and a FHIR interoperability toolkit.",
     url: "https://www.nasken.ai",
     siteName: "Nasken AI",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nasken AI — Post-discharge RPM & FHIR interoperability",
+    title: "Nasken AI — AI, software engineering and consulting",
     description:
-      "Nasken AI is building remote patient monitoring for the period after discharge, and a toolkit that converts legacy clinical data into standards-conformant FHIR.",
+      "Nasken AI helps companies design, build and review AI, software and cloud systems, and builds healthcare AI products: post-discharge remote patient monitoring and a FHIR interoperability toolkit.",
   },
 };
 
