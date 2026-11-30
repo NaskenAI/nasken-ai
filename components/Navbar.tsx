@@ -9,6 +9,8 @@ import { audiences, services } from "@/components/servicesData";
 type NavItem = {
   href: string;
   label: string;
+  // Home-page section id that highlights this item while it is in view.
+  section?: string;
   children?: { href: string; label: string }[];
 };
 
@@ -16,6 +18,7 @@ const navItems: NavItem[] = [
   {
     href: "/services",
     label: "Services",
+    section: "services",
     children: [
       { href: "/services#assessment", label: "Two-week technical assessment" },
       ...services.map((s) => ({ href: `/services#${s.slug}`, label: s.title })),
@@ -24,28 +27,75 @@ const navItems: NavItem[] = [
   {
     href: "/#who-we-help",
     label: "Who we help",
+    section: "who-we-help",
     children: audiences.map((a) => ({ href: `/#${a.slug}`, label: a.title })),
   },
-  { href: "/#products", label: "Products" },
+  { href: "/#products", label: "Products", section: "products" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/contact", label: "Contact", section: "contact" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [section, setSection] = useState<string | null>(null);
+  const [progress, setProgress] = useState(0);
   const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const ids = navItems.flatMap((i) => (i.section ? [i.section] : []));
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+      if (pathname !== "/") {
+        setSection(null);
+        return;
+      }
+      // Scroll-spy: of the sections whose top has passed the navbar line, the
+      // one closest to it. Nav order differs from page order, so compare
+      // positions rather than taking the last match.
+      let current: string | null = null;
+      let best = -Infinity;
+      for (const id of ids) {
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        if (top !== undefined && top <= 140 && top > best) {
+          best = top;
+          current = id;
+        }
+      }
+      setSection(current);
+    };
     onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+  // Mobile menu: close on Escape and stop the page scrolling behind it.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  const isActive = (item: NavItem) =>
+    pathname === "/"
+      ? item.section !== undefined && item.section === section
+      : item.href !== "/" && pathname.startsWith(item.href.split("#")[0]) &&
+        !item.href.startsWith("/#");
 
   return (
     <header
@@ -68,7 +118,7 @@ export default function Navbar() {
           {/* Desktop nav */}
           <nav className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => {
-              const active = pathname === item.href;
+              const active = isActive(item);
               const linkClass = `inline-flex items-center gap-1 px-4 py-2 text-sm rounded-full transition-colors ${
                 active
                   ? "text-teal-600 bg-teal-50"
@@ -76,14 +126,24 @@ export default function Navbar() {
               }`;
               if (!item.children) {
                 return (
-                  <Link key={item.href} href={item.href} className={linkClass}>
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={linkClass}
+                    aria-current={active ? "page" : undefined}
+                  >
                     {item.label}
                   </Link>
                 );
               }
               return (
                 <div key={item.href} className="relative group">
-                  <Link href={item.href} className={linkClass}>
+                  <Link
+                    href={item.href}
+                    className={linkClass}
+                    aria-current={active ? "page" : undefined}
+                    aria-haspopup="true"
+                  >
                     {item.label}
                     <ChevronDown
                       size={14}
@@ -125,18 +185,29 @@ export default function Navbar() {
             onClick={() => setOpen(!open)}
             className="lg:hidden p-2 rounded-lg text-ink hover:bg-ink-50"
             aria-label="Toggle menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
           >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
+      {/* Reading progress */}
+      <div
+        aria-hidden
+        className="absolute left-0 bottom-0 h-0.5 bg-gradient-to-r from-teal-500 to-teal-300 origin-left transition-opacity duration-300"
+        style={{ width: "100%", transform: `scaleX(${progress})`, opacity: scrolled ? 1 : 0 }}
+      />
+
       {/* Mobile menu */}
       {open && (
-        <div className="lg:hidden border-t border-ink-100 bg-white max-h-[calc(100vh-5rem)] overflow-y-auto">
+        <div
+          id="mobile-menu"
+          className="lg:hidden border-t border-ink-100 bg-white max-h-[calc(100vh-5rem)] overflow-y-auto">
           <nav className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1">
             {navItems.map((item) => {
-              const active = pathname === item.href;
+              const active = isActive(item);
               return (
                 <div key={item.href}>
                   <Link
@@ -170,6 +241,7 @@ export default function Navbar() {
             })}
             <Link
               href="/contact"
+              onClick={() => setOpen(false)}
               className="mt-2 text-center bg-ink text-white px-5 py-3 rounded-full text-sm font-medium"
             >
               Get in touch →
