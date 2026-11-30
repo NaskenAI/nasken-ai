@@ -2,11 +2,30 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { audiences, services } from "@/components/servicesData";
 
-const navItems = [
-  { href: "/services", label: "Services" },
+type NavItem = {
+  href: string;
+  label: string;
+  children?: { href: string; label: string }[];
+};
+
+const navItems: NavItem[] = [
+  {
+    href: "/services",
+    label: "Services",
+    children: [
+      { href: "/services#assessment", label: "Two-week technical assessment" },
+      ...services.map((s) => ({ href: `/services#${s.slug}`, label: s.title })),
+    ],
+  },
+  {
+    href: "/#who-we-help",
+    label: "Who we help",
+    children: audiences.map((a) => ({ href: `/#${a.slug}`, label: a.title })),
+  },
   { href: "/#products", label: "Products" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -47,27 +66,51 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => {
               const active = pathname === item.href;
+              const linkClass = `inline-flex items-center gap-1 px-4 py-2 text-sm rounded-full transition-colors ${
+                active
+                  ? "text-teal-600 bg-teal-50"
+                  : "text-ink-600 hover:text-ink-900 hover:bg-ink-50"
+              }`;
+              if (!item.children) {
+                return (
+                  <Link key={item.href} href={item.href} className={linkClass}>
+                    {item.label}
+                  </Link>
+                );
+              }
               return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`px-4 py-2 text-sm rounded-full transition-colors ${
-                    active
-                      ? "text-teal-600 bg-teal-50"
-                      : "text-ink-600 hover:text-ink-900 hover:bg-ink-50"
-                  }`}
-                >
-                  {item.label}
-                </Link>
+                <div key={item.href} className="relative group">
+                  <Link href={item.href} className={linkClass}>
+                    {item.label}
+                    <ChevronDown
+                      size={14}
+                      className="text-ink-400 group-hover:rotate-180 transition-transform"
+                    />
+                  </Link>
+                  <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all absolute left-0 top-full pt-2 z-50">
+                    <ul className="w-72 bg-white rounded-2xl border border-ink-100 shadow-xl shadow-ink-900/10 p-2">
+                      {item.children.map((c) => (
+                        <li key={c.href}>
+                          <Link
+                            href={c.href}
+                            className="block px-3 py-2.5 text-sm text-ink-700 rounded-xl hover:bg-teal-50 hover:text-teal-700 transition-colors"
+                          >
+                            {c.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               );
             })}
           </nav>
 
           {/* CTA */}
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 bg-ink text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-ink-800 transition-colors"
@@ -80,7 +123,7 @@ export default function Navbar() {
           {/* Mobile toggle */}
           <button
             onClick={() => setOpen(!open)}
-            className="md:hidden p-2 rounded-lg text-ink hover:bg-ink-50"
+            className="lg:hidden p-2 rounded-lg text-ink hover:bg-ink-50"
             aria-label="Toggle menu"
           >
             {open ? <X size={22} /> : <Menu size={22} />}
@@ -90,22 +133,39 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden border-t border-ink-100 bg-white">
+        <div className="lg:hidden border-t border-ink-100 bg-white max-h-[calc(100vh-5rem)] overflow-y-auto">
           <nav className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1">
             {navItems.map((item) => {
               const active = pathname === item.href;
               return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`px-4 py-3 text-sm rounded-lg ${
-                    active
-                      ? "text-teal-600 bg-teal-50"
-                      : "text-ink-700 hover:bg-ink-50"
-                  }`}
-                >
-                  {item.label}
-                </Link>
+                <div key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className={`block px-4 py-3 text-sm rounded-lg ${
+                      active
+                        ? "text-teal-600 bg-teal-50"
+                        : "text-ink-700 hover:bg-ink-50"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                  {item.children && (
+                    <ul className="ml-4 mb-1 border-l border-ink-100">
+                      {item.children.map((c) => (
+                        <li key={c.href}>
+                          <Link
+                            href={c.href}
+                            onClick={() => setOpen(false)}
+                            className="block px-4 py-2 text-sm text-ink-500 hover:text-ink-900"
+                          >
+                            {c.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               );
             })}
             <Link

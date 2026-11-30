@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
-import { assessment, services } from "@/components/servicesData";
+import { assessment } from "@/components/servicesData";
+import ServiceBlocks from "@/components/ServiceBlocks";
 
 const description =
   "Nasken AI helps companies design, build and review AI, software and cloud systems. Most engagements start with a two-week technical assessment.";
@@ -76,7 +77,7 @@ export default function ServicesPage() {
       />
 
       {/* Assessment panel */}
-      <section className="pb-16 md:pb-24">
+      <section id="assessment" className="scroll-mt-24 pb-16 md:pb-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="relative overflow-hidden bg-ink-950 rounded-3xl p-8 md:p-14 noise-overlay">
             <div className="absolute inset-0 bg-gradient-to-br from-teal-500/10 via-transparent to-coral-400/5" />
@@ -125,28 +126,15 @@ export default function ServicesPage() {
       {/* What we build */}
       <section className="py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-4">
-              <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
-                What we build
-              </p>
-              <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
-                Engineering <span className="italic text-teal-600">services.</span>
-              </h2>
-            </div>
-            <ul className="lg:col-span-7 lg:col-start-6 divide-y divide-ink-100 border-y border-ink-100">
-              {services.map((s) => (
-                <li key={s.title} className="py-6">
-                  <h3 className="font-display text-xl md:text-2xl font-medium text-ink tracking-tight">
-                    {s.title}
-                  </h3>
-                  <p className="mt-2 text-base text-ink-500 leading-relaxed">
-                    {s.description}
-                  </p>
-                </li>
-              ))}
-            </ul>
+          <div className="max-w-2xl mb-10">
+            <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
+              What we build
+            </p>
+            <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
+              Engineering <span className="italic text-teal-600">services.</span>
+            </h2>
           </div>
+          <ServiceBlocks />
         </div>
       </section>
 

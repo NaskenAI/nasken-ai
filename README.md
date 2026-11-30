@@ -33,11 +33,13 @@ nasken-ai/
 │   ├── contact/page.tsx        # Contact (smart form)
 │   └── api/contact/route.ts    # Contact form POST handler (Resend)
 ├── components/
-│   ├── Navbar.tsx              # Sticky responsive nav
+│   ├── Navbar.tsx              # Sticky responsive nav with dropdowns
 │   ├── Footer.tsx              # Dark footer with social links
 │   ├── Hero.tsx                # Home hero + assessment visual
 │   ├── PageHeader.tsx          # Shared page header
-│   └── servicesData.ts         # Shared services copy (home + /services)
+│   ├── ContactForm.tsx         # Contact form (home + /contact)
+│   ├── ServiceBlocks.tsx       # Detailed service blocks (home + /services)
+│   └── servicesData.ts         # Services, audiences, platforms and stats copy
 ├── public/                     # Static assets (add your logo here)
 ├── tailwind.config.ts          # Custom theme + animations
 ├── next.config.js
@@ -163,7 +165,7 @@ Add `app/privacy/page.tsx` and `app/terms/page.tsx`, then update the footer link
 
 | Route | Description |
 |---|---|
-| `/` | Landing page — services and products split, featured two-week assessment, the two healthcare products, why work with us, CTA |
+| `/` | Landing page — who we help, stats, services with featured assessment, platforms, healthcare products, why work with us, contact form |
 | `/services` | Consulting and contract engineering — technical assessment, what we build, engagement models |
 | `/about` | Company story, vision, what we're building, technology pillars, affiliations |
 | `/contact` | Smart contact form with subject-aware fields and dynamic placeholders |

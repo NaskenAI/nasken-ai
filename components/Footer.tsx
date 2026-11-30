@@ -1,5 +1,28 @@
 import Link from "next/link";
-import { Mail, MapPin, Linkedin, Instagram, Facebook } from "lucide-react";
+import { Mail, Linkedin, Instagram, Facebook } from "lucide-react";
+import { audiences, services } from "@/components/servicesData";
+
+const linkColumns = [
+  {
+    heading: "Services",
+    links: [
+      { href: "/services#assessment", label: "Technical assessment" },
+      ...services.map((s) => ({ href: `/services#${s.slug}`, label: s.title })),
+    ],
+  },
+  {
+    heading: "Who we help",
+    links: audiences.map((a) => ({ href: `/#${a.slug}`, label: a.title })),
+  },
+  {
+    heading: "Company",
+    links: [
+      { href: "/#products", label: "Products" },
+      { href: "/about", label: "About" },
+      { href: "/contact", label: "Contact" },
+    ],
+  },
+];
 
 export default function Footer() {
   return (
@@ -11,7 +34,7 @@ export default function Footer() {
       <div className="relative max-w-7xl mx-auto px-6 lg:px-10 py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-12 lg:col-span-3">
             <Link href="/" className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center">
                 <svg
@@ -55,33 +78,32 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="md:col-span-4">
-            <h4 className="text-xs font-semibold uppercase tracking-widest text-ink-400 mb-4">
-              Explore
-            </h4>
-            <ul className="space-y-2.5 text-sm">
-              {[
-                { href: "/", label: "Home" },
-                { href: "/services", label: "Services" },
-                { href: "/#products", label: "Products" },
-                { href: "/about", label: "About" },
-                { href: "/contact", label: "Contact" },
-              ].map((l) => (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className="text-ink-300 hover:text-white transition-colors"
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Link columns */}
+          {linkColumns.map((col) => (
+            <div
+              key={col.heading}
+              className={col.heading === "Services" ? "md:col-span-4 lg:col-span-3" : "md:col-span-3 lg:col-span-2"}
+            >
+              <h4 className="text-xs font-semibold uppercase tracking-widest text-ink-400 mb-4">
+                {col.heading}
+              </h4>
+              <ul className="space-y-2.5 text-sm">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      className="text-ink-300 hover:text-white transition-colors"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
           {/* Connect */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-2 lg:col-span-2">
             <h4 className="text-xs font-semibold uppercase tracking-widest text-ink-400 mb-4">
               Connect
             </h4>
@@ -107,16 +129,6 @@ export default function Footer() {
                 className="w-10 h-10 rounded-full border border-ink-700 flex items-center justify-center text-ink-300 hover:text-white hover:border-teal-400 hover:bg-teal-500/10 transition-all"
               >
                 <Facebook size={16} />
-              </a>
-            </div>
-
-            <div className="mt-6 p-4 rounded-xl bg-ink-900 border border-ink-800">
-              <p className="text-xs text-ink-400 mb-1">Drop us a line</p>
-              <a
-                href="mailto:info@nasken.ai"
-                className="text-sm text-teal-400 hover:text-teal-300 transition-colors"
-              >
-                info@nasken.ai
               </a>
             </div>
           </div>
