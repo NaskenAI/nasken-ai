@@ -36,7 +36,7 @@ const pillars = [
   {
     href: "/services",
     label: "Services",
-    title: "Consulting and contract engineering for US companies",
+    title: "Consulting and contract engineering",
     description:
       "Technical assessments, custom AI systems, software and cloud engineering, and workflow automation.",
   },

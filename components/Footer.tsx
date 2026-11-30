@@ -32,8 +32,8 @@ export default function Footer() {
             </Link>
 
             <p className="mt-5 text-sm text-ink-300 leading-relaxed max-w-sm">
-              AI and software engineering for US companies, and healthcare AI
-              products of our own.
+              AI and software engineering, and healthcare AI products of our
+              own.
             </p>
 
             <div className="mt-6 space-y-3 text-sm">

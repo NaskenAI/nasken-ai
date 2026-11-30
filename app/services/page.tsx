@@ -5,7 +5,7 @@ import PageHeader from "@/components/PageHeader";
 import { assessment, services } from "@/components/servicesData";
 
 const description =
-  "Nasken AI helps US companies design, build and review AI, software and cloud systems. Most engagements start with a two-week technical assessment.";
+  "Nasken AI helps companies design, build and review AI, software and cloud systems. Most engagements start with a two-week technical assessment.";
 
 export const metadata: Metadata = {
   title: "Services — Nasken AI",
@@ -72,7 +72,7 @@ export default function ServicesPage() {
             <span className="italic text-teal-600">engineering.</span>
           </>
         }
-        description="We help US companies design, build and review AI, software and cloud systems. Most engagements start with a two-week assessment."
+        description="We help companies design, build and review AI, software and cloud systems. Most engagements start with a two-week assessment."
       />
 
       {/* Assessment panel */}
@@ -164,9 +164,8 @@ export default function ServicesPage() {
             </div>
             <div className="lg:col-span-7 lg:col-start-6">
               <p className="text-lg text-ink-500 leading-relaxed">
-                Contracts are with Nasken Inc., a US company. Engineering is
-                done by our team in Karnataka, India, inside your own accounts
-                and repositories.
+                We work inside your own cloud accounts and repositories, so
+                your data and code stay with you.
               </p>
             </div>
           </div>

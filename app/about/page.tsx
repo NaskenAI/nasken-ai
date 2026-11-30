@@ -104,11 +104,8 @@ export default function AboutPage() {
               <p>
                 <strong className="text-ink font-medium">Nasken AI</strong> is
                 an AI and software engineering company. We take on consulting
-                and contract engineering for US companies, and we build
-                healthcare products of our own. Client contracts are with
-                Nasken Inc. in the US; our engineering team is based in
-                Karnataka, India, where we also run research and academic
-                collaboration.
+                and contract engineering projects, and we build healthcare
+                products of our own.
               </p>
               <p>
                 We&apos;re building two things: remote patient monitoring for

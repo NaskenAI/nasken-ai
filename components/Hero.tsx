@@ -19,7 +19,7 @@ export default function Hero() {
                 <span className="absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75 animate-ping" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-500" />
               </span>
-              Based in Boston and Karnataka, India
+              AI, software and cloud engineering
             </div>
 
             <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight text-ink leading-[1.02] text-balance">
@@ -28,7 +28,7 @@ export default function Hero() {
             </h1>
 
             <p className="mt-7 text-lg md:text-xl text-ink-500 leading-relaxed max-w-lg">
-              We help US companies design, build and review AI, software and
+              We help companies design, build and review AI, software and
               cloud systems, and we build our own healthcare AI products.
             </p>
 

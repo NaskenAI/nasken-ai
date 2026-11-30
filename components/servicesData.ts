@@ -52,8 +52,8 @@ export const trustPoints = [
       "We work inside your AWS, Azure or GCP account, so your data and code stay with you.",
   },
   {
-    title: "US company, engineering in India",
+    title: "Fixed-fee starting point",
     description:
-      "Contracts are with Nasken Inc. in the US. Engineering is done by our team in Karnataka.",
+      "Engagements can start with a two-week assessment at a fixed fee agreed before work starts.",
   },
 ];

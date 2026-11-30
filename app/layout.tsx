@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.nasken.ai"),
   title: "Nasken AI — AI, software engineering and consulting",
   description:
-    "Nasken AI helps US companies design, build and review AI, software and cloud systems, and builds healthcare AI products: post-discharge remote patient monitoring and a FHIR interoperability toolkit.",
+    "Nasken AI helps companies design, build and review AI, software and cloud systems, and builds healthcare AI products: post-discharge remote patient monitoring and a FHIR interoperability toolkit.",
   keywords: [
     "AI consulting",
     "Software engineering services",
@@ -34,7 +34,6 @@ export const metadata: Metadata = {
     "Diabetic foot ulcer",
     "Healthcare AI",
     "Nasken AI",
-    "Karnataka",
   ],
   alternates: {
     canonical: "https://www.nasken.ai",
@@ -42,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Nasken AI — AI, software engineering and consulting",
     description:
-      "Nasken AI helps US companies design, build and review AI, software and cloud systems, and builds healthcare AI products: post-discharge remote patient monitoring and a FHIR interoperability toolkit.",
+      "Nasken AI helps companies design, build and review AI, software and cloud systems, and builds healthcare AI products: post-discharge remote patient monitoring and a FHIR interoperability toolkit.",
     url: "https://www.nasken.ai",
     siteName: "Nasken AI",
     type: "website",
@@ -51,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Nasken AI — AI, software engineering and consulting",
     description:
-      "Nasken AI helps US companies design, build and review AI, software and cloud systems, and builds healthcare AI products: post-discharge remote patient monitoring and a FHIR interoperability toolkit.",
+      "Nasken AI helps companies design, build and review AI, software and cloud systems, and builds healthcare AI products: post-discharge remote patient monitoring and a FHIR interoperability toolkit.",
   },
 };
 
