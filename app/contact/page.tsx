@@ -434,12 +434,12 @@ export default function ContactPage() {
             Contact
           </div>
           <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight text-ink leading-[1.05] text-balance">
-            Let&apos;s start a{" "}
-            <span className="italic text-teal-600">conversation.</span>
+            Contact{" "}
+            <span className="italic text-teal-600">us.</span>
           </h1>
           <p className="mt-6 text-lg md:text-xl text-ink-500 max-w-2xl mx-auto leading-relaxed text-balance">
-            Pick what brings you here below — we&apos;ll route your message to
-            the right person and get back to you within 1–2 business days.
+            Select a topic below and we will route your message to the right
+            person. We aim to reply within 1–2 business days.
           </p>
         </div>
       </section>

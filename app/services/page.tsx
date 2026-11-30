@@ -41,7 +41,7 @@ const steps = [
   {
     title: "Report and walkthrough",
     description:
-      "You get the written report and a call to go through it. The roadmap is yours to act on, with us or without us.",
+      "You receive the written report and a call to review it. You can carry out the roadmap with us or with your own team.",
   },
 ];
 
@@ -68,8 +68,8 @@ export default function ServicesPage() {
         eyebrow="Services"
         title={
           <>
-            Senior engineering help,{" "}
-            <span className="italic text-teal-600">on contract.</span>
+            Consulting and contract{" "}
+            <span className="italic text-teal-600">engineering.</span>
           </>
         }
         description="We help US companies design, build and review AI, software and cloud systems. Most engagements start with a two-week assessment."
@@ -131,7 +131,7 @@ export default function ServicesPage() {
                 What we build
               </p>
               <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
-                After the <span className="italic text-teal-600">assessment.</span>
+                Engineering <span className="italic text-teal-600">services.</span>
               </h2>
             </div>
             <ul className="lg:col-span-7 lg:col-start-6 divide-y divide-ink-100 border-y border-ink-100">
@@ -159,7 +159,7 @@ export default function ServicesPage() {
                 How we work
               </p>
               <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
-                Three ways to <span className="italic text-teal-600">engage.</span>
+                Engagement <span className="italic text-teal-600">models.</span>
               </h2>
             </div>
             <div className="lg:col-span-7 lg:col-start-6">
@@ -199,8 +199,8 @@ export default function ServicesPage() {
 
             <div className="relative max-w-2xl">
               <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-white leading-[1.1] text-balance">
-                Have an AI, software or{" "}
-                <span className="italic text-teal-300">cloud problem?</span>
+                Discuss your{" "}
+                <span className="italic text-teal-300">project.</span>
               </h2>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link

@@ -8,7 +8,7 @@ const focusBlocks = [
     number: "01",
     title: "Post-discharge remote patient monitoring",
     description:
-      "The weeks after a patient leaves hospital are where recovery is won or lost, and where clinical visibility is thinnest. We're building monitoring that works from the patient's home, starting with diabetic foot ulcers — where a wound that goes unwatched is the difference between a dressing change and an amputation.",
+      "After discharge, care teams have limited visibility into how a patient is recovering at home. We are building remote monitoring for this period, starting with diabetic foot ulcers, where early detection of wound deterioration is important.",
     listLabel: "In development",
     items: [
       "At-home wound assessment from patient-captured images",
@@ -20,7 +20,7 @@ const focusBlocks = [
     number: "02",
     title: "FHIR health-data interoperability toolkit",
     description:
-      "Most clinical data in Indian hospitals and labs lives in CSVs, spreadsheets, and legacy formats that no other system can read. We're building the toolkit that turns it into standards-conformant FHIR, with the mapping and validation work that step actually requires.",
+      "Much of the clinical data held by Indian hospitals and labs is stored in CSVs, spreadsheets and legacy formats that other systems cannot read. We are building a toolkit that converts this data into standards-conformant FHIR, including mapping and validation.",
     listLabel: "Five components",
     items: [
       "Legacy-to-FHIR mapping",
@@ -92,15 +92,15 @@ export default function HomePage() {
                 Services
               </p>
               <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
-                Senior engineering help,{" "}
-                <span className="italic text-teal-600">on contract.</span>
+                Consulting and contract{" "}
+                <span className="italic text-teal-600">engineering.</span>
               </h2>
             </div>
             <div className="lg:col-span-6 lg:col-start-7">
               <p className="text-lg text-ink-500 leading-relaxed">
-                Most engagements start with a two-week assessment, so we both
-                know what&apos;s worth building before anyone commits to a
-                larger project.
+                Most engagements start with a two-week assessment to agree
+                what is worth building before committing to a larger
+                project.
               </p>
             </div>
           </div>
@@ -190,14 +190,14 @@ export default function HomePage() {
                 Our products
               </p>
               <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
-                Two problems, taken{" "}
-                <span className="italic text-teal-600">seriously.</span>
+                Healthcare AI{" "}
+                <span className="italic text-teal-600">products.</span>
               </h2>
             </div>
             <div className="lg:col-span-6 lg:col-start-7">
               <p className="text-lg text-ink-500 leading-relaxed">
-                We&apos;re an early-stage team, so we&apos;re building two
-                things properly rather than six things thinly. Both are in
+                We are developing two products: post-discharge remote patient
+                monitoring and a FHIR interoperability toolkit. Both are in
                 active development and open to pilot partners.
               </p>
             </div>
@@ -248,13 +248,13 @@ export default function HomePage() {
                 Work with us
               </p>
               <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-white leading-[1.1] text-balance">
-                Have an AI, software or{" "}
-                <span className="italic text-teal-300">cloud problem?</span>
+                Discuss your{" "}
+                <span className="italic text-teal-300">project.</span>
               </h2>
               <p className="mt-5 text-lg text-ink-300 leading-relaxed">
-                Tell us what you&apos;re building and where you&apos;re stuck,
-                and we&apos;ll scope a two-week assessment. Hospitals, clinics
-                and labs interested in our products are welcome too.
+                Tell us what you are building and where you need help, and we
+                will scope a two-week assessment. Hospitals, clinics and labs
+                interested in our products are also welcome to contact us.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link

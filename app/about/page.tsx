@@ -31,7 +31,7 @@ const techPillars = [
     icon: Cpu,
     title: "Production-grade ML",
     description:
-      "Large-scale machine learning and data engineering, the same stack used at leading global tech companies.",
+      "Machine learning and data engineering practices suited to systems that run in production.",
   },
   {
     icon: Sparkles,
@@ -43,7 +43,7 @@ const techPillars = [
     icon: Lock,
     title: "Secure by design",
     description:
-      "Consent capture, audit logging, and data minimisation built in from the first commit rather than added later.",
+      "Consent capture, audit logging and data minimisation built in from the start.",
   },
   {
     icon: Layers,
@@ -55,13 +55,13 @@ const techPillars = [
     icon: Eye,
     title: "Explainable AI",
     description:
-      "Models that surface why, not just what — supporting clinical trust and adoption.",
+      "Models that show the basis for their outputs, so clinicians can review them.",
   },
   {
     icon: Zap,
     title: "Low-latency inference",
     description:
-      "Optimised pipelines that fit into real clinical workflows, from bedside to home.",
+      "Inference pipelines designed to fit into clinical workflows in hospital and home settings.",
   },
 ];
 
@@ -96,8 +96,7 @@ export default function AboutPage() {
                   Our story
                 </p>
                 <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
-                  Born from a simple idea — that good clinical care should
-                  scale.
+                  Company overview.
                 </h2>
               </div>
             </div>
@@ -139,13 +138,11 @@ export default function AboutPage() {
               <p className="text-xs uppercase tracking-widest text-teal-700 font-semibold mb-5">
                 Our vision
               </p>
-              <blockquote className="font-display text-3xl md:text-4xl lg:text-5xl font-medium text-ink leading-[1.15] tracking-tight text-balance">
-                <span className="text-teal-600">&ldquo;</span>To modernise
-                healthcare delivery by making intelligent, data-driven care
-                accessible across both hospital and home settings — reducing
-                preventable complications and improving patient recovery.
-                <span className="text-teal-600">&rdquo;</span>
-              </blockquote>
+              <p className="font-display text-2xl md:text-3xl font-medium text-ink leading-[1.25] tracking-tight text-balance">
+                To make data-driven care practical in both hospital and home
+                settings, and to help reduce preventable complications after
+                discharge.
+              </p>
             </div>
           </div>
         </div>
@@ -159,7 +156,7 @@ export default function AboutPage() {
               Our products
             </p>
             <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
-              Two things, in{" "}
+              Products in{" "}
               <span className="italic text-teal-600">development.</span>
             </h2>
             <p className="mt-5 text-base text-ink-500 leading-relaxed">
@@ -197,8 +194,8 @@ export default function AboutPage() {
               Technology &amp; approach
             </p>
             <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
-              Engineering principles that make clinical AI{" "}
-              <span className="italic text-teal-600">trustworthy.</span>
+              How we build clinical{" "}
+              <span className="italic text-teal-600">software.</span>
             </h2>
           </div>
 
