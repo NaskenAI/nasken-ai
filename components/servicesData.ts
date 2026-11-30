@@ -56,9 +56,4 @@ export const trustPoints = [
     description:
       "Contracts are with Nasken Inc. in the US. Engineering is done by our team in Karnataka.",
   },
-  {
-    title: "Senior leadership",
-    description:
-      "Led by a founder with 13+ years of software engineering at Bosch, Oracle and Meta.",
-  },
 ];

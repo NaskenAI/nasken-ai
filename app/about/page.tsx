@@ -65,13 +65,6 @@ const techPillars = [
   },
 ];
 
-const founderPoints = [
-  "13+ years of software engineering at Bosch, Oracle and Meta",
-  "Technical lead for Instagram Reminder Ads at Meta",
-  "Designed fraud call detection for Oracle Communications Security Shield",
-  "IEEE Senior Member; MS in Engineering, UMass Amherst",
-];
-
 const recognitions = [
   {
     name: "NVIDIA Inception Program",
@@ -132,33 +125,6 @@ export default function AboutPage() {
                 pilot programs, and clinical partnerships.
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Founder */}
-      <section className="py-16 md:py-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-4">
-              <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
-                Founder
-              </p>
-              <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
-                Sandesh Gubbi Virupaksha
-              </h2>
-            </div>
-            <ul className="lg:col-span-7 lg:col-start-6 divide-y divide-ink-100 border-y border-ink-100">
-              {founderPoints.map((point) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-3 py-4 text-lg text-ink-600 leading-relaxed"
-                >
-                  <span className="mt-[11px] w-1.5 h-1.5 rounded-full bg-teal-500 shrink-0" />
-                  {point}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </section>

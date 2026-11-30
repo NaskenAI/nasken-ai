@@ -220,7 +220,7 @@ export default function HomePage() {
               Why work <span className="italic text-teal-600">with us.</span>
             </h2>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-3 gap-8">
             {trustPoints.map((t) => (
               <div key={t.title} className="border-t-2 border-teal-500 pt-5">
                 <h3 className="font-display text-lg font-medium text-ink tracking-tight mb-2">
