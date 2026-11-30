@@ -2,16 +2,19 @@ import { Suspense } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
   Building2,
+  ClipboardCheck,
   Check,
   HeartPulse,
   Hospital,
   Rocket,
+  ShieldCheck,
   TrendingUp,
   type LucideIcon,
 } from "lucide-react";
 import Hero from "@/components/Hero";
-import ServiceBlocks from "@/components/ServiceBlocks";
+import ServiceTabs from "@/components/ServiceTabs";
 import ContactForm from "@/components/ContactForm";
 import {
   assessment,
@@ -73,6 +76,9 @@ const contactPoints = [
   "A reply within 1–2 business days",
 ];
 
+// Same order as trustPoints in servicesData.
+const trustIcons: LucideIcon[] = [Award, ShieldCheck, ClipboardCheck];
+
 const audienceIcons: Record<string, LucideIcon> = {
   startups: Rocket,
   "scale-ups": TrendingUp,
@@ -118,7 +124,7 @@ export default function HomePage() {
       {/* Who we help */}
       <section id="who-we-help" className="scroll-mt-24 py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid lg:grid-cols-12 gap-10 mb-14">
+          <div data-reveal className="grid lg:grid-cols-12 gap-10 mb-14">
             <div className="lg:col-span-5">
               <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
                 Who we help
@@ -137,14 +143,14 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+          <div data-reveal className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
             {audiences.map((a) => {
               const Icon = audienceIcons[a.slug];
               return (
                 <div
                   key={a.slug}
                   id={a.slug}
-                  className="scroll-mt-24 bg-white border border-ink-100 rounded-2xl p-6 hover:border-teal-200 hover:shadow-lg hover:shadow-teal-500/5 transition-all"
+                  className="scroll-mt-24 bg-white border border-ink-100 rounded-2xl p-6 hover:border-teal-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-500/10 transition-all duration-300"
                 >
                   <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-teal-50 to-teal-100/50 border border-teal-100 flex items-center justify-center mb-5">
                     <Icon size={20} className="text-teal-600" strokeWidth={1.8} />
@@ -177,9 +183,9 @@ export default function HomePage() {
       <section className="bg-ink-950 noise-overlay relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-teal-500/10 via-transparent to-coral-400/5" />
         <div className="relative max-w-7xl mx-auto px-6 lg:px-10 py-14">
-          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+          <dl data-reveal className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
             {stats.map((st) => (
-              <div key={st.label}>
+              <div key={st.label} className="lg:border-l lg:border-white/10 lg:pl-8 lg:first:border-l-0 lg:first:pl-0">
                 <dt className="sr-only">{st.label}</dt>
                 <dd className="font-display text-4xl md:text-5xl font-medium text-white tracking-tight">
                   {st.value}
@@ -196,7 +202,7 @@ export default function HomePage() {
       {/* Services */}
       <section id="services" className="scroll-mt-24 py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid lg:grid-cols-12 gap-10 mb-14">
+          <div data-reveal className="grid lg:grid-cols-12 gap-10 mb-14">
             <div className="lg:col-span-5">
               <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
                 Services
@@ -216,7 +222,7 @@ export default function HomePage() {
           </div>
 
           {/* Featured assessment */}
-          <div className="relative overflow-hidden bg-ink-950 rounded-3xl p-8 md:p-12 noise-overlay mb-6">
+          <div data-reveal className="relative overflow-hidden bg-ink-950 rounded-3xl p-8 md:p-12 noise-overlay mb-6">
             <div className="absolute inset-0 bg-gradient-to-br from-teal-500/10 via-transparent to-coral-400/5" />
             <div className="absolute -top-24 -right-24 w-72 h-72 bg-teal-500/15 blur-3xl rounded-full" />
             <div className="relative grid lg:grid-cols-2 gap-10">
@@ -262,7 +268,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          <ServiceBlocks />
+          <div data-reveal>
+            <ServiceTabs />
+          </div>
 
           <Link
             href="/services"
@@ -283,11 +291,11 @@ export default function HomePage() {
           <h2 className="text-xs uppercase tracking-widest text-ink-500 font-semibold text-center mb-8">
             Platforms we work with
           </h2>
-          <ul className="flex flex-wrap justify-center gap-3">
+          <ul data-reveal className="flex flex-wrap justify-center gap-3">
             {technologies.map((t) => (
               <li
                 key={t}
-                className="px-5 py-2.5 rounded-xl bg-white border border-ink-100 text-sm font-medium text-ink-700"
+                className="px-5 py-2.5 rounded-xl bg-white border border-ink-100 text-sm font-medium text-ink-700 hover:border-teal-200 hover:text-teal-700 transition-colors"
               >
                 {t}
               </li>
@@ -299,7 +307,7 @@ export default function HomePage() {
       {/* Products */}
       <section id="products" className="scroll-mt-24 py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid lg:grid-cols-12 gap-10 mb-16">
+          <div data-reveal className="grid lg:grid-cols-12 gap-10 mb-16">
             <div className="lg:col-span-5">
               <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
                 Our products
@@ -318,7 +326,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-5">
+          <div data-reveal className="grid md:grid-cols-2 gap-5">
             {focusBlocks.map((block) => (
               <FocusBlock key={block.number} {...block} />
             ))}
@@ -329,22 +337,32 @@ export default function HomePage() {
       {/* Why work with us */}
       <section className="pb-24 md:pb-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="max-w-2xl mb-12">
+          <div data-reveal className="max-w-2xl mb-12">
             <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
               Why work <span className="italic text-teal-600">with us.</span>
             </h2>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {trustPoints.map((t) => (
-              <div key={t.title} className="border-t-2 border-teal-500 pt-5">
-                <h3 className="font-display text-lg font-medium text-ink tracking-tight mb-2">
-                  {t.title}
-                </h3>
-                <p className="text-sm text-ink-500 leading-relaxed">
-                  {t.description}
-                </p>
-              </div>
-            ))}
+          <div data-reveal className="grid md:grid-cols-3 gap-5">
+            {trustPoints.map((t, i) => {
+              const Icon = trustIcons[i] ?? Award;
+              return (
+                <div
+                  key={t.title}
+                  className="relative bg-white border border-ink-100 rounded-2xl p-7 overflow-hidden"
+                >
+                  <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-teal-500 to-teal-300" />
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-teal-50 to-teal-100/50 border border-teal-100 flex items-center justify-center mb-5">
+                    <Icon size={20} className="text-teal-600" strokeWidth={1.8} />
+                  </div>
+                  <h3 className="font-display text-xl font-medium text-ink tracking-tight mb-2">
+                    {t.title}
+                  </h3>
+                  <p className="text-sm text-ink-500 leading-relaxed">
+                    {t.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -356,7 +374,7 @@ export default function HomePage() {
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="grid lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-5">
+            <div data-reveal className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
               <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
                 Contact
               </p>
@@ -424,12 +442,18 @@ function FocusBlock({
   items: string[];
 }) {
   return (
-    <div className="group relative bg-white border border-ink-100 rounded-3xl p-8 md:p-10 hover:border-teal-200 hover:shadow-lg hover:shadow-teal-500/5 transition-all">
+    <div className="group relative bg-white border border-ink-100 rounded-3xl p-8 md:p-10 hover:border-teal-200 hover:shadow-xl hover:shadow-teal-500/10 transition-all duration-300">
       <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-teal-50 to-transparent rounded-bl-3xl rounded-tr-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
       <div className="relative">
-        <p className="font-display text-2xl font-medium text-teal-600 mb-5">
-          {number}
-        </p>
+        <div className="flex items-center justify-between gap-4 mb-5">
+          <p className="font-display text-2xl font-medium text-teal-600">
+            {number}
+          </p>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-coral-50 border border-coral-100 text-[10px] uppercase tracking-wider font-semibold text-coral-600">
+            <span className="w-1.5 h-1.5 rounded-full bg-coral-400 animate-pulse-soft" />
+            In development
+          </span>
+        </div>
         <h3 className="font-display text-2xl md:text-3xl font-medium text-ink mb-4 tracking-tight leading-[1.15] text-balance">
           {title}
         </h3>
@@ -449,6 +473,17 @@ function FocusBlock({
             </li>
           ))}
         </ul>
+
+        <Link
+          href="/contact?subject=healthcare"
+          className="group/link mt-8 inline-flex items-center gap-2 text-sm font-medium text-teal-600 hover:text-teal-700"
+        >
+          Discuss a pilot
+          <ArrowRight
+            size={16}
+            className="group-hover/link:translate-x-0.5 transition-transform"
+          />
+        </Link>
       </div>
     </div>
   );

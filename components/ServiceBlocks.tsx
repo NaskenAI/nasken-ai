@@ -1,21 +1,30 @@
 import { Check } from "lucide-react";
 import { services } from "@/components/servicesData";
+import { serviceIcons } from "@/components/serviceIcons";
 
 // One block per service: summary and key points on one side, three
 // sub-service cards on the other, alternating sides on desktop.
 export default function ServiceBlocks() {
   return (
     <div className="divide-y divide-ink-100 border-y border-ink-100">
-      {services.map((s, i) => (
+      {services.map((s, i) => {
+        const Icon = serviceIcons[s.slug];
+        return (
         <div
           key={s.slug}
+          data-reveal
           id={s.slug}
           className="scroll-mt-24 grid lg:grid-cols-12 gap-8 lg:gap-12 py-12 md:py-14"
         >
           <div className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-2 lg:col-start-8" : ""}`}>
-            <p className="font-display text-xl font-medium text-teal-600 mb-3">
-              {String(i + 1).padStart(2, "0")}
-            </p>
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-50 to-teal-100/50 border border-teal-100 flex items-center justify-center">
+                <Icon size={18} className="text-teal-600" strokeWidth={1.8} />
+              </span>
+              <span className="font-display text-xl font-medium text-teal-600">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+            </div>
             <h3 className="font-display text-2xl md:text-3xl font-medium text-ink tracking-tight leading-[1.15] text-balance">
               {s.title}
             </h3>
@@ -47,7 +56,7 @@ export default function ServiceBlocks() {
             {s.subServices.map((sub) => (
               <div
                 key={sub.title}
-                className="bg-white border border-ink-100 rounded-2xl p-5 hover:border-teal-200 transition-all"
+                className="bg-white border border-ink-100 rounded-2xl p-5 hover:border-teal-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-teal-500/5 transition-all"
               >
                 <h4 className="font-display text-lg font-medium text-ink tracking-tight leading-snug">
                   {sub.title}
@@ -69,7 +78,8 @@ export default function ServiceBlocks() {
             ))}
           </div>
         </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

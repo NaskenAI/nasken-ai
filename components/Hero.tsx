@@ -13,7 +13,7 @@ export default function Hero() {
       <div className="relative max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-24 md:pt-24 md:pb-32">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left: copy */}
-          <div className="max-w-xl">
+          <div className="max-w-xl opacity-0 animate-fade-up">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur border border-ink-100 text-xs font-medium text-ink-700 mb-7 shadow-sm">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75 animate-ping" />
@@ -58,7 +58,7 @@ export default function Hero() {
           </div>
 
           {/* Right: assessment visual */}
-          <div className="relative">
+          <div className="relative opacity-0 animate-fade-up [animation-delay:200ms]">
             <AssessmentVisual />
           </div>
         </div>

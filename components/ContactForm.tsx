@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   Send,
@@ -146,6 +146,13 @@ export default function ContactForm() {
   };
 
   const selectedOption = subjectOptions.find((s) => s.value === subject);
+  const messageId = useId();
+  const missing = [
+    !subject && "a topic",
+    !form.fullName && "your name",
+    !form.email && "your email",
+    !form.message && "a message",
+  ].filter(Boolean) as string[];
 
   if (submitted) {
     return (
@@ -195,10 +202,10 @@ export default function ContactForm() {
       className="relative max-w-2xl mx-auto bg-white border border-ink-100 rounded-3xl p-8 md:p-10 shadow-sm"
     >
       {/* Subject pills */}
-      <div className="mb-8">
-        <label className="block text-xs uppercase tracking-widest text-ink-500 font-semibold mb-4">
+      <fieldset className="mb-8">
+        <legend className="block text-xs uppercase tracking-widest text-ink-500 font-semibold mb-4">
           What are you contacting us about? <span className="text-coral-500">*</span>
-        </label>
+        </legend>
         <div className="grid sm:grid-cols-2 gap-2">
           {subjectOptions.map((option) => {
             const Icon = option.icon;
@@ -207,6 +214,7 @@ export default function ContactForm() {
               <button
                 key={option.value}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setSubject(option.value)}
                 className={`flex items-start gap-3 p-3.5 rounded-xl border text-left transition-all ${
                   active
@@ -241,7 +249,7 @@ export default function ContactForm() {
             {selectedOption.description}
           </p>
         )}
-      </div>
+      </fieldset>
 
       {/* Form fields */}
       <div className="space-y-5">
@@ -294,10 +302,14 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label className="block text-xs uppercase tracking-widest text-ink-500 font-semibold mb-2">
+          <label
+            htmlFor={messageId}
+            className="block text-xs uppercase tracking-widest text-ink-500 font-semibold mb-2"
+          >
             Message <span className="text-coral-500">*</span>
           </label>
           <textarea
+            id={messageId}
             required
             value={form.message}
             onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -352,13 +364,21 @@ export default function ContactForm() {
       )}
 
       <div className="mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-ink-100">
-        <p className="text-xs text-ink-500 leading-relaxed max-w-xs">
-          By submitting, you agree to our{" "}
-          <a href="#" className="text-teal-600 hover:underline">
-            Privacy Policy
-          </a>
-          .
-        </p>
+        <div className="text-xs text-ink-500 leading-relaxed max-w-xs">
+          <p>
+            By submitting, you agree to our{" "}
+            <a href="#" className="text-teal-600 hover:underline">
+              Privacy Policy
+            </a>
+            .
+          </p>
+          <p aria-live="polite" className="mt-1 text-ink-400">
+            {missing.length > 0 &&
+              `To send, add ${missing.slice(0, -1).join(", ")}${
+                missing.length > 1 ? " and " : ""
+              }${missing[missing.length - 1]}.`}
+          </p>
+        </div>
         <button
           type="submit"
           disabled={
@@ -400,13 +420,18 @@ function Field({
   placeholder: string;
   type: string;
 }) {
+  const id = useId();
   return (
     <div>
-      <label className="block text-xs uppercase tracking-widest text-ink-500 font-semibold mb-2">
+      <label
+        htmlFor={id}
+        className="block text-xs uppercase tracking-widest text-ink-500 font-semibold mb-2"
+      >
         {label}{" "}
         {required && <span className="text-coral-500">*</span>}
       </label>
       <input
+        id={id}
         required={required}
         type={type}
         value={value}
