@@ -1,3 +1,4 @@
+import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import {
   HeartPulse,
@@ -64,6 +65,13 @@ const techPillars = [
   },
 ];
 
+const founderPoints = [
+  "13+ years of software engineering at Bosch, Oracle and Meta",
+  "Technical lead for Instagram Reminder Ads at Meta",
+  "Designed fraud call detection for Oracle Communications Security Shield",
+  "IEEE Senior Member; MS in Engineering, UMass Amherst",
+];
+
 const recognitions = [
   {
     name: "NVIDIA Inception Program",
@@ -78,9 +86,9 @@ export default function AboutPage() {
         eyebrow="About Nasken"
         title={
           <>
-            A healthcare-AI company built for{" "}
-            <span className="italic text-teal-600">hospitals, clinics,</span>{" "}
-            and the patients they serve.
+            An AI and software engineering company, building{" "}
+            <span className="italic text-teal-600">healthcare products</span>{" "}
+            of its own.
           </>
         }
       />
@@ -103,10 +111,12 @@ export default function AboutPage() {
             <div className="lg:col-span-7 lg:col-start-6 space-y-5 text-lg text-ink-600 leading-relaxed">
               <p>
                 <strong className="text-ink font-medium">Nasken AI</strong> is
-                a healthcare-AI startup developing intelligent platforms for
-                hospitals, clinics, and home-care environments. Our team is
-                based in Karnataka, India, where we run engineering, research,
-                and academic collaboration operations.
+                an AI and software engineering company. We take on consulting
+                and contract engineering for US companies, and we build
+                healthcare products of our own. Client contracts are with
+                Nasken Inc. in the US; our engineering team is based in
+                Karnataka, India, where we also run research and academic
+                collaboration.
               </p>
               <p>
                 We&apos;re building two things: remote patient monitoring for
@@ -122,6 +132,33 @@ export default function AboutPage() {
                 pilot programs, and clinical partnerships.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Founder */}
+      <section className="py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+          <div className="grid lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-4">
+              <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
+                Founder
+              </p>
+              <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
+                Sandesh Gubbi Virupaksha
+              </h2>
+            </div>
+            <ul className="lg:col-span-7 lg:col-start-6 divide-y divide-ink-100 border-y border-ink-100">
+              {founderPoints.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-3 py-4 text-lg text-ink-600 leading-relaxed"
+                >
+                  <span className="mt-[11px] w-1.5 h-1.5 rounded-full bg-teal-500 shrink-0" />
+                  {point}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -148,17 +185,26 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* What we offer */}
+      {/* Our products */}
       <section className="py-16 md:py-20 bg-ink-50/40 border-y border-ink-100">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="max-w-2xl mb-12">
             <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
-              What we offer
+              Our products
             </p>
             <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
               Two things, in{" "}
               <span className="italic text-teal-600">development.</span>
             </h2>
+            <p className="mt-5 text-base text-ink-500 leading-relaxed">
+              Looking for engineering help instead?{" "}
+              <Link
+                href="/services"
+                className="text-teal-600 hover:text-teal-700 font-medium underline underline-offset-2"
+              >
+                See our services
+              </Link>
+            </p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">

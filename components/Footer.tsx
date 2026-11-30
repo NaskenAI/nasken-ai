@@ -32,8 +32,8 @@ export default function Footer() {
             </Link>
 
             <p className="mt-5 text-sm text-ink-300 leading-relaxed max-w-sm">
-              Building post-discharge remote patient monitoring, and a toolkit
-              that gets clinical data into FHIR.
+              AI and software engineering for US companies, and healthcare AI
+              products of our own.
             </p>
 
             <div className="mt-6 space-y-3 text-sm">
@@ -63,6 +63,8 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm">
               {[
                 { href: "/", label: "Home" },
+                { href: "/services", label: "Services" },
+                { href: "/#products", label: "Products" },
                 { href: "/about", label: "About" },
                 { href: "/contact", label: "Contact" },
               ].map((l) => (

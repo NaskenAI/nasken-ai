@@ -6,7 +6,8 @@ import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 const navItems = [
-  { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
+  { href: "/#products", label: "Products" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];

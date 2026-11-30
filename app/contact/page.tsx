@@ -13,9 +13,17 @@ import {
   Briefcase,
   HelpCircle,
   Handshake,
+  Code2,
 } from "lucide-react";
 
 const subjectOptions = [
+  {
+    value: "services",
+    label: "Consulting / Engineering Services",
+    icon: Code2,
+    description:
+      "I'd like help with an AI, software or cloud project, or a technical assessment.",
+  },
   {
     value: "healthcare",
     label: "Healthcare AI / Pilot Partnership",
@@ -263,21 +271,25 @@ function ContactForm() {
             label="Phone Number"
             value={form.phone}
             onChange={(v) => setForm({ ...form, phone: v })}
-            placeholder="+91 XXXXX XXXXX"
+            placeholder="Include country code"
             type="tel"
           />
           <Field
             label={
               subject === "healthcare"
                 ? "Hospital / Clinic"
-                : "Organisation (optional)"
+                : subject === "services"
+                  ? "Company"
+                  : "Organisation (optional)"
             }
             value={form.organization}
             onChange={(v) => setForm({ ...form, organization: v })}
             placeholder={
               subject === "healthcare"
                 ? "Your hospital or clinic"
-                : "Where you work or study"
+                : subject === "services"
+                  ? "Your company"
+                  : "Where you work or study"
             }
             type="text"
           />
@@ -294,7 +306,9 @@ function ContactForm() {
             placeholder={
               subject === "healthcare"
                 ? "Tell us about your organisation and how you'd like to collaborate."
-                : "Tell us how we can help."
+                : subject === "services"
+                  ? "Tell us what you're building and where you need help."
+                  : "Tell us how we can help."
             }
             rows={6}
             className="w-full px-4 py-3 rounded-xl border border-ink-200 bg-white text-ink placeholder:text-ink-300 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/15 transition-all resize-none"

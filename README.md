@@ -28,14 +28,16 @@ nasken-ai/
 │   ├── layout.tsx              # Root layout (fonts, navbar, footer)
 │   ├── page.tsx                # Home
 │   ├── globals.css             # Global styles + animations
+│   ├── services/page.tsx       # Services (consulting and contract engineering)
 │   ├── about/page.tsx          # About
 │   ├── contact/page.tsx        # Contact (smart form)
 │   └── api/contact/route.ts    # Contact form POST handler (Resend)
 ├── components/
 │   ├── Navbar.tsx              # Sticky responsive nav
 │   ├── Footer.tsx              # Dark footer with social links
-│   ├── Hero.tsx                # Home hero + check-in visual
-│   └── PageHeader.tsx          # Shared page header
+│   ├── Hero.tsx                # Home hero + assessment visual
+│   ├── PageHeader.tsx          # Shared page header
+│   └── servicesData.ts         # Shared services copy (home + /services)
 ├── public/                     # Static assets (add your logo here)
 ├── tailwind.config.ts          # Custom theme + animations
 ├── next.config.js
@@ -161,7 +163,8 @@ Add `app/privacy/page.tsx` and `app/terms/page.tsx`, then update the footer link
 
 | Route | Description |
 |---|---|
-| `/` | Landing page — post-discharge RPM and FHIR interoperability, the two focus blocks, partner CTA |
+| `/` | Landing page — services and products split, featured two-week assessment, the two healthcare products, why work with us, CTA |
+| `/services` | Consulting and contract engineering — technical assessment, what we build, engagement models |
 | `/about` | Company story, vision, what we're building, technology pillars, affiliations |
 | `/contact` | Smart contact form with subject-aware fields and dynamic placeholders |
 
