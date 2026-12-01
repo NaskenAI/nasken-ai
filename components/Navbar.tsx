@@ -101,16 +101,16 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white/85 backdrop-blur-md border-b border-ink-100"
-          : "bg-transparent border-b border-transparent"
+          ? "bg-white/95 backdrop-blur-md border-b border-ink-100 shadow-sm shadow-ink-900/5"
+          : "bg-white border-b border-ink-100"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-[72px]">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group">
             <Logo />
-            <span className="font-display text-xl font-semibold tracking-tight text-ink">
+            <span className="font-display text-xl font-bold tracking-tight text-ink">
               Nasken<span className="text-teal">.</span>AI
             </span>
           </Link>
@@ -119,7 +119,7 @@ export default function Navbar() {
           <nav className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => {
               const active = isActive(item);
-              const linkClass = `inline-flex items-center gap-1 px-4 py-2 text-sm rounded-full transition-colors ${
+              const linkClass = `inline-flex items-center gap-1 px-3.5 py-2 text-sm font-medium rounded-lg transition-colors ${
                 active
                   ? "text-teal-600 bg-teal-50"
                   : "text-ink-600 hover:text-ink-900 hover:bg-ink-50"
@@ -173,7 +173,7 @@ export default function Navbar() {
           <div className="hidden lg:block">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-ink text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-ink-800 transition-colors"
+              className="inline-flex items-center gap-2 bg-ink text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-ink-800 transition-colors"
             >
               Get in touch
               <span aria-hidden>→</span>
@@ -242,7 +242,7 @@ export default function Navbar() {
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
-              className="mt-2 text-center bg-ink text-white px-5 py-3 rounded-full text-sm font-medium"
+              className="mt-2 text-center bg-ink text-white px-5 py-3 rounded-lg text-sm font-medium"
             >
               Get in touch →
             </Link>

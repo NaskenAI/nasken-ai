@@ -1,41 +1,48 @@
 import Link from "next/link";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight, CheckCircle2, FileText } from "lucide-react";
+
+const heroPoints = [
+  "Fixed-fee two-week assessment",
+  "Built in your own cloud",
+  "Reply within 1–2 business days",
+];
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      {/* Background gradients */}
-      <div className="absolute inset-0 bg-gradient-to-b from-teal-50/60 via-white to-white pointer-events-none" />
-      <div className="absolute top-20 right-0 w-[600px] h-[600px] bg-teal-200/40 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute top-40 -left-32 w-[400px] h-[400px] bg-coral-100/40 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute inset-0 bg-grid-pattern bg-[size:48px_48px] opacity-30 pointer-events-none [mask-image:radial-gradient(ellipse_70%_50%_at_50%_0%,black,transparent)]" />
+    <section className="relative overflow-hidden bg-ink-950">
+      {/* Background */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_80%_20%,rgba(14,124,123,0.35),transparent)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_50%_at_0%_100%,rgba(242,108,90,0.10),transparent)] pointer-events-none" />
+      <div className="absolute inset-0 bg-grid-pattern-dark bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_30%,black,transparent)] pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-24 md:pt-24 md:pb-32">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-20 md:pt-24 md:pb-28">
+        <div className="grid lg:grid-cols-2 gap-14 lg:gap-16 items-center">
           {/* Left: copy */}
           <div className="max-w-xl opacity-0 animate-fade-up">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur border border-ink-100 text-xs font-medium text-ink-700 mb-7 shadow-sm">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-ink-200 mb-7">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75 animate-ping" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-500" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-400" />
               </span>
               AI, software and cloud engineering
             </div>
 
-            <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight text-ink leading-[1.02] text-balance">
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08] text-balance">
               AI, software engineering and{" "}
-              <span className="italic text-teal-600">consulting.</span>
+              <span className="bg-gradient-to-r from-teal-300 to-teal-400 bg-clip-text text-transparent">
+                consulting
+              </span>
             </h1>
 
-            <p className="mt-7 text-lg md:text-xl text-ink-500 leading-relaxed max-w-lg">
+            <p className="mt-6 text-lg text-ink-300 leading-relaxed max-w-lg">
               We help companies design, build and review AI, software and
               cloud systems, and we build our own healthcare AI products.
             </p>
 
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 href="/services"
-                className="group inline-flex items-center gap-2 bg-ink text-white px-6 py-3.5 rounded-full text-sm font-medium hover:bg-ink-800 transition-all shadow-lg shadow-ink/10 hover:shadow-xl hover:shadow-ink/20"
+                className="group inline-flex items-center gap-2 bg-teal-500 text-white px-6 py-3.5 rounded-lg text-sm font-semibold hover:bg-teal-400 transition-colors shadow-lg shadow-teal-500/20"
               >
                 Explore services
                 <ArrowRight
@@ -44,17 +51,25 @@ export default function Hero() {
                 />
               </Link>
               <Link
-                href="/#products"
-                className="inline-flex items-center gap-2 bg-white text-ink px-6 py-3.5 rounded-full text-sm font-medium border border-ink-200 hover:border-ink-400 hover:bg-ink-50 transition-all"
+                href="/#contact"
+                className="inline-flex items-center gap-2 bg-white/5 text-white px-6 py-3.5 rounded-lg text-sm font-semibold border border-white/15 hover:bg-white/10 transition-colors"
               >
-                Our healthcare products
+                Talk to us
               </Link>
             </div>
 
-            {/* Affiliation */}
-            <div className="mt-14 pt-8 border-t border-ink-100">
-              <p className="text-xs text-ink-500">NVIDIA Inception member</p>
-            </div>
+            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
+              {heroPoints.map((p) => (
+                <li key={p} className="flex items-center gap-2 text-sm text-ink-300">
+                  <CheckCircle2 size={16} className="text-teal-400 shrink-0" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-10 pt-6 border-t border-white/10 text-xs text-ink-400">
+              NVIDIA Inception member
+            </p>
           </div>
 
           {/* Right: assessment visual */}
@@ -101,9 +116,9 @@ function AssessmentVisual() {
   return (
     <div className="relative">
       {/* Background card */}
-      <div className="absolute -inset-4 bg-gradient-to-br from-teal-100/60 to-coral-100/40 rounded-[2rem] blur-2xl" />
+      <div className="absolute -inset-4 bg-gradient-to-br from-teal-400/20 to-coral-400/10 rounded-[2rem] blur-2xl" />
 
-      <div className="relative bg-white rounded-3xl shadow-2xl shadow-ink-900/10 border border-ink-100 p-6 sm:p-7 overflow-hidden">
+      <div className="relative bg-white rounded-2xl shadow-2xl shadow-black/40 border border-ink-100 p-6 sm:p-7 overflow-hidden">
         <div className="absolute top-0 right-0 w-40 h-40 bg-teal-100/50 rounded-full blur-3xl" />
 
         {/* Header */}

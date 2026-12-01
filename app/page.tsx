@@ -93,7 +93,7 @@ export default function HomePage() {
       <Hero />
 
       {/* Two-pillar strip */}
-      <section className="relative border-y border-ink-100 bg-ink-50/40">
+      <section className="relative border-b border-ink-100 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-ink-200">
             {pillars.map((p) => (
@@ -105,7 +105,7 @@ export default function HomePage() {
                 <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-2">
                   {p.label}
                 </p>
-                <p className="flex items-start justify-between gap-4 font-display text-xl md:text-2xl font-medium text-ink tracking-tight leading-snug">
+                <p className="flex items-start justify-between gap-4 font-display text-xl md:text-2xl font-semibold text-ink tracking-tight leading-snug">
                   {p.title}
                   <ArrowRight
                     size={18}
@@ -122,25 +122,21 @@ export default function HomePage() {
       </section>
 
       {/* Who we help */}
-      <section id="who-we-help" className="scroll-mt-24 py-24 md:py-32">
+      <section id="who-we-help" className="scroll-mt-24 py-20 md:py-28 bg-ink-50/60">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div data-reveal className="grid lg:grid-cols-12 gap-10 mb-14">
-            <div className="lg:col-span-5">
+          <div data-reveal className="max-w-3xl mx-auto text-center mb-14">
               <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
-                Who we help
-              </p>
-              <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
-                Engineering support at each{" "}
-                <span className="italic text-teal-600">stage.</span>
-              </h2>
-            </div>
-            <div className="lg:col-span-6 lg:col-start-7">
-              <p className="text-lg text-ink-500 leading-relaxed">
+              Who we help
+            </p>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
+              Engineering support at each{" "}
+              <span className="text-teal-600">stage</span>
+            </h2>
+            <p className="mt-5 text-lg text-ink-500 leading-relaxed">
                 We work with startups, growing and established companies, and
                 digital health organisations. Hospitals, clinics and labs can
                 also work with us as pilot partners for our products.
-              </p>
-            </div>
+            </p>
           </div>
 
           <div data-reveal className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
@@ -158,7 +154,7 @@ export default function HomePage() {
                   <p className="text-[11px] uppercase tracking-widest text-ink-400 font-semibold">
                     {a.eyebrow}
                   </p>
-                  <h3 className="mt-1.5 font-display text-xl font-medium text-ink tracking-tight leading-snug">
+                  <h3 className="mt-1.5 font-display text-xl font-semibold text-ink tracking-tight leading-snug">
                     {a.title}
                   </h3>
                   <ul className="mt-4 space-y-2">
@@ -187,7 +183,7 @@ export default function HomePage() {
             {stats.map((st) => (
               <div key={st.label} className="lg:border-l lg:border-white/10 lg:pl-8 lg:first:border-l-0 lg:first:pl-0">
                 <dt className="sr-only">{st.label}</dt>
-                <dd className="font-display text-4xl md:text-5xl font-medium text-white tracking-tight">
+                <dd className="font-display text-3xl md:text-4xl font-semibold text-white tracking-tight">
                   {st.value}
                 </dd>
                 <dd className="mt-2 text-sm text-ink-300 leading-snug">
@@ -200,29 +196,25 @@ export default function HomePage() {
       </section>
 
       {/* Services */}
-      <section id="services" className="scroll-mt-24 py-24 md:py-32">
+      <section id="services" className="scroll-mt-24 py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div data-reveal className="grid lg:grid-cols-12 gap-10 mb-14">
-            <div className="lg:col-span-5">
+          <div data-reveal className="max-w-3xl mx-auto text-center mb-14">
               <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
-                Services
-              </p>
-              <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
-                Consulting and contract{" "}
-                <span className="italic text-teal-600">engineering.</span>
-              </h2>
-            </div>
-            <div className="lg:col-span-6 lg:col-start-7">
-              <p className="text-lg text-ink-500 leading-relaxed">
+              Services
+            </p>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
+              Consulting and contract{" "}
+              <span className="text-teal-600">engineering</span>
+            </h2>
+            <p className="mt-5 text-lg text-ink-500 leading-relaxed">
                 Most engagements start with a two-week assessment to agree
                 what is worth building before committing to a larger
                 project.
-              </p>
-            </div>
+            </p>
           </div>
 
           {/* Featured assessment */}
-          <div data-reveal className="relative overflow-hidden bg-ink-950 rounded-3xl p-8 md:p-12 noise-overlay mb-6">
+          <div data-reveal className="relative overflow-hidden bg-ink-950 rounded-2xl p-8 md:p-12 noise-overlay mb-6">
             <div className="absolute inset-0 bg-gradient-to-br from-teal-500/10 via-transparent to-coral-400/5" />
             <div className="absolute -top-24 -right-24 w-72 h-72 bg-teal-500/15 blur-3xl rounded-full" />
             <div className="relative grid lg:grid-cols-2 gap-10">
@@ -230,7 +222,7 @@ export default function HomePage() {
                 <p className="text-xs uppercase tracking-widest text-teal-400 font-semibold mb-5">
                   Where most clients start
                 </p>
-                <h3 className="font-display text-3xl md:text-4xl font-medium tracking-tight text-white leading-[1.1] text-balance">
+                <h3 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-white leading-[1.1] text-balance">
                   {assessment.title}
                 </h3>
                 <p className="mt-4 text-base text-ink-300 leading-relaxed">
@@ -256,7 +248,7 @@ export default function HomePage() {
                 </ul>
                 <Link
                   href="/contact?subject=services"
-                  className="group mt-8 inline-flex items-center gap-2 bg-white text-ink px-6 py-3.5 rounded-full text-sm font-medium hover:bg-teal-50 transition-all"
+                  className="group mt-8 inline-flex items-center gap-2 bg-white text-ink px-6 py-3.5 rounded-lg text-sm font-medium hover:bg-teal-50 transition-all"
                 >
                   Scope an assessment
                   <ArrowRight
@@ -305,25 +297,21 @@ export default function HomePage() {
       </section>
 
       {/* Products */}
-      <section id="products" className="scroll-mt-24 py-24 md:py-32">
+      <section id="products" className="scroll-mt-24 py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div data-reveal className="grid lg:grid-cols-12 gap-10 mb-16">
-            <div className="lg:col-span-5">
+          <div data-reveal className="max-w-3xl mx-auto text-center mb-16">
               <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
-                Our products
-              </p>
-              <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
-                Healthcare AI{" "}
-                <span className="italic text-teal-600">products.</span>
-              </h2>
-            </div>
-            <div className="lg:col-span-6 lg:col-start-7">
-              <p className="text-lg text-ink-500 leading-relaxed">
+              Our products
+            </p>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
+              Healthcare AI{" "}
+              <span className="text-teal-600">products</span>
+            </h2>
+            <p className="mt-5 text-lg text-ink-500 leading-relaxed">
                 We are developing two products: post-discharge remote patient
                 monitoring and a FHIR interoperability toolkit. Both are in
                 active development and open to pilot partners.
-              </p>
-            </div>
+            </p>
           </div>
 
           <div data-reveal className="grid md:grid-cols-2 gap-5">
@@ -335,11 +323,11 @@ export default function HomePage() {
       </section>
 
       {/* Why work with us */}
-      <section className="pb-24 md:pb-32">
+      <section className="py-20 md:py-28 bg-ink-50/60 border-t border-ink-100">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div data-reveal className="max-w-2xl mb-12">
-            <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
-              Why work <span className="italic text-teal-600">with us.</span>
+          <div data-reveal className="max-w-3xl mx-auto text-center mb-12">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
+              Why work <span className="text-teal-600">with us</span>
             </h2>
           </div>
           <div data-reveal className="grid md:grid-cols-3 gap-5">
@@ -354,7 +342,7 @@ export default function HomePage() {
                   <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-teal-50 to-teal-100/50 border border-teal-100 flex items-center justify-center mb-5">
                     <Icon size={20} className="text-teal-600" strokeWidth={1.8} />
                   </div>
-                  <h3 className="font-display text-xl font-medium text-ink tracking-tight mb-2">
+                  <h3 className="font-display text-xl font-semibold text-ink tracking-tight mb-2">
                     {t.title}
                   </h3>
                   <p className="text-sm text-ink-500 leading-relaxed">
@@ -378,9 +366,9 @@ export default function HomePage() {
               <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
                 Contact
               </p>
-              <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
+              <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
                 Discuss your{" "}
-                <span className="italic text-teal-600">project.</span>
+                <span className="text-teal-600">project</span>
               </h2>
               <p className="mt-5 text-lg text-ink-500 leading-relaxed">
                 Tell us what you are building and where you need help, and we
@@ -415,7 +403,7 @@ export default function HomePage() {
             <div className="lg:col-span-7">
               <Suspense
                 fallback={
-                  <div className="h-96 bg-white rounded-3xl border border-ink-100 animate-pulse" />
+                  <div className="h-96 bg-white rounded-2xl border border-ink-100 animate-pulse" />
                 }
               >
                 <ContactForm />
@@ -442,11 +430,11 @@ function FocusBlock({
   items: string[];
 }) {
   return (
-    <div className="group relative bg-white border border-ink-100 rounded-3xl p-8 md:p-10 hover:border-teal-200 hover:shadow-xl hover:shadow-teal-500/10 transition-all duration-300">
+    <div className="group relative bg-white border border-ink-100 rounded-2xl p-8 md:p-10 hover:border-teal-200 hover:shadow-xl hover:shadow-teal-500/10 transition-all duration-300">
       <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-teal-50 to-transparent rounded-bl-3xl rounded-tr-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
       <div className="relative">
         <div className="flex items-center justify-between gap-4 mb-5">
-          <p className="font-display text-2xl font-medium text-teal-600">
+          <p className="font-display text-2xl font-semibold text-teal-600">
             {number}
           </p>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-coral-50 border border-coral-100 text-[10px] uppercase tracking-wider font-semibold text-coral-600">
@@ -454,7 +442,7 @@ function FocusBlock({
             In development
           </span>
         </div>
-        <h3 className="font-display text-2xl md:text-3xl font-medium text-ink mb-4 tracking-tight leading-[1.15] text-balance">
+        <h3 className="font-display text-2xl md:text-3xl font-semibold text-ink mb-4 tracking-tight leading-[1.15] text-balance">
           {title}
         </h3>
         <p className="text-base text-ink-500 leading-relaxed">{description}</p>
