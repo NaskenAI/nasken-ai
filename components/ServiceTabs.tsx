@@ -84,14 +84,14 @@ export default function ServiceTabs() {
         role="tabpanel"
         aria-labelledby={`tab-${s.slug}`}
         tabIndex={0}
-        className="mt-6 grid lg:grid-cols-12 gap-8 lg:gap-12 bg-white border border-ink-100 rounded-3xl p-6 sm:p-8 md:p-10 animate-fade-in"
+        className="mt-6 grid lg:grid-cols-12 gap-8 lg:gap-12 bg-white border border-ink-100 rounded-2xl p-6 sm:p-8 md:p-10 animate-fade-in"
       >
         <div className="lg:col-span-5">
-          <p className="font-display text-xl font-medium text-teal-600 mb-3">
+          <p className="font-display text-xl font-semibold text-teal-600 mb-3">
             {String(active + 1).padStart(2, "0")}
             <span className="text-ink-300"> / {String(services.length).padStart(2, "0")}</span>
           </p>
-          <h3 className="font-display text-2xl md:text-3xl font-medium text-ink tracking-tight leading-[1.15] text-balance">
+          <h3 className="font-display text-2xl md:text-3xl font-semibold text-ink tracking-tight leading-[1.15] text-balance">
             {s.title}
           </h3>
           <p className="mt-3 text-base text-ink-500 leading-relaxed">
@@ -123,7 +123,7 @@ export default function ServiceTabs() {
               key={sub.title}
               className="bg-ink-50/50 border border-ink-100 rounded-2xl p-5 hover:border-teal-200 hover:bg-white transition-all"
             >
-              <h4 className="font-display text-lg font-medium text-ink tracking-tight leading-snug">
+              <h4 className="font-display text-lg font-semibold text-ink tracking-tight leading-snug">
                 {sub.title}
               </h4>
               <p className="mt-2 text-sm text-ink-500 leading-relaxed">{sub.line}</p>

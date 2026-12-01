@@ -80,7 +80,7 @@ export default function AboutPage() {
         title={
           <>
             An AI and software engineering company, building{" "}
-            <span className="italic text-teal-600">healthcare products</span>{" "}
+            <span className="text-teal-600">healthcare products</span>{" "}
             of its own.
           </>
         }
@@ -95,8 +95,8 @@ export default function AboutPage() {
                 <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
                   Our story
                 </p>
-                <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
-                  Company overview.
+                <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
+                  Company overview
                 </h2>
               </div>
             </div>
@@ -128,14 +128,14 @@ export default function AboutPage() {
       {/* Vision */}
       <section className="py-16 md:py-20">
         <div className="max-w-5xl mx-auto px-6 lg:px-10">
-          <div className="relative bg-gradient-to-br from-teal-50 via-white to-coral-50 rounded-3xl p-10 md:p-16 border border-teal-100/60 overflow-hidden">
+          <div className="relative bg-gradient-to-br from-teal-50 via-white to-coral-50 rounded-2xl p-10 md:p-16 border border-teal-100/60 overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-teal-200/30 blur-3xl rounded-full" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-coral-200/20 blur-3xl rounded-full" />
             <div className="relative">
               <p className="text-xs uppercase tracking-widest text-teal-700 font-semibold mb-5">
                 Our vision
               </p>
-              <p className="font-display text-2xl md:text-3xl font-medium text-ink leading-[1.25] tracking-tight text-balance">
+              <p className="font-display text-2xl md:text-3xl font-semibold text-ink leading-[1.25] tracking-tight text-balance">
                 To make data-driven care practical in both hospital and home
                 settings, and to help reduce preventable complications after
                 discharge.
@@ -152,9 +152,9 @@ export default function AboutPage() {
             <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
               Our products
             </p>
-            <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
               Products in{" "}
-              <span className="italic text-teal-600">development.</span>
+              <span className="text-teal-600">development</span>
             </h2>
             <p className="mt-5 text-base text-ink-500 leading-relaxed">
               Looking for engineering help instead?{" "}
@@ -190,9 +190,9 @@ export default function AboutPage() {
             <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
               Technology &amp; approach
             </p>
-            <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
               How we build clinical{" "}
-              <span className="italic text-teal-600">software.</span>
+              <span className="text-teal-600">software</span>
             </h2>
           </div>
 
@@ -209,7 +209,7 @@ export default function AboutPage() {
                     strokeWidth={1.8}
                   />
                 </div>
-                <h3 className="font-display text-xl font-medium text-ink mb-2 tracking-tight">
+                <h3 className="font-display text-xl font-semibold text-ink mb-2 tracking-tight">
                   {p.title}
                 </h3>
                 <p className="text-sm text-ink-500 leading-relaxed">
@@ -225,7 +225,7 @@ export default function AboutPage() {
       <section className="py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="max-w-2xl mb-12">
-            <h2 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.1] text-balance">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
               Affiliations
             </h2>
           </div>
@@ -236,7 +236,7 @@ export default function AboutPage() {
                 key={r.name}
                 className="bg-white border border-ink-100 rounded-2xl p-6 hover:border-teal-200 transition-all"
               >
-                <h3 className="font-display text-lg font-medium text-ink tracking-tight mb-2">
+                <h3 className="font-display text-lg font-semibold text-ink tracking-tight mb-2">
                   {r.name}
                 </h3>
                 <p className="text-sm text-ink-500 leading-relaxed">

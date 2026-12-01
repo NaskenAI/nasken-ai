@@ -51,13 +51,15 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["var(--font-fraunces)", "ui-serif", "Georgia", "serif"],
+        display: ["var(--font-plus-jakarta)", "ui-sans-serif", "system-ui", "sans-serif"],
         sans: ["var(--font-plus-jakarta)", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       backgroundImage: {
         "grid-pattern":
           "linear-gradient(to right, rgba(11,31,42,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(11,31,42,0.04) 1px, transparent 1px)",
+        "grid-pattern-dark":
+          "linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)",
         "radial-fade":
           "radial-gradient(ellipse 80% 50% at 50% -20%, rgba(14,124,123,0.18), transparent)",
       },

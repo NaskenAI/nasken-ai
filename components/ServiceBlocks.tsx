@@ -21,11 +21,11 @@ export default function ServiceBlocks() {
               <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-50 to-teal-100/50 border border-teal-100 flex items-center justify-center">
                 <Icon size={18} className="text-teal-600" strokeWidth={1.8} />
               </span>
-              <span className="font-display text-xl font-medium text-teal-600">
+              <span className="font-display text-xl font-semibold text-teal-600">
                 {String(i + 1).padStart(2, "0")}
               </span>
             </div>
-            <h3 className="font-display text-2xl md:text-3xl font-medium text-ink tracking-tight leading-[1.15] text-balance">
+            <h3 className="font-display text-2xl md:text-3xl font-semibold text-ink tracking-tight leading-[1.15] text-balance">
               {s.title}
             </h3>
             <p className="mt-3 text-base text-ink-500 leading-relaxed">
@@ -58,7 +58,7 @@ export default function ServiceBlocks() {
                 key={sub.title}
                 className="bg-white border border-ink-100 rounded-2xl p-5 hover:border-teal-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-teal-500/5 transition-all"
               >
-                <h4 className="font-display text-lg font-medium text-ink tracking-tight leading-snug">
+                <h4 className="font-display text-lg font-semibold text-ink tracking-tight leading-snug">
                   {sub.title}
                 </h4>
                 <p className="mt-2 text-sm text-ink-500 leading-relaxed">

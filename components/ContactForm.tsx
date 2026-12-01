@@ -156,11 +156,11 @@ export default function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="max-w-2xl mx-auto bg-white border border-teal-200 rounded-3xl p-10 md:p-14 text-center">
+      <div className="max-w-2xl mx-auto bg-white border border-teal-200 rounded-2xl p-10 md:p-14 text-center">
         <div className="w-16 h-16 rounded-full bg-teal-50 border border-teal-100 flex items-center justify-center mx-auto mb-6">
           <Check size={28} className="text-teal-600" strokeWidth={2.5} />
         </div>
-        <h3 className="font-display text-2xl md:text-3xl font-medium text-ink tracking-tight mb-3">
+        <h3 className="font-display text-2xl md:text-3xl font-semibold text-ink tracking-tight mb-3">
           Thanks — we&apos;ve got your message.
         </h3>
         <p className="text-base text-ink-500 leading-relaxed max-w-md mx-auto">
@@ -199,7 +199,7 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="relative max-w-2xl mx-auto bg-white border border-ink-100 rounded-3xl p-8 md:p-10 shadow-sm"
+      className="relative max-w-2xl mx-auto bg-white border border-ink-100 rounded-2xl p-8 md:p-10 shadow-sm"
     >
       {/* Subject pills */}
       <fieldset className="mb-8">
@@ -388,7 +388,7 @@ export default function ContactForm() {
             !form.email ||
             !form.message
           }
-          className="group inline-flex items-center justify-center gap-2 bg-ink text-white px-7 py-3.5 rounded-full text-sm font-medium hover:bg-ink-800 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+          className="group inline-flex items-center justify-center gap-2 bg-ink text-white px-7 py-3.5 rounded-lg text-sm font-medium hover:bg-ink-800 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
         >
           {sending ? "Sending…" : "Send message"}
           {sending ? (
