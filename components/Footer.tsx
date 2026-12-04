@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Mail, Linkedin, Instagram, Facebook } from "lucide-react";
+import { Mail, Linkedin } from "lucide-react";
 import { audiences, services } from "@/components/servicesData";
+import { company } from "@/components/company";
 
 const linkColumns = [
   {
@@ -108,27 +109,14 @@ export default function Footer() {
               Connect
             </h4>
             <div className="flex gap-3">
-              {/* TODO: Add your social links here */}
               <a
-                href="#"
-                aria-label="LinkedIn"
+                href={company.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Nasken AI on LinkedIn"
                 className="w-10 h-10 rounded-full border border-ink-700 flex items-center justify-center text-ink-300 hover:text-white hover:border-teal-400 hover:bg-teal-500/10 transition-all"
               >
                 <Linkedin size={16} />
-              </a>
-              <a
-                href="#"
-                aria-label="Instagram"
-                className="w-10 h-10 rounded-full border border-ink-700 flex items-center justify-center text-ink-300 hover:text-white hover:border-teal-400 hover:bg-teal-500/10 transition-all"
-              >
-                <Instagram size={16} />
-              </a>
-              <a
-                href="#"
-                aria-label="Facebook"
-                className="w-10 h-10 rounded-full border border-ink-700 flex items-center justify-center text-ink-300 hover:text-white hover:border-teal-400 hover:bg-teal-500/10 transition-all"
-              >
-                <Facebook size={16} />
               </a>
             </div>
           </div>
@@ -136,18 +124,15 @@ export default function Footer() {
 
         {/* Bottom strip */}
         <div className="mt-12 pt-8 border-t border-ink-800 flex flex-col md:flex-row justify-between gap-4 text-xs text-ink-400">
-          {/* <p>
-            © {new Date().getFullYear()} Nasken AI Private Limited. All rights
-            reserved. <span className="hidden md:inline">·</span>{" "}
-            <span className="block md:inline mt-1 md:mt-0">
-              CIN: U58200KA2026PTC218628
-            </span>
-          </p> */}
+          <p>
+            © {new Date().getFullYear()} {company.legalName} All rights
+            reserved.
+          </p>
           <div className="flex gap-5">
-            <Link href="#" className="hover:text-white transition-colors">
+            <Link href="/privacy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
-            <Link href="#" className="hover:text-white transition-colors">
+            <Link href="/terms" className="hover:text-white transition-colors">
               Terms of Service
             </Link>
           </div>

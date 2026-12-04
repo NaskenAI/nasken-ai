@@ -366,8 +366,14 @@ export default function ContactForm() {
       <div className="mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-ink-100">
         <div className="text-xs text-ink-500 leading-relaxed max-w-xs">
           <p>
-            By submitting, you agree to our{" "}
-            <a href="#" className="text-teal-600 hover:underline">
+            We handle your details as set out in our{" "}
+            {/* New tab, so a half-written message is not lost. */}
+            <a
+              href="/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-teal-600 hover:underline"
+            >
               Privacy Policy
             </a>
             .

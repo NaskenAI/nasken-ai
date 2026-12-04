@@ -41,7 +41,7 @@ const focusBlocks = [
     number: "02",
     title: "FHIR health-data interoperability toolkit",
     description:
-      "Much of the clinical data held by Indian hospitals and labs is stored in CSVs, spreadsheets and legacy formats that other systems cannot read. We are building a toolkit that converts this data into standards-conformant FHIR, including mapping and validation.",
+      "Much of the clinical data held by hospitals, clinics and labs is stored in CSVs, spreadsheets and legacy formats that other systems cannot read. We are building a toolkit that converts this data into standards-conformant FHIR, including mapping and validation.",
     listLabel: "Five components",
     items: [
       "Legacy-to-FHIR mapping",

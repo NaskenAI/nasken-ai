@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import { assessment } from "@/components/servicesData";
+import { company } from "@/components/company";
 import ServiceBlocks from "@/components/ServiceBlocks";
 
 const description =
@@ -200,6 +201,14 @@ export default function ServicesPage() {
                     className="group-hover:translate-x-0.5 transition-transform"
                   />
                 </Link>
+                <a
+                  href={company.booking}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-white px-6 py-3.5 rounded-lg text-sm font-medium border border-ink-700 hover:border-teal-400 hover:bg-white/5 transition-all"
+                >
+                  Book a call
+                </a>
                 <a
                   href="mailto:info@nasken.ai"
                   className="inline-flex items-center gap-2 text-white px-6 py-3.5 rounded-lg text-sm font-medium border border-ink-700 hover:border-teal-400 hover:bg-white/5 transition-all"
