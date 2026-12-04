@@ -30,6 +30,12 @@ const HUBSPOT_SUBMIT_URL =
 
 const DEFAULT_PAGE_URI = "https://www.nasken.ai/contact";
 
+// Public identifiers of the HubSpot account and form (not secrets).
+// HUBSPOT_PORTAL_ID and HUBSPOT_FORM_GUID can override them, e.g. to test
+// against another form.
+const DEFAULT_HUBSPOT_PORTAL_ID = "248251415";
+const DEFAULT_HUBSPOT_FORM_GUID = "98bb235f-8a1f-4c4a-826d-44a26c7f7d07";
+
 /**
  * Per-IP rate limiting, held in module memory.
  *
@@ -146,12 +152,12 @@ export async function POST(req: Request) {
     );
   }
 
-  const portalId = process.env.HUBSPOT_PORTAL_ID;
-  const formGuid = process.env.HUBSPOT_FORM_GUID;
+  const portalId = process.env.HUBSPOT_PORTAL_ID || DEFAULT_HUBSPOT_PORTAL_ID;
+  const formGuid = process.env.HUBSPOT_FORM_GUID || DEFAULT_HUBSPOT_FORM_GUID;
 
   if (!portalId || !formGuid) {
     console.error(
-      "Contact form is not configured: HUBSPOT_PORTAL_ID and HUBSPOT_FORM_GUID must both be set."
+      "Contact form is not configured: no HubSpot portal ID or form GUID."
     );
     return NextResponse.json(
       { error: "The contact form is not configured right now." },

@@ -17,7 +17,7 @@ Requires Node.js 18.17 or later.
 git clone https://github.com/NaskenAI/nasken-ai.git
 cd nasken-ai
 npm install
-cp .env.example .env.local   # then fill in the values
+cp .env.example .env.local   # optional; see Environment variables
 npm run dev                  # http://localhost:3000
 ```
 
@@ -31,14 +31,16 @@ npm run dev                  # http://localhost:3000
 
 ## Environment variables
 
-The contact form submits enquiries to a HubSpot form through HubSpot's unauthenticated Forms API v3 (`api.hsforms.com`). HubSpot stores each enquiry as a contact and sends the notification email. Set these in `.env.local` for local work and in the Vercel project settings for production.
+The contact form submits enquiries to a HubSpot form through HubSpot's unauthenticated Forms API v3 (`api.hsforms.com`). HubSpot stores each enquiry as a contact and sends the notification email.
+
+The portal ID and form GUID are public identifiers, so the live values are built into `app/api/contact/route.ts`. No environment variables are required. To point the form at a different HubSpot form (for example, for testing), set these in `.env.local` or in the Vercel project settings:
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `HUBSPOT_PORTAL_ID` | Yes | HubSpot account (portal) ID that owns the form |
-| `HUBSPOT_FORM_GUID` | Yes | ID of the HubSpot form that receives submissions |
+| `HUBSPOT_PORTAL_ID` | No | Overrides the HubSpot account (portal) ID |
+| `HUBSPOT_FORM_GUID` | No | Overrides the HubSpot form ID |
 
-If either is missing, `/api/contact` returns a 500 error. The form then shows an error telling the visitor to email `info@nasken.ai` directly. If HubSpot rejects a submission, the route logs the status and response body and returns a 502.
+If HubSpot rejects a submission, the route logs the status and response body and returns a 502.
 
 The HubSpot form must have fields with the internal names `email`, `firstname`, `lastname`, `phone`, `company` and `message`, and its captcha must be off. HubSpot does no spam checking on API submissions, so the route keeps its own honeypot field and per-IP rate limit. No HubSpot tracking cookie (`hutk`) is sent; the site sets no cookies.
 
@@ -105,7 +107,7 @@ public/                 Static assets
 
 ## Deployment
 
-The site deploys on [Vercel](https://vercel.com). Import the repository, add the environment variables above and deploy. With Vercel's GitHub integration, pushes to `main` deploy to production. The custom domain is set under **Settings → Domains**.
+The site deploys on [Vercel](https://vercel.com). Import the repository and deploy; no environment variables are required. With Vercel's GitHub integration, pushes to `main` deploy to production. The custom domain is set under **Settings → Domains**.
 
 ## Before launch
 
@@ -113,7 +115,6 @@ The site deploys on [Vercel](https://vercel.com). Import the repository, add the
 
 ## Licence
 
-© 2026 Nasken AI Private Limited. All rights reserved.
-CIN: U58200KA2026PTC218628
+© 2026 Nasken Inc. All rights reserved.
 
 Questions: info@nasken.ai
