@@ -113,7 +113,8 @@ export default function PrivacyPage() {
             <strong>Vercel Inc.</strong> hosts the website.
           </li>
           <li>
-            <strong>Resend</strong> delivers contact-form messages to our inbox.
+            <strong>HubSpot, Inc.</strong> stores contact-form enquiries in our
+            customer relationship management system and notifies us by email.
           </li>
           <li>
             <strong>Google</strong> (Google Workspace) hosts our email.
@@ -125,6 +126,11 @@ export default function PrivacyPage() {
           States and may also process it in other countries where they operate.
         </p>
         <p>
+          If you book a call, you do so on Calendly, which collects your name,
+          email address and any answers you give and shares them with us.
+          Calendly&rsquo;s own privacy policy applies to that booking.
+        </p>
+        <p>
           We may also disclose information if the law requires it, to protect
           our rights or the safety of others, or as part of a merger,
           acquisition or sale of assets, in which case the information would
@@ -133,7 +139,8 @@ export default function PrivacyPage() {
 
         <h2 id="retention">How long we keep it</h2>
         <p>
-          We keep enquiries and related correspondence for as long as we need
+          We keep enquiries and related correspondence in our email and CRM
+          for as long as we need
           them to reply, to carry on any business relationship you start with
           us, and to keep reasonable business records. Our hosting provider
           keeps request logs for a limited period under its own settings. You

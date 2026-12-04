@@ -23,7 +23,12 @@ const LIMITS = {
 // Deliberately simple: one shape check, not a full RFC 5322 parser.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const FROM_ADDRESS = "Nasken AI Website <noreply@nasken.ai>";
+// HubSpot "Submit data to a form (unauthenticated)", Forms API v3.
+// api.hsforms.com is the documented host and serves US-hosted accounts.
+const HUBSPOT_SUBMIT_URL =
+  "https://api.hsforms.com/submissions/v3/integration/submit";
+
+const DEFAULT_PAGE_URI = "https://www.nasken.ai/contact";
 
 /**
  * Per-IP rate limiting, held in module memory.
@@ -66,12 +71,27 @@ function str(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+// The page the form was submitted from, taken from the Referer header.
+// Only nasken.ai pages are passed on; anything else uses the default.
+function pageUri(req: Request): string {
+  const referer = req.headers.get("referer");
+  if (!referer) return DEFAULT_PAGE_URI;
+  try {
+    const url = new URL(referer);
+    const ok =
+      (url.protocol === "https:" || url.protocol === "http:") &&
+      (url.hostname === "nasken.ai" || url.hostname.endsWith(".nasken.ai"));
+    return ok ? url.toString() : DEFAULT_PAGE_URI;
+  } catch {
+    return DEFAULT_PAGE_URI;
+  }
+}
+
+// Split at the first space; a single word goes in firstname only.
+function splitName(fullName: string): { first: string; last: string } {
+  const i = fullName.indexOf(" ");
+  if (i === -1) return { first: fullName, last: "" };
+  return { first: fullName.slice(0, i), last: fullName.slice(i + 1).trim() };
 }
 
 export async function POST(req: Request) {
@@ -126,12 +146,12 @@ export async function POST(req: Request) {
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
+  const portalId = process.env.HUBSPOT_PORTAL_ID;
+  const formGuid = process.env.HUBSPOT_FORM_GUID;
 
-  if (!apiKey || !to) {
+  if (!portalId || !formGuid) {
     console.error(
-      "Contact form is not configured: RESEND_API_KEY and CONTACT_TO_EMAIL must both be set."
+      "Contact form is not configured: HUBSPOT_PORTAL_ID and HUBSPOT_FORM_GUID must both be set."
     );
     return NextResponse.json(
       { error: "The contact form is not configured right now." },
@@ -139,58 +159,48 @@ export async function POST(req: Request) {
     );
   }
 
-  const subjectLabel = SUBJECTS[subject];
-  const rows: [string, string][] = [
-    ["Subject", subjectLabel],
-    ["Name", fullName],
-    ["Email", email],
-    ["Phone", phone || "—"],
-    ["Organisation", organization || "—"],
+  const { first, last } = splitName(fullName);
+  const contactField = (name: string, value: string) => ({
+    objectTypeId: "0-1",
+    name,
+    value,
+  });
+
+  const fields = [
+    contactField("email", email),
+    contactField("firstname", first),
+    contactField("lastname", last),
+    ...(phone ? [contactField("phone", phone)] : []),
+    ...(organization ? [contactField("company", organization)] : []),
+    contactField("message", `[${SUBJECTS[subject]}] ${message}`),
   ];
 
-  const text = [
-    ...rows.map(([k, v]) => `${k}: ${v}`),
-    "",
-    "Message:",
-    message,
-  ].join("\n");
-
-  const html = [
-    ...rows.map(
-      ([k, v]) =>
-        `<p style="margin:0 0 4px"><strong>${k}:</strong> ${escapeHtml(v)}</p>`
-    ),
-    `<p style="margin:16px 0 4px"><strong>Message:</strong></p>`,
-    `<p style="margin:0;white-space:pre-wrap">${escapeHtml(message)}</p>`,
-  ].join("");
+  // No hutk: the site sets no cookies, so there is no tracking token to send.
+  const submission = {
+    fields,
+    context: { pageUri: pageUri(req), pageName: "Contact" },
+  };
 
   try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: FROM_ADDRESS,
-        to: [to],
-        reply_to: email,
-        subject: `[${subjectLabel}] ${fullName}`,
-        text,
-        html,
-      }),
-    });
+    const res = await fetch(
+      `${HUBSPOT_SUBMIT_URL}/${encodeURIComponent(portalId)}/${encodeURIComponent(formGuid)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(submission),
+      }
+    );
 
     if (!res.ok) {
       const detail = await res.text();
-      console.error(`Resend rejected the send (${res.status}): ${detail}`);
+      console.error(`HubSpot rejected the submission (${res.status}): ${detail}`);
       return NextResponse.json(
         { error: "We could not send your message." },
         { status: 502 }
       );
     }
   } catch (err) {
-    console.error("Resend request failed:", err);
+    console.error("HubSpot request failed:", err);
     return NextResponse.json(
       { error: "We could not send your message." },
       { status: 502 }

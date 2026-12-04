@@ -8,6 +8,7 @@ export const company = {
   linkedin: "https://www.linkedin.com/company/nasken/",
   governingLaw: "the Commonwealth of Massachusetts",
   courts: "the state or federal courts located in Massachusetts",
+  booking: "https://calendly.com/sandeshgv-nasken/30min",
 };
 
 // Update when either legal page changes in substance.
