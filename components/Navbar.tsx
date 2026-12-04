@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { CalendarDays, ChevronDown, Menu, X } from "lucide-react";
+import { company } from "@/components/company";
 import { usePathname } from "next/navigation";
 import { audiences, services } from "@/components/servicesData";
 
@@ -171,25 +172,38 @@ export default function Navbar() {
 
           {/* CTA */}
           <div className="hidden lg:block">
-            <Link
-              href="/contact"
+            <a
+              href={company.booking}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-ink text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-ink-800 transition-colors"
             >
-              Get in touch
-              <span aria-hidden>→</span>
-            </Link>
+              <CalendarDays size={16} />
+              Book a call
+            </a>
           </div>
 
-          {/* Mobile toggle */}
-          <button
-            onClick={() => setOpen(!open)}
-            className="lg:hidden p-2 rounded-lg text-ink hover:bg-ink-50"
-            aria-label="Toggle menu"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          {/* Mobile: compact booking button and menu toggle */}
+          <div className="lg:hidden flex items-center gap-1.5 shrink-0">
+            <a
+              href={company.booking}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap bg-ink text-white px-3 py-2 rounded-lg text-xs font-semibold hover:bg-ink-800 transition-colors"
+            >
+              <CalendarDays size={14} />
+              Book a call
+            </a>
+            <button
+              onClick={() => setOpen(!open)}
+              className="p-2 rounded-lg text-ink hover:bg-ink-50"
+              aria-label="Toggle menu"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -239,13 +253,16 @@ export default function Navbar() {
                 </div>
               );
             })}
-            <Link
-              href="/contact"
+            <a
+              href={company.booking}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="mt-2 text-center bg-ink text-white px-5 py-3 rounded-lg text-sm font-medium"
+              className="mt-2 inline-flex items-center justify-center gap-2 bg-ink text-white px-5 py-3 rounded-lg text-sm font-medium"
             >
-              Get in touch →
-            </Link>
+              <CalendarDays size={16} />
+              Book a call
+            </a>
           </nav>
         </div>
       )}

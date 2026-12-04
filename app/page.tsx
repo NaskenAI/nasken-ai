@@ -16,6 +16,7 @@ import {
 import Hero from "@/components/Hero";
 import ServiceTabs from "@/components/ServiceTabs";
 import ContactForm from "@/components/ContactForm";
+import BookingCard from "@/components/BookingCard";
 import {
   assessment,
   audiences,
@@ -401,6 +402,7 @@ export default function HomePage() {
               </p>
             </div>
             <div className="lg:col-span-7">
+              <BookingCard />
               <Suspense
                 fallback={
                   <div className="h-96 bg-white rounded-2xl border border-ink-100 animate-pulse" />
