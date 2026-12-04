@@ -1,193 +1,112 @@
-# Nasken AI — Official Website
+# Nasken AI website
 
-The official marketing website for **Nasken AI Private Limited** — a healthcare-AI company building post-discharge remote patient monitoring, and a toolkit that converts legacy clinical data into standards-conformant FHIR. Both are in active development.
+Source for [nasken.ai](https://nasken.ai), the website of Nasken AI Private Limited.
 
-🌐 **Live**: [nasken.ai](https://nasken.ai)
+Nasken AI is an AI and software engineering company. The site presents two things:
 
-Built with **Next.js 14**, **TypeScript**, **Tailwind CSS**, and **Lucide icons**. Designed to deploy in one click on **Vercel**.
+- **Services:** consulting and contract engineering, usually starting with a fixed-fee, two-week technical assessment.
+- **Products:** two healthcare AI products in active development and open to pilot partners. One is post-discharge remote patient monitoring; the other is a toolkit that converts legacy clinical data into FHIR.
 
----
+Built with Next.js 14 (App Router), TypeScript, Tailwind CSS and Lucide icons, and deployed on Vercel.
 
-## 🎨 Design
+## Getting started
 
-- **Aesthetic**: Editorial, refined, medical-grade. Not generic SaaS.
-- **Typography**: Fraunces (display, serif) + Plus Jakarta Sans (body).
-- **Palette**:
-  - **Ink** `#0B1F2A` — deep clinical navy (primary)
-  - **Teal** `#0E7C7B` — trustworthy medical accent
-  - **Coral** `#F26C5A` — warm human accent (used sparingly)
-- **Motifs**: Live ECG lines, vitals monitor, grid patterns, soft radial fades, subtle noise texture.
-
----
-
-## 📂 Project Structure
-
-```
-nasken-ai/
-├── app/
-│   ├── layout.tsx              # Root layout (fonts, navbar, footer)
-│   ├── page.tsx                # Home
-│   ├── globals.css             # Global styles + animations
-│   ├── services/page.tsx       # Services (consulting and contract engineering)
-│   ├── about/page.tsx          # About
-│   ├── contact/page.tsx        # Contact (smart form)
-│   └── api/contact/route.ts    # Contact form POST handler (Resend)
-├── components/
-│   ├── Navbar.tsx              # Sticky responsive nav with dropdowns
-│   ├── Footer.tsx              # Dark footer with social links
-│   ├── Hero.tsx                # Home hero + assessment visual
-│   ├── PageHeader.tsx          # Shared page header
-│   ├── ContactForm.tsx         # Contact form (home + /contact)
-│   ├── ServiceBlocks.tsx       # Detailed service blocks (home + /services)
-│   └── servicesData.ts         # Services, audiences, platforms and stats copy
-├── public/                     # Static assets (add your logo here)
-├── tailwind.config.ts          # Custom theme + animations
-├── next.config.js
-├── tsconfig.json
-├── package.json
-└── README.md
-```
-
----
-
-## 🚀 Quickstart
-
-### 1. Clone & install
+Requires Node.js 18.17 or later.
 
 ```bash
 git clone https://github.com/NaskenAI/nasken-ai.git
 cd nasken-ai
 npm install
+cp .env.example .env.local   # then fill in the values
+npm run dev                  # http://localhost:3000
 ```
 
-### 2. Run locally
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-### 3. Build for production
-
-```bash
-npm run build
-npm run start
-```
-
----
-
-## ☁️ Deploy to Vercel (recommended — 1 minute)
-
-### Option A — Connect GitHub repo
-
-1. Push this repo to GitHub.
-2. Go to [vercel.com/new](https://vercel.com/new).
-3. Import your repo.
-4. Vercel auto-detects Next.js. Click **Deploy**.
-5. Done — your site is live with HTTPS at `nasken-ai.vercel.app` (or your custom domain).
-
-### Option B — Vercel CLI
-
-```bash
-npm i -g vercel
-vercel
-```
-
-### Custom domain
-
-In your Vercel project: **Settings → Domains → Add `nasken.ai`**. Vercel will guide you through DNS records.
-
----
-
-## ✏️ Things to Edit Before Going Live
-
-### 1. Social media links
-**`components/Footer.tsx`** — replace the `href="#"` placeholders for LinkedIn, Instagram, Facebook with your actual URLs:
-
-```tsx
-<a href="https://linkedin.com/company/nasken-ai" ...>
-<a href="https://instagram.com/naskenai" ...>
-<a href="https://facebook.com/naskenai" ...>
-```
-
-### 2. Logo
-Replace the inline SVG icon in **`components/Navbar.tsx`** and **`components/Footer.tsx`** with your logo image:
-
-```tsx
-import Image from "next/image";
-<Image src="/logo.svg" alt="Nasken AI" width={36} height={36} />
-```
-
-Drop your logo file into `/public/logo.svg`.
-
-### 3. Contact form backend
-The form posts to `/api/contact`, which validates server-side and sends the
-message through [Resend](https://resend.com). Two environment variables are
-required — set them in `.env.local` locally and in the Vercel project settings
-for the deployed site:
-
-| Variable | Purpose |
+| Command | What it does |
 |---|---|
-| `RESEND_API_KEY` | Resend API key used to send the message |
-| `CONTACT_TO_EMAIL` | Inbox that receives contact form submissions |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npx tsc --noEmit` | Type-check |
 
-Without both set the route returns a 500 and the form shows its error state,
-which tells the user to email `info@nasken.ai` directly. The `from` address in
-`app/api/contact/route.ts` must belong to a domain verified in Resend.
+## Environment variables
 
-The route also carries a honeypot field and best-effort in-memory per-IP rate
-limiting. There is no captcha.
+The contact form sends email through [Resend](https://resend.com). Set these in `.env.local` for local work and in the Vercel project settings for production.
 
-### 4. Open Graph / Favicon
-- Add `/public/og-image.png` (1200×630) for social previews.
-- Add `/public/favicon.ico` for the browser tab icon.
-- Update `metadata` in `app/layout.tsx` if needed.
+| Variable | Required | Purpose |
+|---|---|---|
+| `RESEND_API_KEY` | Yes | Resend API key |
+| `CONTACT_TO_EMAIL` | Yes | Inbox that receives form submissions |
 
-### 5. Privacy Policy & Terms
-Add `app/privacy/page.tsx` and `app/terms/page.tsx`, then update the footer links.
+If either is missing, `/api/contact` returns a 500 error. The form then shows an error telling the visitor to email `info@nasken.ai` directly.
 
----
+The sender address (`FROM_ADDRESS` in `app/api/contact/route.ts`) must belong to a domain verified in Resend.
 
-## 🧩 Tech Stack
+## Pages
 
-| Tool | Purpose |
+| Route | Content |
 |---|---|
-| [Next.js 14](https://nextjs.org) | React framework with App Router |
-| [TypeScript](https://www.typescriptlang.org) | Type safety |
-| [Tailwind CSS](https://tailwindcss.com) | Utility-first styling |
-| [Lucide React](https://lucide.dev) | Icon library |
-| [Google Fonts](https://fonts.google.com) | Fraunces + Plus Jakarta Sans |
+| `/` | Hero, who we help, key facts, services (tabbed), platforms, healthcare products, why work with us, contact form |
+| `/services` | Technical assessment, detailed service areas, engagement models |
+| `/about` | Company overview, vision, products in development, how we build clinical software |
+| `/contact` | Contact form; `?subject=services` (or `healthcare`, `careers`, `partnership`, `general`) preselects a topic |
 
----
+## Project structure
 
-## 🎯 Pages
+```
+app/
+  layout.tsx            Root layout: font, metadata, navbar, footer
+  page.tsx              Home page
+  services/page.tsx     Services
+  about/page.tsx        About
+  contact/page.tsx      Contact
+  api/contact/route.ts  Contact form handler (validation, honeypot, rate limit, Resend)
+  globals.css           Global styles, scroll-reveal and reduced-motion rules
+components/
+  servicesData.ts       Services, audiences, platforms, stats and trust points
+  serviceIcons.ts       Icon for each service
+  Navbar.tsx            Sticky nav with dropdowns, section highlighting, mobile menu
+  Footer.tsx            Footer links
+  Hero.tsx              Home hero and example assessment card
+  PageHeader.tsx        Dark banner used at the top of inner pages
+  ServiceTabs.tsx       Tabbed services section on the home page
+  ServiceBlocks.tsx     Full service blocks on /services
+  ContactForm.tsx       Contact form (home page and /contact)
+  RevealObserver.tsx    Fades sections in as they scroll into view
+  BackToTop.tsx         Back-to-top button
+public/                 Static assets
+```
 
-| Route | Description |
-|---|---|
-| `/` | Landing page — who we help, stats, services with featured assessment, platforms, healthcare products, why work with us, contact form |
-| `/services` | Consulting and contract engineering — technical assessment, what we build, engagement models |
-| `/about` | Company story, vision, what we're building, technology pillars, affiliations |
-| `/contact` | Smart contact form with subject-aware fields and dynamic placeholders |
+## Editing content
 
----
+- **Services, audiences, platforms and stats:** edit `components/servicesData.ts`. The home page, `/services`, the navbar and the footer all read from this file. Keep stats and platforms literally true.
+- **Product descriptions:** edit `app/page.tsx` (`focusBlocks`) and `app/about/page.tsx`.
+- **Contact topics:** edit `subjectOptions` in `components/ContactForm.tsx`. Add any new topic to the `SUBJECTS` map in `app/api/contact/route.ts` too; the server rejects topics that aren't in it.
+- **Site metadata:** set in `app/layout.tsx`. Each page also exports its own `metadata`.
 
-## 🛠 Developer Notes
+## Design
 
-- All pages are **fully responsive** (mobile, tablet, desktop).
-- Uses Next.js **App Router** (server components by default; `"use client"` where needed).
-- Custom animations defined in `tailwind.config.ts` and `app/globals.css`.
+- **Font:** Plus Jakarta Sans for headings and body text, loaded with `next/font`.
+- **Colours** (defined in `tailwind.config.ts`):
+  - Ink `#0B1F2A`: text and dark sections
+  - Teal `#0E7C7B`: brand and accents
+  - Coral `#F26C5A`: used sparingly for status labels
+- **Layout:** dark hero and page banners, white navbar, light content sections, dark footer.
+- **Motion:** sections fade in on scroll. Everything is visible without JavaScript, and animation is turned off for visitors whose device is set to reduce motion.
 
----
+## Deployment
 
-## 📄 License
+The site deploys on [Vercel](https://vercel.com). Import the repository, add the environment variables above and deploy. With Vercel's GitHub integration, pushes to `main` deploy to production. The custom domain is set under **Settings → Domains**.
+
+## Before launch
+
+- Replace the `#` placeholder social links in `components/Footer.tsx`.
+- Add privacy policy and terms pages and update the footer links. The contact form's "Privacy Policy" link also points to `#`.
+- Add an Open Graph image (`public/og-image.png`, 1200×630).
+
+## Licence
 
 © 2026 Nasken AI Private Limited. All rights reserved.
 CIN: U58200KA2026PTC218628
 
----
-
-## 📬 Questions?
-
-Email **info@nasken.ai** or open an issue on this repo.
-# nasken-ai
+Questions: info@nasken.ai
