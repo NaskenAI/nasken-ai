@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, FileText } from "lucide-react";
+import { ArrowRight, CalendarDays, CheckCircle2, FileText } from "lucide-react";
 import { company } from "@/components/company";
 
 const heroPoints = [
@@ -41,9 +41,18 @@ export default function Hero() {
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
+              <a
+                href={company.booking}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-teal-500 text-white px-6 py-3.5 rounded-lg text-sm font-semibold hover:bg-teal-400 transition-colors shadow-lg shadow-teal-500/20"
+              >
+                <CalendarDays size={16} />
+                Book a 30-minute call
+              </a>
               <Link
                 href="/services"
-                className="group inline-flex items-center gap-2 bg-teal-500 text-white px-6 py-3.5 rounded-lg text-sm font-semibold hover:bg-teal-400 transition-colors shadow-lg shadow-teal-500/20"
+                className="group inline-flex items-center gap-2 bg-white/5 text-white px-6 py-3.5 rounded-lg text-sm font-semibold border border-white/15 hover:bg-white/10 transition-colors"
               >
                 Explore services
                 <ArrowRight
@@ -51,14 +60,6 @@ export default function Hero() {
                   className="group-hover:translate-x-0.5 transition-transform"
                 />
               </Link>
-              <a
-                href={company.booking}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white/5 text-white px-6 py-3.5 rounded-lg text-sm font-semibold border border-white/15 hover:bg-white/10 transition-colors"
-              >
-                Book a 30-minute call
-              </a>
             </div>
 
             <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
