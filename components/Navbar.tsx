@@ -5,7 +5,6 @@ import { useState, useEffect } from "react";
 import { CalendarDays, ChevronDown, Menu, X } from "lucide-react";
 import { company } from "@/components/company";
 import { usePathname } from "next/navigation";
-import { audiences, services } from "@/components/servicesData";
 
 type NavItem = {
   href: string;
@@ -16,22 +15,7 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
-  {
-    href: "/services",
-    label: "Services",
-    section: "services",
-    children: [
-      { href: "/services#assessment", label: "Two-week technical assessment" },
-      ...services.map((s) => ({ href: `/services#${s.slug}`, label: s.title })),
-    ],
-  },
-  {
-    href: "/#who-we-help",
-    label: "Who we help",
-    section: "who-we-help",
-    children: audiences.map((a) => ({ href: `/#${a.slug}`, label: a.title })),
-  },
-  { href: "/#products", label: "Products", section: "products" },
+  { href: "/#services", label: "Services", section: "services" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact", section: "contact" },
 ];

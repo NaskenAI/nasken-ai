@@ -1,249 +1,77 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import { UserRound } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
-import {
-  HeartPulse,
-  Brain,
-  Layers,
-  Stethoscope,
-  Sparkles,
-  Cpu,
-  Lock,
-  Zap,
-  Eye,
-  Award,
-} from "lucide-react";
+import { company, external } from "@/components/company";
 
-const offerings = [
-  {
-    icon: Stethoscope,
-    label: "At-home wound assessment for diabetic foot ulcers",
-  },
-  { icon: HeartPulse, label: "Structured post-discharge recovery tracking" },
-  {
-    icon: Layers,
-    label: "Legacy clinical data to FHIR conversion and validation",
-  },
-  { icon: Brain, label: "Terminology mapping and data-quality reporting" },
-];
+const description =
+  "Nasken is an AI, software engineering and cloud consulting company based in Boston, founded by Sandesh GV in 2025.";
 
-const techPillars = [
-  {
-    icon: Cpu,
-    title: "Production-grade ML",
-    description:
-      "Machine learning and data engineering practices suited to systems that run in production.",
+export const metadata: Metadata = {
+  title: "About | Nasken",
+  description,
+  alternates: { canonical: "https://www.nasken.ai/about" },
+  openGraph: {
+    title: "About | Nasken",
+    description,
+    url: "https://www.nasken.ai/about",
+    siteName: "Nasken",
+    type: "website",
   },
-  {
-    icon: Sparkles,
-    title: "Clinical decision support",
-    description:
-      "Applied ML for wound assessment and recovery tracking, built to support a clinician's judgement rather than replace it.",
-  },
-  {
-    icon: Lock,
-    title: "Secure by design",
-    description:
-      "Consent capture, audit logging and data minimisation built in from the start.",
-  },
-  {
-    icon: Layers,
-    title: "Standards-first data",
-    description:
-      "FHIR R4 as the target format, with conformance validation and terminology mapping treated as first-class problems.",
-  },
-  {
-    icon: Eye,
-    title: "Explainable AI",
-    description:
-      "Models that show the basis for their outputs, so clinicians can review them.",
-  },
-  {
-    icon: Zap,
-    title: "Low-latency inference",
-    description:
-      "Inference pipelines designed to fit into clinical workflows in hospital and home settings.",
-  },
-];
+  twitter: { card: "summary_large_image", title: "About | Nasken", description },
+};
 
-const recognitions = [
-  {
-    name: "NVIDIA Inception Program",
-    description: "Member of NVIDIA's startup programme.",
-  },
-];
+const link = "text-teal-700 underline underline-offset-4 hover:text-teal-800";
 
 export default function AboutPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="About Nasken"
-        title={
-          <>
-            An AI and software engineering company, building{" "}
-            <span className="text-teal-600">healthcare products</span>{" "}
-            of its own.
-          </>
-        }
-      />
+      <PageHeader title="About Nasken" />
 
-      {/* Story */}
-      <section className="py-16 md:py-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-4">
-              <div className="sticky top-28">
-                <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
-                  Our story
-                </p>
-                <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
-                  Company overview
-                </h2>
-              </div>
-            </div>
-            <div className="lg:col-span-7 lg:col-start-6 space-y-5 text-lg text-ink-600 leading-relaxed">
-              <p>
-                <strong className="text-ink font-medium">Nasken AI</strong> is
-                an AI and software engineering company. We take on consulting
-                and contract engineering projects, and we build healthcare
-                products of our own.
-              </p>
-              <p>
-                We&apos;re building two things: remote patient monitoring for
-                the period after discharge, and a toolkit that converts legacy
-                clinical data into standards-conformant FHIR. Both are in
-                active development. Consent, auditability, and data
-                minimisation are design constraints from the start rather than
-                retrofits.
-              </p>
-              <p>
-                We&apos;re an early-stage, pre-revenue startup backed by angel
-                investment, currently focused on core platform development,
-                pilot programs, and clinical partnerships.
-              </p>
-            </div>
-          </div>
+      <section className="py-16 md:py-24">
+        <div className="max-w-3xl mx-auto px-6 lg:px-10 space-y-6 text-lg text-ink-600 leading-relaxed">
+          <p>
+            Nasken is an AI, software engineering and cloud consulting company based in Boston,
+            working with clients worldwide. We help companies design, build and review AI and
+            cloud systems that hold up in daily use, inside their own cloud accounts.
+          </p>
+          <p>Nasken is an NVIDIA Inception member.</p>
+          <p>
+            We work with startups, scale-ups and established companies. Healthcare work,
+            including EHR integration, FHIR engineering and clinical AI evaluation, is handled
+            by our healthcare practice,{" "}
+            <a href={company.healthSite} {...external} className={link}>
+              Nasken Health
+            </a>
+            .
+          </p>
         </div>
       </section>
 
-      {/* Vision */}
-      <section className="py-16 md:py-20">
-        <div className="max-w-5xl mx-auto px-6 lg:px-10">
-          <div className="relative bg-gradient-to-br from-teal-50 via-white to-coral-50 rounded-2xl p-10 md:p-16 border border-teal-100/60 overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-teal-200/30 blur-3xl rounded-full" />
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-coral-200/20 blur-3xl rounded-full" />
-            <div className="relative">
-              <p className="text-xs uppercase tracking-widest text-teal-700 font-semibold mb-5">
-                Our vision
+      <section className="py-16 md:py-24 border-t border-ink-100">
+        <div className="max-w-3xl mx-auto px-6 lg:px-10">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink">Founder</h2>
+          <div className="mt-8 flex flex-col sm:flex-row gap-8">
+            {/* Headshot placeholder. Replace with:
+                <img src="/sandesh-gv.jpg" alt="Sandesh GV" width={144} height={144} className="h-36 w-36 rounded-full object-cover" /> */}
+            <div
+              role="img"
+              aria-label="Photo of Sandesh GV to be added"
+              className="h-36 w-36 shrink-0 rounded-full border border-ink-100 bg-ink-50 flex items-center justify-center"
+            >
+              <UserRound size={56} className="text-ink-300" strokeWidth={1.5} aria-hidden="true" />
+            </div>
+            <div className="text-lg text-ink-600 leading-relaxed">
+              <p>
+                Sandesh GV founded Nasken in 2025. He has worked as a software engineer for more
+                than 13 years, at Bosch, Oracle and Meta. He holds an MS in Engineering from the
+                University of Massachusetts Amherst and is an IEEE Senior Member.
               </p>
-              <p className="font-display text-2xl md:text-3xl font-semibold text-ink leading-[1.25] tracking-tight text-balance">
-                To make data-driven care practical in both hospital and home
-                settings, and to help reduce preventable complications after
-                discharge.
+              <p className="mt-4">
+                <a href={company.founderLinkedin} {...external} className={link}>
+                  Sandesh GV on LinkedIn
+                </a>
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Our products */}
-      <section className="py-16 md:py-20 bg-ink-50/40 border-y border-ink-100">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="max-w-2xl mb-12">
-            <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
-              Our products
-            </p>
-            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
-              Products in{" "}
-              <span className="text-teal-600">development</span>
-            </h2>
-            <p className="mt-5 text-base text-ink-500 leading-relaxed">
-              Looking for engineering help instead?{" "}
-              <Link
-                href="/services"
-                className="text-teal-600 hover:text-teal-700 font-medium underline underline-offset-2"
-              >
-                See our services
-              </Link>
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {offerings.map((o) => (
-              <div
-                key={o.label}
-                className="flex items-center gap-4 bg-white rounded-2xl p-5 border border-ink-100 hover:border-teal-200 hover:shadow-sm transition-all"
-              >
-                <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center shrink-0">
-                  <o.icon size={18} className="text-teal-600" strokeWidth={1.8} />
-                </div>
-                <p className="text-sm font-medium text-ink-700">{o.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Technology pillars */}
-      <section className="py-24 md:py-32">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
-              Technology &amp; approach
-            </p>
-            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
-              How we build clinical{" "}
-              <span className="text-teal-600">software</span>
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {techPillars.map((p) => (
-              <div
-                key={p.title}
-                className="group relative bg-white border border-ink-100 rounded-2xl p-7 hover:border-teal-200 transition-all"
-              >
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-teal-50 to-teal-100/50 border border-teal-100 flex items-center justify-center mb-5">
-                  <p.icon
-                    size={20}
-                    className="text-teal-600"
-                    strokeWidth={1.8}
-                  />
-                </div>
-                <h3 className="font-display text-xl font-semibold text-ink mb-2 tracking-tight">
-                  {p.title}
-                </h3>
-                <p className="text-sm text-ink-500 leading-relaxed">
-                  {p.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Recognitions */}
-      <section className="py-24 md:py-32">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="max-w-2xl mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
-              Affiliations
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {recognitions.map((r) => (
-              <div
-                key={r.name}
-                className="bg-white border border-ink-100 rounded-2xl p-6 hover:border-teal-200 transition-all"
-              >
-                <h3 className="font-display text-lg font-semibold text-ink tracking-tight mb-2">
-                  {r.name}
-                </h3>
-                <p className="text-sm text-ink-500 leading-relaxed">
-                  {r.description}
-                </p>
-              </div>
-            ))}
           </div>
         </div>
       </section>

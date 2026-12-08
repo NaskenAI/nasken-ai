@@ -1,11 +1,16 @@
-# Nasken AI website
+# nasken.ai
 
-Source for [nasken.ai](https://nasken.ai), the website of Nasken AI Private Limited.
+Source for [nasken.ai](https://www.nasken.ai), the website of Nasken, the AI, software engineering and cloud consulting practice of Nasken Inc., Boston.
 
-Nasken AI is an AI and software engineering company. The site presents two things:
+Healthcare work is handled by Nasken Health at [naskenhealth.com](https://www.naskenhealth.com), a separate site and repository.
 
-- **Services:** consulting and contract engineering, usually starting with a fixed-fee, two-week technical assessment.
-- **Products:** two healthcare AI products in active development and open to pilot partners. One is post-discharge remote patient monitoring; the other is a toolkit that converts legacy clinical data into FHIR.
+## What the site covers
+
+- **Services:** two-week technical assessment; custom AI agents and RAG systems; AI agent setup and evals; software and cloud engineering; CRM and workflow automation.
+- **About:** the company and the founder, Sandesh GV.
+- **Contact:** info@nasken.ai, or a 30-minute call booked through Calendly.
+
+The site has no contact form, no analytics and no third-party scripts.
 
 Built with Next.js 14 (App Router), TypeScript, Tailwind CSS and Lucide icons, and deployed on Vercel.
 
@@ -17,7 +22,6 @@ Requires Node.js 18.17 or later.
 git clone https://github.com/NaskenAI/nasken-ai.git
 cd nasken-ai
 npm install
-cp .env.example .env.local   # optional; see Environment variables
 npm run dev                  # http://localhost:3000
 ```
 
@@ -29,89 +33,31 @@ npm run dev                  # http://localhost:3000
 | `npm run lint` | Run ESLint |
 | `npx tsc --noEmit` | Type-check |
 
-## Environment variables
-
-The contact form submits enquiries to a HubSpot form through HubSpot's unauthenticated Forms API v3 (`api.hsforms.com`). HubSpot stores each enquiry as a contact and sends the notification email.
-
-The portal ID and form GUID are public identifiers, so the live values are built into `app/api/contact/route.ts`. No environment variables are required. To point the form at a different HubSpot form (for example, for testing), set these in `.env.local` or in the Vercel project settings:
-
-| Variable | Required | Purpose |
-|---|---|---|
-| `HUBSPOT_PORTAL_ID` | No | Overrides the HubSpot account (portal) ID |
-| `HUBSPOT_FORM_GUID` | No | Overrides the HubSpot form ID |
-
-If HubSpot rejects a submission, the route logs the status and response body and returns a 502.
-
-The HubSpot form must have fields with the internal names `email`, `firstname`, `lastname`, `phone`, `company` and `message`, and its captcha must be off. HubSpot does no spam checking on API submissions, so the route keeps its own honeypot field and per-IP rate limit. No HubSpot tracking cookie (`hutk`) is sent; the site sets no cookies.
+No environment variables are needed.
 
 ## Pages
 
 | Route | Content |
 |---|---|
-| `/` | Hero, who we help, key facts, services (tabbed), platforms, healthcare products, why work with us, contact form |
-| `/services` | Technical assessment, detailed service areas, engagement models |
-| `/about` | Company overview, vision, products in development, how we build clinical software |
-| `/contact` | Booking link and contact form; `?subject=services` (or `healthcare`, `careers`, `partnership`, `general`) preselects a topic |
+| `/` | Hero, services, platforms, contact |
+| `/about` | Company and founder |
+| `/contact` | Email and booking link |
 | `/privacy` | Privacy policy |
 | `/terms` | Terms of service |
 
-## Project structure
-
-```
-app/
-  layout.tsx            Root layout: font, metadata, navbar, footer
-  page.tsx              Home page
-  services/page.tsx     Services
-  about/page.tsx        About
-  contact/page.tsx      Contact
-  privacy/page.tsx      Privacy policy
-  terms/page.tsx        Terms of service
-  api/contact/route.ts  Contact form handler (validation, honeypot, rate limit, HubSpot)
-  globals.css           Global styles, scroll-reveal and reduced-motion rules
-components/
-  company.ts            Legal entity, email, LinkedIn, booking link, legal-page date
-  LegalDocument.tsx     Shared layout for the privacy policy and terms
-  servicesData.ts       Services, audiences, platforms, stats and trust points
-  serviceIcons.ts       Icon for each service
-  Navbar.tsx            Sticky nav with dropdowns, section highlighting, mobile menu
-  Footer.tsx            Footer links
-  Hero.tsx              Home hero and example assessment card
-  PageHeader.tsx        Dark banner used at the top of inner pages
-  ServiceTabs.tsx       Tabbed services section on the home page
-  ServiceBlocks.tsx     Full service blocks on /services
-  ContactForm.tsx       Contact form (home page and /contact)
-  RevealObserver.tsx    Fades sections in as they scroll into view
-  BackToTop.tsx         Back-to-top button
-public/                 Static assets
-```
+Redirects are in `next.config.js`: `/services` goes to `/#services` and `/products` to `/` (both 301); `/training` and `/workshops` go to `/`.
 
 ## Editing content
 
-- **Services, audiences, platforms and stats:** edit `components/servicesData.ts`. The home page, `/services`, the navbar and the footer all read from this file. Keep stats and platforms literally true.
-- **Product descriptions:** edit `app/page.tsx` (`focusBlocks`) and `app/about/page.tsx`.
-- **Contact topics:** edit `subjectOptions` in `components/ContactForm.tsx`. Add any new topic to the `SUBJECTS` map in `app/api/contact/route.ts` too; the server rejects topics that aren't in it.
-- **Site metadata:** set in `app/layout.tsx`. Each page also exports its own `metadata`.
-- **Company details and links:** the legal entity, contact email, LinkedIn URL, governing law and the Calendly booking link live in `components/company.ts`. The footer, legal pages and booking buttons read from it. The footer shows LinkedIn only; add other networks there when real pages exist.
-- **Booking:** "Book a call" buttons are plain outbound links to Calendly. Don't embed Calendly's widget or script; the privacy policy says the site sets no cookies and loads nothing from other companies' servers.
-- **Legal pages:** `/privacy` and `/terms`, linked from the footer and the contact form. The privacy policy names the services that handle visitor data (Vercel, HubSpot, Google Workspace, and Calendly for bookings) and says the site sets no cookies and runs no analytics. If you add analytics, a chat widget, a new form or email provider, or anything else that receives visitor data, update the policy and `legalLastUpdated` in `components/company.ts` in the same change.
-
-## Design
-
-- **Font:** Plus Jakarta Sans for headings and body text, loaded with `next/font`.
-- **Colours** (defined in `tailwind.config.ts`):
-  - Ink `#0B1F2A`: text and dark sections
-  - Teal `#0E7C7B`: brand and accents
-  - Coral `#F26C5A`: used sparingly for status labels
-- **Layout:** dark hero and page banners, white navbar, light content sections, dark footer.
-- **Motion:** sections fade in on scroll. Everything is visible without JavaScript, and animation is turned off for visitors whose device is set to reduce motion.
+- **Services and platforms:** `components/servicesData.ts`. This is approved copy; name only the platforms listed there.
+- **Company details and links:** `components/company.ts` holds the legal name, address, email, LinkedIn URLs, the naskenhealth.com link and the Calendly booking URL. Every booking button reads `company.booking`; keep `utm_source=naskenai` on it.
+- **Booking:** plain outbound links that open in a new tab. Don't embed Calendly's widget or load its script.
+- **Site metadata:** `app/layout.tsx`. Each page also exports its own `metadata`.
+- **Legal pages:** `/privacy` and `/terms`, built with `components/LegalDocument.tsx`. If you add anything that receives visitor data, update the privacy policy and `legalLastUpdated` in `components/company.ts` in the same change.
 
 ## Deployment
 
-The site deploys on [Vercel](https://vercel.com). Import the repository and deploy; no environment variables are required. With Vercel's GitHub integration, pushes to `main` deploy to production. The custom domain is set under **Settings → Domains**.
-
-## Before launch
-
-- Add an Open Graph image (`public/og-image.png`, 1200×630).
+The site deploys on [Vercel](https://vercel.com). Pushes to `main` deploy to production.
 
 ## Licence
 

@@ -13,6 +13,17 @@ const nextConfig = {
         destination: "/",
         permanent: true,
       },
+      // Pages removed in the consulting-only rewrite. 301 so the move is explicit.
+      {
+        source: "/services",
+        destination: "/#services",
+        statusCode: 301,
+      },
+      {
+        source: "/products",
+        destination: "/",
+        statusCode: 301,
+      },
     ];
   },
 };

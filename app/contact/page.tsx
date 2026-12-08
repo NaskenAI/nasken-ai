@@ -1,82 +1,47 @@
-import { Suspense } from "react";
-import { Mail, Phone } from "lucide-react";
-import ContactForm from "@/components/ContactForm";
+import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
-import BookingCard from "@/components/BookingCard";
+import { company, external } from "@/components/company";
+
+const description = "Email info@nasken.ai or book a 30-minute call.";
+
+export const metadata: Metadata = {
+  title: "Contact | Nasken",
+  description,
+  alternates: { canonical: "https://www.nasken.ai/contact" },
+  openGraph: {
+    title: "Contact | Nasken",
+    description,
+    url: "https://www.nasken.ai/contact",
+    siteName: "Nasken",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title: "Contact | Nasken", description },
+};
 
 export default function ContactPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="Contact"
-        title={
-          <>
-            Contact <span>us</span>
-          </>
-        }
-        description="Select a topic below and we will route your message to the right person. We aim to reply within 1–2 business days."
-      />
+      <PageHeader title="Contact" />
 
-      {/* Form */}
-      <section className="py-12 md:py-16">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <BookingCard />
-
-          <Suspense
-            fallback={
-              <div className="max-w-2xl mx-auto h-96 bg-ink-50/40 rounded-2xl animate-pulse" />
-            }
-          >
-            <ContactForm />
-          </Suspense>
-
-          <p className="mt-6 text-center text-sm text-ink-500">
-            Prefer email? Reach us at{" "}
+      <section className="py-16 md:py-24">
+        <div className="max-w-3xl mx-auto px-6 lg:px-10">
+          <p className="text-lg text-ink-600 leading-relaxed">
+            Email{" "}
             <a
-              href="mailto:info@nasken.ai"
-              className="text-teal-600 hover:text-teal-700 font-medium"
+              href={`mailto:${company.email}`}
+              className="text-teal-700 underline underline-offset-4 hover:text-teal-800"
             >
-              info@nasken.ai
-            </a>
+              {company.email}
+            </a>{" "}
+            or book a 30-minute call.
           </p>
-        </div>
-      </section>
-
-      {/* Office info */}
-      <section className="py-16 md:py-24 bg-ink-50/40 border-t border-ink-100">
-        <div className="max-w-5xl mx-auto px-6 lg:px-10">
-          <div className="bg-white border border-ink-100 rounded-2xl p-8 md:p-10">
-            <div className="grid md:grid-cols-2 gap-8">
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center mb-4">
-                  <Phone size={18} className="text-teal-600" strokeWidth={1.8} />
-                </div>
-                <p className="text-xs uppercase tracking-widest text-ink-500 font-semibold mb-2">
-                  Phone
-                </p>
-                <a
-                  href="tel:+919449335634"
-                  className="text-sm text-ink-700 hover:text-teal-600 transition-colors"
-                >
-                  +91 94493 35634
-                </a>
-              </div>
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center mb-4">
-                  <Mail size={18} className="text-teal-600" strokeWidth={1.8} />
-                </div>
-                <p className="text-xs uppercase tracking-widest text-ink-500 font-semibold mb-2">
-                  Email
-                </p>
-                <a
-                  href="mailto:info@nasken.ai"
-                  className="text-sm text-ink-700 hover:text-teal-600 transition-colors block"
-                >
-                  info@nasken.ai
-                </a>
-              </div>
-            </div>
-          </div>
+          <a
+            href={company.booking}
+            {...external}
+            className="mt-6 inline-flex items-center bg-teal-600 text-white px-6 py-3.5 rounded-lg text-sm font-semibold hover:bg-teal-700 transition-colors"
+          >
+            Book a 30-minute call
+          </a>
         </div>
       </section>
     </>

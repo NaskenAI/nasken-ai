@@ -14,38 +14,25 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.nasken.ai"),
-  title: "Nasken AI — AI, software engineering and consulting",
+  title: "Nasken | AI, software engineering and cloud consulting",
   description:
-    "Nasken AI helps companies design, build and review AI, software and cloud systems, and builds healthcare AI products: post-discharge remote patient monitoring and a FHIR interoperability toolkit.",
-  keywords: [
-    "AI consulting",
-    "Software engineering services",
-    "Cloud engineering",
-    "Custom AI agents",
-    "Post-discharge RPM",
-    "Remote Patient Monitoring",
-    "FHIR",
-    "Health data interoperability",
-    "Diabetic foot ulcer",
-    "Healthcare AI",
-    "Nasken AI",
-  ],
+    "Nasken is an AI, software engineering and cloud consulting company based in Boston, working with clients worldwide. We help companies design, build and review AI and cloud systems that hold up in daily use, inside their own cloud accounts.",
   alternates: {
     canonical: "https://www.nasken.ai",
   },
   openGraph: {
-    title: "Nasken AI — AI, software engineering and consulting",
+    title: "Nasken | AI, software engineering and cloud consulting",
     description:
-      "Nasken AI helps companies design, build and review AI, software and cloud systems, and builds healthcare AI products: post-discharge remote patient monitoring and a FHIR interoperability toolkit.",
+      "Nasken is an AI, software engineering and cloud consulting company based in Boston, working with clients worldwide. We help companies design, build and review AI and cloud systems that hold up in daily use, inside their own cloud accounts.",
     url: "https://www.nasken.ai",
-    siteName: "Nasken AI",
+    siteName: "Nasken",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nasken AI — AI, software engineering and consulting",
+    title: "Nasken | AI, software engineering and cloud consulting",
     description:
-      "Nasken AI helps companies design, build and review AI, software and cloud systems, and builds healthcare AI products: post-discharge remote patient monitoring and a FHIR interoperability toolkit.",
+      "Nasken is an AI, software engineering and cloud consulting company based in Boston, working with clients worldwide. We help companies design, build and review AI and cloud systems that hold up in daily use, inside their own cloud accounts.",
   },
 };
 

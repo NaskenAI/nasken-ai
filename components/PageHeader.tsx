@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 
 interface PageHeaderProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   description?: string;
 }
@@ -19,10 +19,12 @@ export default function PageHeader({
       <div className="absolute inset-0 bg-grid-pattern-dark bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_60%_70%_at_50%_0%,black,transparent)] pointer-events-none" />
 
       <div className="relative max-w-4xl mx-auto px-6 lg:px-10 text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-teal-300 text-xs font-medium tracking-wide uppercase mb-6">
-          <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse-soft" />
-          {eyebrow}
-        </div>
+        {eyebrow && (
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-teal-300 text-xs font-medium tracking-wide uppercase mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse-soft" />
+            {eyebrow}
+          </div>
+        )}
 
         <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08] text-balance [&_span]:text-teal-300">
           {title}
