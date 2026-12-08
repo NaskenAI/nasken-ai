@@ -22,27 +22,19 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader title="Contact" />
-
-      <section className="py-16 md:py-24">
-        <div className="max-w-3xl mx-auto px-6 lg:px-10">
-          <p className="text-lg text-ink-600 leading-relaxed">
-            Email{" "}
-            <a
-              href={`mailto:${company.email}`}
-              className="text-teal-700 underline underline-offset-4 hover:text-teal-800"
-            >
-              {company.email}
-            </a>{" "}
-            or book a 30-minute call.
-          </p>
-          <a
-            href={company.booking}
-            {...external}
-            className="mt-6 inline-flex items-center bg-teal-600 text-white px-6 py-3.5 rounded-lg text-sm font-semibold hover:bg-teal-700 transition-colors"
-          >
+      <section className="container-content py-10 sm:py-12">
+        <p className="text-ink-muted">
+          Email{" "}
+          <a href={`mailto:${company.email}`} className="link">
+            {company.email}
+          </a>{" "}
+          or book a 30-minute call.
+        </p>
+        <p className="mt-6">
+          <a href={company.booking} {...external} className="btn-primary">
             Book a 30-minute call
           </a>
-        </div>
+        </p>
       </section>
     </>
   );
