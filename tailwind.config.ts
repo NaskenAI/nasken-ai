@@ -51,36 +51,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["var(--font-plus-jakarta)", "ui-sans-serif", "system-ui", "sans-serif"],
-        sans: ["var(--font-plus-jakarta)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-serif)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
-      },
-      backgroundImage: {
-        "grid-pattern":
-          "linear-gradient(to right, rgba(11,31,42,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(11,31,42,0.04) 1px, transparent 1px)",
-        "grid-pattern-dark":
-          "linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)",
-        "radial-fade":
-          "radial-gradient(ellipse 80% 50% at 50% -20%, rgba(14,124,123,0.18), transparent)",
-      },
-      animation: {
-        "fade-up": "fadeUp 0.6s ease-out forwards",
-        "fade-in": "fadeIn 0.8s ease-out forwards",
-        "pulse-soft": "pulseSoft 3s ease-in-out infinite",
-      },
-      keyframes: {
-        fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-        pulseSoft: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.6" },
-        },
       },
     },
   },

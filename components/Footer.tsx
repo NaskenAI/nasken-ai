@@ -28,16 +28,13 @@ const linkColumns = [
 export default function Footer() {
   return (
     <footer className="bg-ink-950 text-ink-100 relative overflow-hidden">
-      {/* Subtle teal glow */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-500/40 to-transparent" />
-      <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-teal-500/10 blur-3xl rounded-full pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-10 py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand */}
           <div className="md:col-span-12 lg:col-span-3">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-md bg-teal-700 flex items-center justify-center">
                 <svg
                   viewBox="0 0 24 24"
                   className="w-5 h-5 text-white"
@@ -85,7 +82,7 @@ export default function Footer() {
               key={col.heading}
               className={col.heading === "Services" ? "md:col-span-4 lg:col-span-3" : "md:col-span-3 lg:col-span-2"}
             >
-              <h4 className="text-xs font-semibold uppercase tracking-widest text-ink-400 mb-4">
+              <h4 className="text-sm font-semibold text-ink-400 mb-4">
                 {col.heading}
               </h4>
               <ul className="space-y-2.5 text-sm">
@@ -105,7 +102,7 @@ export default function Footer() {
 
           {/* Connect */}
           <div className="md:col-span-2 lg:col-span-2">
-            <h4 className="text-xs font-semibold uppercase tracking-widest text-ink-400 mb-4">
+            <h4 className="text-sm font-semibold text-ink-400 mb-4">
               Connect
             </h4>
             <div className="flex gap-3">
@@ -114,7 +111,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Nasken AI on LinkedIn"
-                className="w-10 h-10 rounded-full border border-ink-700 flex items-center justify-center text-ink-300 hover:text-white hover:border-teal-400 hover:bg-teal-500/10 transition-all"
+                className="w-10 h-10 rounded-sm border border-ink-700 flex items-center justify-center text-ink-300 hover:text-white hover:border-teal-400 transition-all"
               >
                 <Linkedin size={16} />
               </a>

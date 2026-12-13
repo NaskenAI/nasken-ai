@@ -80,7 +80,7 @@ export default function AboutPage() {
         title={
           <>
             An AI and software engineering company, building{" "}
-            <span className="text-teal-600">healthcare products</span>{" "}
+            <span className="text-teal-700">healthcare products</span>{" "}
             of its own.
           </>
         }
@@ -92,10 +92,10 @@ export default function AboutPage() {
           <div className="grid lg:grid-cols-12 gap-12">
             <div className="lg:col-span-4">
               <div className="sticky top-28">
-                <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
+                <p className="text-sm text-teal-700 font-semibold mb-4">
                   Our story
                 </p>
-                <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
+                <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink leading-[1.1] text-balance">
                   Company overview
                 </h2>
               </div>
@@ -106,6 +106,19 @@ export default function AboutPage() {
                 an AI and software engineering company. We take on consulting
                 and contract engineering projects, and we build healthcare
                 products of our own.
+              </p>
+              <p>
+                Nasken was founded by{" "}
+                <a
+                  href="https://www.linkedin.com/in/sandeshgv/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-teal-700 font-medium underline underline-offset-2"
+                >
+                  Sandesh GV
+                </a>
+                , who has spent 13+ years building software at Bosch, Oracle
+                and Meta.
               </p>
               <p>
                 We&apos;re building two things: remote patient monitoring for
@@ -128,14 +141,12 @@ export default function AboutPage() {
       {/* Vision */}
       <section className="py-16 md:py-20">
         <div className="max-w-5xl mx-auto px-6 lg:px-10">
-          <div className="relative bg-gradient-to-br from-teal-50 via-white to-coral-50 rounded-2xl p-10 md:p-16 border border-teal-100/60 overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-teal-200/30 blur-3xl rounded-full" />
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-coral-200/20 blur-3xl rounded-full" />
+          <div className="relative bg-teal-50/60 rounded-md p-10 md:p-16 border border-teal-100/60 overflow-hidden">
             <div className="relative">
-              <p className="text-xs uppercase tracking-widest text-teal-700 font-semibold mb-5">
+              <p className="text-sm text-teal-700 font-semibold mb-5">
                 Our vision
               </p>
-              <p className="font-display text-2xl md:text-3xl font-semibold text-ink leading-[1.25] tracking-tight text-balance">
+              <p className="font-display text-2xl md:text-3xl font-semibold text-ink leading-[1.25] text-balance">
                 To make data-driven care practical in both hospital and home
                 settings, and to help reduce preventable complications after
                 discharge.
@@ -149,18 +160,18 @@ export default function AboutPage() {
       <section className="py-16 md:py-20 bg-ink-50/40 border-y border-ink-100">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="max-w-2xl mb-12">
-            <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
+            <p className="text-sm text-teal-700 font-semibold mb-4">
               Our products
             </p>
-            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink leading-[1.1] text-balance">
               Products in{" "}
-              <span className="text-teal-600">development</span>
+              <span>development</span>
             </h2>
             <p className="mt-5 text-base text-ink-500 leading-relaxed">
               Looking for engineering help instead?{" "}
               <Link
                 href="/services"
-                className="text-teal-600 hover:text-teal-700 font-medium underline underline-offset-2"
+                className="text-teal-700 hover:text-teal-700 font-medium underline underline-offset-2"
               >
                 See our services
               </Link>
@@ -171,10 +182,10 @@ export default function AboutPage() {
             {offerings.map((o) => (
               <div
                 key={o.label}
-                className="flex items-center gap-4 bg-white rounded-2xl p-5 border border-ink-100 hover:border-teal-200 hover:shadow-sm transition-all"
+                className="flex items-center gap-4 bg-white rounded-md p-5 border border-ink-100 hover:border-teal-200 hover:shadow-sm transition-all"
               >
-                <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center shrink-0">
-                  <o.icon size={18} className="text-teal-600" strokeWidth={1.8} />
+                <div className="shrink-0">
+                  <o.icon size={18} className="text-teal-700" strokeWidth={1.8} />
                 </div>
                 <p className="text-sm font-medium text-ink-700">{o.label}</p>
               </div>
@@ -186,13 +197,13 @@ export default function AboutPage() {
       {/* Technology pillars */}
       <section className="py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
+          <div className="max-w-2xl mb-16">
+            <p className="text-sm text-teal-700 font-semibold mb-4">
               Technology &amp; approach
             </p>
-            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink leading-[1.1] text-balance">
               How we build clinical{" "}
-              <span className="text-teal-600">software</span>
+              <span>software</span>
             </h2>
           </div>
 
@@ -200,16 +211,16 @@ export default function AboutPage() {
             {techPillars.map((p) => (
               <div
                 key={p.title}
-                className="group relative bg-white border border-ink-100 rounded-2xl p-7 hover:border-teal-200 transition-all"
+                className="group relative bg-white border border-ink-100 rounded-md p-7 hover:border-teal-200 transition-all"
               >
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-teal-50 to-teal-100/50 border border-teal-100 flex items-center justify-center mb-5">
+                <div className="mb-5">
                   <p.icon
                     size={20}
-                    className="text-teal-600"
+                    className="text-teal-700"
                     strokeWidth={1.8}
                   />
                 </div>
-                <h3 className="font-display text-xl font-semibold text-ink mb-2 tracking-tight">
+                <h3 className="font-display text-xl font-semibold text-ink mb-2">
                   {p.title}
                 </h3>
                 <p className="text-sm text-ink-500 leading-relaxed">
@@ -225,7 +236,7 @@ export default function AboutPage() {
       <section className="py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="max-w-2xl mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink leading-[1.1] text-balance">
               Affiliations
             </h2>
           </div>
@@ -234,9 +245,9 @@ export default function AboutPage() {
             {recognitions.map((r) => (
               <div
                 key={r.name}
-                className="bg-white border border-ink-100 rounded-2xl p-6 hover:border-teal-200 transition-all"
+                className="bg-white border border-ink-100 rounded-md p-6 hover:border-teal-200 transition-all"
               >
-                <h3 className="font-display text-lg font-semibold text-ink tracking-tight mb-2">
+                <h3 className="font-display text-lg font-semibold text-ink mb-2">
                   {r.name}
                 </h3>
                 <p className="text-sm text-ink-500 leading-relaxed">

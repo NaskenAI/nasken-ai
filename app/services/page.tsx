@@ -71,7 +71,7 @@ export default function ServicesPage() {
         title={
           <>
             Consulting and contract{" "}
-            <span className="text-teal-600">engineering</span>
+            <span className="text-teal-700">engineering</span>
           </>
         }
         description="We help companies design, build and review AI, software and cloud systems. Most engagements start with a two-week assessment."
@@ -80,17 +80,14 @@ export default function ServicesPage() {
       {/* Assessment panel */}
       <section id="assessment" className="scroll-mt-24 py-12 md:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="relative overflow-hidden bg-ink-950 rounded-2xl p-8 md:p-14 noise-overlay">
-            <div className="absolute inset-0 bg-gradient-to-br from-teal-500/10 via-transparent to-coral-400/5" />
-            <div className="absolute -top-24 -right-24 w-96 h-96 bg-teal-500/15 blur-3xl rounded-full" />
-            <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-coral-400/10 blur-3xl rounded-full" />
+          <div className="relative overflow-hidden bg-ink-950 rounded-md p-8 md:p-14">
 
             <div className="relative">
               <div className="max-w-2xl">
-                <p className="text-xs uppercase tracking-widest text-teal-400 font-semibold mb-5">
+                <p className="text-sm text-teal-400 font-semibold mb-5">
                   Where most clients start
                 </p>
-                <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-white leading-[1.1] text-balance">
+                <h2 className="font-display text-3xl md:text-4xl font-semibold text-white leading-[1.1] text-balance">
                   {assessment.title}
                 </h2>
                 <p className="mt-5 text-lg text-ink-300 leading-relaxed">
@@ -107,10 +104,10 @@ export default function ServicesPage() {
               <ol className="mt-12 pt-10 border-t border-ink-800 grid md:grid-cols-3 gap-8">
                 {steps.map((step, i) => (
                   <li key={step.title}>
-                    <span className="inline-flex w-9 h-9 items-center justify-center rounded-full border border-teal-400/40 bg-teal-500/10 font-display text-base text-teal-300">
+                    <span className="inline-flex w-9 h-9 items-center justify-center rounded-sm border border-teal-400/40 bg-teal-500/10 font-display text-base text-teal-300">
                       {i + 1}
                     </span>
-                    <h3 className="mt-4 font-display text-xl font-semibold text-white tracking-tight">
+                    <h3 className="mt-4 font-display text-xl font-semibold text-white">
                       {step.title}
                     </h3>
                     <p className="mt-2 text-sm text-ink-300 leading-relaxed">
@@ -128,11 +125,11 @@ export default function ServicesPage() {
       <section className="py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="max-w-2xl mb-10">
-            <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
+            <p className="text-sm text-teal-700 font-semibold mb-4">
               What we build
             </p>
-            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
-              Engineering <span className="text-teal-600">services</span>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink leading-[1.1] text-balance">
+              Engineering <span>services</span>
             </h2>
           </div>
           <ServiceBlocks />
@@ -144,11 +141,11 @@ export default function ServicesPage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="grid lg:grid-cols-12 gap-10 mb-12">
             <div className="lg:col-span-4">
-              <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
+              <p className="text-sm text-teal-700 font-semibold mb-4">
                 How we work
               </p>
-              <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
-                Engagement <span className="text-teal-600">models</span>
+              <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink leading-[1.1] text-balance">
+                Engagement <span>models</span>
               </h2>
             </div>
             <div className="lg:col-span-7 lg:col-start-6">
@@ -163,9 +160,9 @@ export default function ServicesPage() {
             {engagementModels.map((m) => (
               <div
                 key={m.title}
-                className="bg-white border border-ink-100 rounded-2xl p-7 hover:border-teal-200 transition-all"
+                className="bg-white border border-ink-100 rounded-md p-7 hover:border-teal-200 transition-all"
               >
-                <h3 className="font-display text-xl font-semibold text-ink tracking-tight mb-2">
+                <h3 className="font-display text-xl font-semibold text-ink mb-2">
                   {m.title}
                 </h3>
                 <p className="text-sm text-ink-500 leading-relaxed">
@@ -180,38 +177,35 @@ export default function ServicesPage() {
       {/* Closing CTA */}
       <section className="py-24 md:py-32">
         <div className="max-w-5xl mx-auto px-6 lg:px-10">
-          <div className="relative overflow-hidden bg-ink-950 rounded-2xl p-10 md:p-16 noise-overlay">
-            <div className="absolute inset-0 bg-gradient-to-br from-teal-500/10 via-transparent to-coral-400/5" />
-            <div className="absolute -top-24 -right-24 w-96 h-96 bg-teal-500/15 blur-3xl rounded-full" />
-            <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-coral-400/10 blur-3xl rounded-full" />
+          <div className="relative overflow-hidden bg-ink-950 rounded-md p-10 md:p-16">
 
             <div className="relative max-w-2xl">
-              <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-white leading-[1.1] text-balance">
+              <h2 className="font-display text-3xl md:text-4xl font-semibold text-white leading-[1.1] text-balance">
                 Discuss your{" "}
                 <span className="text-teal-300">project</span>
               </h2>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/contact?subject=services"
-                  className="group inline-flex items-center gap-2 bg-white text-ink px-6 py-3.5 rounded-lg text-sm font-medium hover:bg-teal-50 transition-all"
+                  className="group inline-flex items-center gap-2 bg-white text-ink px-6 py-3.5 rounded-md text-sm font-medium hover:bg-teal-50 transition-all"
                 >
                   Scope an assessment
                   <ArrowRight
                     size={16}
-                    className="group-hover:translate-x-0.5 transition-transform"
+                    className="transition-transform"
                   />
                 </Link>
                 <a
                   href={company.booking}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-white px-6 py-3.5 rounded-lg text-sm font-medium border border-ink-700 hover:border-teal-400 hover:bg-white/5 transition-all"
+                  className="inline-flex items-center gap-2 text-white px-6 py-3.5 rounded-md text-sm font-medium border border-ink-700 hover:border-teal-400 hover:bg-white/5 transition-all"
                 >
                   Book a call
                 </a>
                 <a
                   href="mailto:info@nasken.ai"
-                  className="inline-flex items-center gap-2 text-white px-6 py-3.5 rounded-lg text-sm font-medium border border-ink-700 hover:border-teal-400 hover:bg-white/5 transition-all"
+                  className="inline-flex items-center gap-2 text-white px-6 py-3.5 rounded-md text-sm font-medium border border-ink-700 hover:border-teal-400 hover:bg-white/5 transition-all"
                 >
                   info@nasken.ai
                 </a>
@@ -227,7 +221,7 @@ export default function ServicesPage() {
 function CheckList({ label, items }: { label: string; items: string[] }) {
   return (
     <div>
-      <p className="text-xs uppercase tracking-widest text-ink-400 font-semibold mb-4">
+      <p className="text-sm text-ink-400 font-semibold mb-4">
         {label}
       </p>
       <ul className="space-y-3">
@@ -236,11 +230,7 @@ function CheckList({ label, items }: { label: string; items: string[] }) {
             key={item}
             className="flex items-start gap-3 text-base text-ink-100 leading-relaxed"
           >
-            <Check
-              size={16}
-              className="mt-1 shrink-0 text-teal-400"
-              strokeWidth={2.5}
-            />
+            <span aria-hidden="true" className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-current text-teal-400" />
             {item}
           </li>
         ))}

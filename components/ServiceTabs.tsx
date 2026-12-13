@@ -40,7 +40,7 @@ export default function ServiceTabs() {
       <div
         role="tablist"
         aria-label="Services"
-        className="grid grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 bg-ink-50 border border-ink-100 rounded-2xl"
+        className="grid grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 bg-ink-50 border border-ink-100 rounded-md"
       >
         {services.map((svc, i) => {
           const Icon = serviceIcons[svc.slug];
@@ -61,7 +61,7 @@ export default function ServiceTabs() {
               onKeyDown={(e) => onKeyDown(e, i)}
               className={`flex items-center gap-3 text-left px-3 py-3 sm:px-4 rounded-xl text-sm font-medium transition-all ${
                 selected
-                  ? "bg-white text-ink shadow-sm shadow-ink-900/5 ring-1 ring-ink-100"
+                  ? "bg-white text-ink ring-1 ring-ink-200"
                   : "text-ink-500 hover:text-ink-800 hover:bg-white/60"
               }`}
             >
@@ -84,14 +84,14 @@ export default function ServiceTabs() {
         role="tabpanel"
         aria-labelledby={`tab-${s.slug}`}
         tabIndex={0}
-        className="mt-6 grid lg:grid-cols-12 gap-8 lg:gap-12 bg-white border border-ink-100 rounded-2xl p-6 sm:p-8 md:p-10 animate-fade-in"
+        className="mt-6 grid lg:grid-cols-12 gap-8 lg:gap-12 bg-white border border-ink-100 rounded-md p-6 sm:p-8 md:p-10"
       >
         <div className="lg:col-span-5">
-          <p className="font-display text-xl font-semibold text-teal-600 mb-3">
+          <p className="font-display text-xl font-semibold text-teal-700 mb-3">
             {String(active + 1).padStart(2, "0")}
             <span className="text-ink-300"> / {String(services.length).padStart(2, "0")}</span>
           </p>
-          <h3 className="font-display text-2xl md:text-3xl font-semibold text-ink tracking-tight leading-[1.15] text-balance">
+          <h3 className="font-display text-2xl md:text-3xl font-semibold text-ink leading-[1.15] text-balance">
             {s.title}
           </h3>
           <p className="mt-3 text-base text-ink-500 leading-relaxed">
@@ -103,17 +103,17 @@ export default function ServiceTabs() {
                 key={p}
                 className="flex items-start gap-3 text-sm text-ink-700 leading-relaxed"
               >
-                <Check size={16} className="mt-0.5 shrink-0 text-teal-600" strokeWidth={2.5} />
+                <span aria-hidden="true" className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-current text-teal-700" />
                 {p}
               </li>
             ))}
           </ul>
           <Link
             href={`/services#${s.slug}`}
-            className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-teal-600 hover:text-teal-700"
+            className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-teal-700 hover:text-teal-700"
           >
             Service details
-            <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight size={16} className="transition-transform" />
           </Link>
         </div>
 
@@ -121,9 +121,9 @@ export default function ServiceTabs() {
           {s.subServices.map((sub) => (
             <div
               key={sub.title}
-              className="bg-ink-50/50 border border-ink-100 rounded-2xl p-5 hover:border-teal-200 hover:bg-white transition-all"
+              className="bg-ink-50/50 border border-ink-100 rounded-md p-5 hover:border-teal-200 hover:bg-white transition-all"
             >
-              <h4 className="font-display text-lg font-semibold text-ink tracking-tight leading-snug">
+              <h4 className="font-display text-lg font-semibold text-ink leading-snug">
                 {sub.title}
               </h4>
               <p className="mt-2 text-sm text-ink-500 leading-relaxed">{sub.line}</p>
@@ -131,7 +131,7 @@ export default function ServiceTabs() {
                 {sub.tags.map((t) => (
                   <span
                     key={t}
-                    className="px-2 py-0.5 rounded-full bg-teal-50 border border-teal-100 text-[11px] font-medium text-teal-700"
+                    className="px-2 py-0.5 rounded-sm bg-teal-50 border border-teal-100 text-xs font-medium text-teal-700"
                   >
                     {t}
                   </span>

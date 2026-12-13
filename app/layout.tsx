@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import RevealObserver from "@/components/RevealObserver";
-import BackToTop from "@/components/BackToTop";
 
-const plusJakarta = Plus_Jakarta_Sans({
+// Self-hosted at build time by next/font (no requests to Google from the browser).
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+  weight: ["400", "500", "600"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -55,11 +61,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={plusJakarta.variable}>
+    <html lang="en" className={`${plexSans.variable} ${sourceSerif.variable}`}>
       <body className="font-sans bg-white text-ink antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-ink focus:text-white focus:text-sm"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-sm focus:bg-ink focus:text-white focus:text-sm"
         >
           Skip to content
         </a>
@@ -68,8 +74,6 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <BackToTop />
-        <RevealObserver />
       </body>
     </html>
   );

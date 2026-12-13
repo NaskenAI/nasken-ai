@@ -24,7 +24,7 @@ export default function ContactPage() {
 
           <Suspense
             fallback={
-              <div className="max-w-2xl mx-auto h-96 bg-ink-50/40 rounded-2xl animate-pulse" />
+              <div className="max-w-2xl mx-auto h-96 bg-ink-50/40 rounded-md animate-pulse" />
             }
           >
             <ContactForm />
@@ -34,7 +34,7 @@ export default function ContactPage() {
             Prefer email? Reach us at{" "}
             <a
               href="mailto:info@nasken.ai"
-              className="text-teal-600 hover:text-teal-700 font-medium"
+              className="text-teal-700 hover:text-teal-700 font-medium"
             >
               info@nasken.ai
             </a>
@@ -45,13 +45,13 @@ export default function ContactPage() {
       {/* Office info */}
       <section className="py-16 md:py-24 bg-ink-50/40 border-t border-ink-100">
         <div className="max-w-5xl mx-auto px-6 lg:px-10">
-          <div className="bg-white border border-ink-100 rounded-2xl p-8 md:p-10">
+          <div className="bg-white border border-ink-100 rounded-md p-8 md:p-10">
             <div className="grid md:grid-cols-2 gap-8">
               <div>
-                <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center mb-4">
-                  <Phone size={18} className="text-teal-600" strokeWidth={1.8} />
+                <div className="mb-4">
+                  <Phone size={18} className="text-teal-700" strokeWidth={1.8} />
                 </div>
-                <p className="text-xs uppercase tracking-widest text-ink-500 font-semibold mb-2">
+                <p className="text-sm text-ink-500 font-semibold mb-2">
                   Phone
                 </p>
                 <a
@@ -62,10 +62,10 @@ export default function ContactPage() {
                 </a>
               </div>
               <div>
-                <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center mb-4">
-                  <Mail size={18} className="text-teal-600" strokeWidth={1.8} />
+                <div className="mb-4">
+                  <Mail size={18} className="text-teal-700" strokeWidth={1.8} />
                 </div>
-                <p className="text-xs uppercase tracking-widest text-ink-500 font-semibold mb-2">
+                <p className="text-sm text-ink-500 font-semibold mb-2">
                   Email
                 </p>
                 <a

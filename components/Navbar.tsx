@@ -40,15 +40,12 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState<string | null>(null);
-  const [progress, setProgress] = useState(0);
   const pathname = usePathname();
 
   useEffect(() => {
     const ids = navItems.flatMap((i) => (i.section ? [i.section] : []));
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(window.scrollY / max, 1) : 0);
       if (pathname !== "/") {
         setSection(null);
         return;
@@ -100,9 +97,9 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 ${
         scrolled
-          ? "bg-white/95 backdrop-blur-md border-b border-ink-100 shadow-sm shadow-ink-900/5"
+          ? "bg-white border-b border-ink-200"
           : "bg-white border-b border-ink-100"
       }`}
     >
@@ -111,7 +108,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group">
             <Logo />
-            <span className="font-display text-xl font-bold tracking-tight text-ink">
+            <span className="font-display text-xl font-semibold text-ink">
               Nasken<span className="text-teal">.</span>AI
             </span>
           </Link>
@@ -148,16 +145,16 @@ export default function Navbar() {
                     {item.label}
                     <ChevronDown
                       size={14}
-                      className="text-ink-400 group-hover:rotate-180 transition-transform"
+                      className="text-ink-400 transition-transform"
                     />
                   </Link>
                   <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all absolute left-0 top-full pt-2 z-50">
-                    <ul className="w-72 bg-white rounded-2xl border border-ink-100 shadow-xl shadow-ink-900/10 p-2">
+                    <ul className="w-72 bg-white rounded-md border border-ink-100 p-2">
                       {item.children.map((c) => (
                         <li key={c.href}>
                           <Link
                             href={c.href}
-                            className="block px-3 py-2.5 text-sm text-ink-700 rounded-xl hover:bg-teal-50 hover:text-teal-700 transition-colors"
+                            className="block px-3 py-2.5 text-sm text-ink-700 rounded-md hover:bg-teal-50 hover:text-teal-700 transition-colors"
                           >
                             {c.label}
                           </Link>
@@ -176,7 +173,7 @@ export default function Navbar() {
               href={company.booking}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-ink text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-ink-800 transition-colors"
+              className="inline-flex items-center gap-2 bg-ink text-white px-5 py-2.5 rounded-md text-sm font-medium hover:bg-ink-800 transition-colors"
             >
               <CalendarDays size={16} />
               Book a call
@@ -189,14 +186,14 @@ export default function Navbar() {
               href={company.booking}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap bg-ink text-white px-3 py-2 rounded-lg text-xs font-semibold hover:bg-ink-800 transition-colors"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap bg-ink text-white px-3 py-2 rounded-md text-xs font-semibold hover:bg-ink-800 transition-colors"
             >
               <CalendarDays size={14} />
               Book a call
             </a>
             <button
               onClick={() => setOpen(!open)}
-              className="p-2 rounded-lg text-ink hover:bg-ink-50"
+              className="p-2 rounded-md text-ink hover:bg-ink-50"
               aria-label="Toggle menu"
               aria-expanded={open}
               aria-controls="mobile-menu"
@@ -207,12 +204,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Reading progress */}
-      <div
-        aria-hidden
-        className="absolute left-0 bottom-0 h-0.5 bg-gradient-to-r from-teal-500 to-teal-300 origin-left transition-opacity duration-300"
-        style={{ width: "100%", transform: `scaleX(${progress})`, opacity: scrolled ? 1 : 0 }}
-      />
 
       {/* Mobile menu */}
       {open && (
@@ -258,7 +249,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 bg-ink text-white px-5 py-3 rounded-lg text-sm font-medium"
+              className="mt-2 inline-flex items-center justify-center gap-2 bg-ink text-white px-5 py-3 rounded-md text-sm font-medium"
             >
               <CalendarDays size={16} />
               Book a call
@@ -272,7 +263,7 @@ export default function Navbar() {
 
 function Logo() {
   return (
-    <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-teal-700 flex items-center justify-center shadow-sm shadow-teal-500/20 group-hover:shadow-md group-hover:shadow-teal-500/30 transition-all">
+    <div className="relative w-9 h-9 rounded-md bg-teal-700 flex items-center justify-center">
       <svg
         viewBox="0 0 24 24"
         className="w-5 h-5 text-white"
