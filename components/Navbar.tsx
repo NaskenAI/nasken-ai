@@ -21,7 +21,7 @@ const navItems: NavItem[] = [
     label: "Services",
     section: "services",
     children: [
-      { href: "/services#assessment", label: "Two-week technical assessment" },
+      { href: "/services#engagement", label: "Engagement models" },
       ...services.map((s) => ({ href: `/services#${s.slug}`, label: s.title })),
     ],
   },

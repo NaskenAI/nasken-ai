@@ -1,9 +1,10 @@
-import { Check } from "lucide-react";
 import { services } from "@/components/servicesData";
 import { serviceIcons } from "@/components/serviceIcons";
+import ServiceDemoLink from "@/components/ServiceDemoLink";
 
-// One block per service: summary and key points on one side, three
-// sub-service cards on the other, alternating sides on desktop.
+// One block per published service: what it is, typical deliverables, who it
+// suits and a demo link on one side, three sub-service cards on the other,
+// alternating sides on desktop.
 export default function ServiceBlocks() {
   return (
     <div className="divide-y divide-ink-100 border-y border-ink-100">
@@ -30,8 +31,11 @@ export default function ServiceBlocks() {
             <p className="mt-3 text-base text-ink-500 leading-relaxed">
               {s.description}
             </p>
-            <ul className="mt-6 space-y-2.5">
-              {s.points.map((p) => (
+            <h4 className="mt-6 mb-3 text-sm text-ink-500 font-semibold">
+              Typical deliverables
+            </h4>
+            <ul className="space-y-2.5">
+              {s.deliverables.map((p) => (
                 <li
                   key={p}
                   className="flex items-start gap-3 text-sm text-ink-700 leading-relaxed"
@@ -41,6 +45,11 @@ export default function ServiceBlocks() {
                 </li>
               ))}
             </ul>
+            <h4 className="mt-6 mb-1.5 text-sm text-ink-500 font-semibold">
+              Who it suits
+            </h4>
+            <p className="text-sm text-ink-700 leading-relaxed">{s.suits}</p>
+            <ServiceDemoLink demo={s.demo} />
           </div>
 
           <div

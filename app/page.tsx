@@ -1,16 +1,12 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
   Award,
   Building2,
   ClipboardCheck,
-  Check,
   HeartPulse,
   Hospital,
-  Rocket,
   ShieldCheck,
-  TrendingUp,
   type LucideIcon,
 } from "lucide-react";
 import Hero from "@/components/Hero";
@@ -20,59 +16,44 @@ import BookingCard from "@/components/BookingCard";
 import {
   assessment,
   audiences,
-  stats,
   technologies,
   trustPoints,
 } from "@/components/servicesData";
 
-const focusBlocks = [
-  {
-    number: "01",
-    title: "Post-discharge remote patient monitoring",
-    description:
-      "After discharge, care teams have limited visibility into how a patient is recovering at home. We are building remote monitoring for this period, starting with diabetic foot ulcers, where early detection of wound deterioration is important.",
-    listLabel: "In development",
-    items: [
-      "At-home wound assessment from patient-captured images",
-      "Structured recovery tracking between clinic visits",
-      "Review and escalation workflow for the care team",
-    ],
-  },
-  {
-    number: "02",
-    title: "FHIR health-data interoperability toolkit",
-    description:
-      "Much of the clinical data held by hospitals, clinics and labs is stored in CSVs, spreadsheets and legacy formats that other systems cannot read. We are building a toolkit that converts this data into standards-conformant FHIR, including mapping and validation.",
-    listLabel: "Five components",
-    items: [
-      "Legacy-to-FHIR mapping",
-      "Terminology mapping",
-      "Conformance validation",
-      "Data-quality reporting",
-      "Human review interface",
-    ],
-  },
-];
+// The wound-monitoring product is no longer listed here or on /about.
+const focusBlock = {
+  title: "FHIR health-data interoperability toolkit",
+  description:
+    "Much of the clinical data held by hospitals, clinics and labs is stored in CSVs, spreadsheets and legacy formats that other systems cannot read. We are building a toolkit that converts this data into standards-conformant FHIR, including mapping and validation.",
+  listLabel: "Five components",
+  items: [
+    "Legacy-to-FHIR mapping",
+    "Terminology mapping",
+    "Conformance validation",
+    "Data-quality reporting",
+    "Human review interface",
+  ],
+};
 
 const pillars = [
   {
     href: "/services",
     label: "Services",
-    title: "Consulting and contract engineering",
+    title: "AI and data engineering for healthcare",
     description:
-      "Technical assessments, custom AI systems, software and cloud engineering, and workflow automation.",
+      "AI readiness and governance, workflow and document automation, and data engineering and integration.",
   },
   {
     href: "/#products",
     label: "Products",
-    title: "Healthcare AI, in active development",
+    title: "FHIR interoperability toolkit, in development",
     description:
-      "Post-discharge remote patient monitoring and a legacy-to-FHIR interoperability toolkit. Open to pilot partners.",
+      "A toolkit that converts legacy clinical data into FHIR. Open to pilot partners.",
   },
 ];
 
 const contactPoints = [
-  "A fixed-fee, two-week technical assessment",
+  "A fixed-fee, 2–4 week assessment",
   "A written report and prioritised roadmap",
   "A reply within 1–2 business days",
 ];
@@ -81,11 +62,9 @@ const contactPoints = [
 const trustIcons: LucideIcon[] = [Award, ShieldCheck, ClipboardCheck];
 
 const audienceIcons: Record<string, LucideIcon> = {
-  startups: Rocket,
-  "scale-ups": TrendingUp,
-  "established-companies": Building2,
-  "digital-health": HeartPulse,
-  "hospitals-clinics": Hospital,
+  providers: Hospital,
+  "health-tech": HeartPulse,
+  "health-plans": Building2,
 };
 
 export default function HomePage() {
@@ -130,17 +109,15 @@ export default function HomePage() {
               Who we help
             </p>
             <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink leading-[1.1] text-balance">
-              Engineering support at each{" "}
-              <span>stage</span>
+              Healthcare organisations and health insurers
             </h2>
             <p className="mt-5 text-lg text-ink-500 leading-relaxed">
-                We work with startups, growing and established companies, and
-                digital health organisations. Hospitals, clinics and labs can
-                also work with us as pilot partners for our products.
+                We work with providers, health tech companies and health plans
+                that need AI built and run responsibly.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+          <div className="grid md:grid-cols-3 gap-4">
             {audiences.map((a) => {
               const Icon = audienceIcons[a.slug];
               return (
@@ -150,21 +127,21 @@ export default function HomePage() {
                   className="scroll-mt-24 bg-white border border-ink-100 rounded-md p-6 hover:border-teal-200 transition-all duration-300"
                 >
                   <div className="mb-5">
-                    <Icon size={20} className="text-teal-700" strokeWidth={1.8} />
+                    <Icon size={20} className="text-teal-700" strokeWidth={1.8} aria-hidden="true" />
                   </div>
-                  <p className="text-sm text-ink-400 font-semibold">
+                  <p className="text-sm text-ink-500 font-semibold">
                     {a.eyebrow}
                   </p>
                   <h3 className="mt-1.5 font-display text-xl font-semibold text-ink leading-snug">
                     {a.title}
                   </h3>
                   <ul className="mt-4 space-y-2">
-                    {a.points.map((pt) => (
+                    {a.problems.map((pt) => (
                       <li
                         key={pt}
                         className="flex items-start gap-2.5 text-sm text-ink-600 leading-snug"
                       >
-                        <span className="mt-[7px] w-1.5 h-1.5 rounded-sm bg-teal-500 shrink-0" />
+                        <span aria-hidden="true" className="mt-[7px] w-1.5 h-1.5 rounded-sm bg-teal-500 shrink-0" />
                         {pt}
                       </li>
                     ))}
@@ -173,25 +150,14 @@ export default function HomePage() {
               );
             })}
           </div>
-        </div>
-      </section>
 
-      {/* Stats */}
-      <section className="bg-ink-950 relative overflow-hidden">
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-10 py-14">
-          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
-            {stats.map((st) => (
-              <div key={st.label} className="lg:border-l lg:border-white/10 lg:pl-8 lg:first:border-l-0 lg:first:pl-0">
-                <dt className="sr-only">{st.label}</dt>
-                <dd className="font-display text-3xl md:text-4xl font-semibold text-white">
-                  {st.value}
-                </dd>
-                <dd className="mt-2 text-sm text-ink-300 leading-snug">
-                  {st.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <Link
+            href="/services#who-we-work-with"
+            className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-teal-700 hover:text-teal-800"
+          >
+            Problems we solve and how a first engagement works
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
@@ -203,11 +169,10 @@ export default function HomePage() {
               Services
             </p>
             <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink leading-[1.1] text-balance">
-              Consulting and contract{" "}
-              <span>engineering</span>
+              AI and data engineering for healthcare
             </h2>
             <p className="mt-5 text-lg text-ink-500 leading-relaxed">
-                Most engagements start with a two-week assessment to agree
+                Most engagements start with a 2–4 week assessment to agree
                 what is worth building before committing to a larger
                 project.
             </p>
@@ -241,7 +206,7 @@ export default function HomePage() {
                   ))}
                 </ul>
                 <Link
-                  href="/contact?subject=services"
+                  href="/contact"
                   className="group mt-8 inline-flex items-center gap-2 bg-white text-ink px-6 py-3.5 rounded-md text-sm font-medium hover:bg-teal-50 transition-all"
                 >
                   Scope an assessment
@@ -262,7 +227,7 @@ export default function HomePage() {
             href="/services"
             className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-teal-700 hover:text-teal-700"
           >
-            How we work
+            Service details and engagement models
             <ArrowRight
               size={16}
               className="transition-transform"
@@ -295,23 +260,20 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="max-w-3xl mb-16">
               <p className="text-sm text-teal-700 font-semibold mb-4">
-              Our products
+              Our product
             </p>
             <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink leading-[1.1] text-balance">
-              Healthcare AI{" "}
-              <span>products</span>
+              Built in house
             </h2>
             <p className="mt-5 text-lg text-ink-500 leading-relaxed">
-                We are developing two products: post-discharge remote patient
-                monitoring and a FHIR interoperability toolkit. Both are in
-                active development and open to pilot partners.
+                Alongside client work, we are building a FHIR interoperability
+                toolkit. It is in active development and open to pilot
+                partners. There is no public demo yet.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-5">
-            {focusBlocks.map((block) => (
-              <FocusBlock key={block.number} {...block} />
-            ))}
+          <div className="max-w-3xl">
+            <FocusBlock {...focusBlock} />
           </div>
         </div>
       </section>
@@ -364,9 +326,9 @@ export default function HomePage() {
                 <span>project</span>
               </h2>
               <p className="mt-5 text-lg text-ink-500 leading-relaxed">
-                Tell us what you are building and where you need help, and we
-                will scope a two-week assessment. Hospitals, clinics and labs
-                interested in our products are also welcome to contact us.
+                Tell us what you are working on and where you need help, and we
+                will scope an assessment. Organisations interested in piloting
+                our FHIR toolkit are also welcome to get in touch.
               </p>
               <ul className="mt-8 space-y-3">
                 {contactPoints.map((c) => (
@@ -391,13 +353,7 @@ export default function HomePage() {
             </div>
             <div className="lg:col-span-7">
               <BookingCard />
-              <Suspense
-                fallback={
-                  <div className="h-96 bg-white rounded-md border border-ink-100 animate-pulse" />
-                }
-              >
-                <ContactForm />
-              </Suspense>
+              <ContactForm />
             </div>
           </div>
         </div>
@@ -407,13 +363,11 @@ export default function HomePage() {
 }
 
 function FocusBlock({
-  number,
   title,
   description,
   listLabel,
   items,
 }: {
-  number: string;
   title: string;
   description: string;
   listLabel: string;
@@ -422,12 +376,9 @@ function FocusBlock({
   return (
     <div className="group relative bg-white border border-ink-100 rounded-md p-8 md:p-10 hover:border-teal-200 transition-all duration-300">
       <div className="relative">
-        <div className="flex items-center justify-between gap-4 mb-5">
-          <p className="font-display text-2xl font-semibold text-teal-700">
-            {number}
-          </p>
+        <div className="flex items-center justify-end gap-4 mb-5">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-coral-50 border border-coral-100 text-sm font-semibold text-coral-600">
-            <span className="w-1.5 h-1.5 rounded-sm bg-coral-400" />
+            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-sm bg-coral-400" />
             In development
           </span>
         </div>
@@ -452,7 +403,7 @@ function FocusBlock({
         </ul>
 
         <Link
-          href="/contact?subject=healthcare"
+          href="/contact"
           className="group/link mt-8 inline-flex items-center gap-2 text-sm font-medium text-teal-700 hover:text-teal-700"
         >
           Discuss a pilot

@@ -1,24 +1,34 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import {
-  HeartPulse,
   Brain,
+  ClipboardCheck,
   Layers,
-  Stethoscope,
-  Sparkles,
+  UserCheck,
   Cpu,
   Lock,
-  Zap,
   Eye,
-  Award,
 } from "lucide-react";
 
-const offerings = [
-  {
-    icon: Stethoscope,
-    label: "At-home wound assessment for diabetic foot ulcers",
+const description =
+  "Nasken AI is a Boston-based AI and data engineering company for healthcare organisations and health insurers, founded by Sandesh GV.";
+
+export const metadata: Metadata = {
+  title: "About — Nasken AI",
+  description,
+  alternates: { canonical: "https://www.nasken.ai/about" },
+  openGraph: {
+    title: "About — Nasken AI",
+    description,
+    url: "https://www.nasken.ai/about",
+    siteName: "Nasken AI",
+    type: "website",
   },
-  { icon: HeartPulse, label: "Structured post-discharge recovery tracking" },
+};
+
+// The wound-monitoring product is no longer listed here or on the home page.
+const offerings = [
   {
     icon: Layers,
     label: "Legacy clinical data to FHIR conversion and validation",
@@ -34,10 +44,10 @@ const techPillars = [
       "Machine learning and data engineering practices suited to systems that run in production.",
   },
   {
-    icon: Sparkles,
-    title: "Clinical decision support",
+    icon: UserCheck,
+    title: "A person reviews what matters",
     description:
-      "Applied ML for wound assessment and recovery tracking, built to support a clinician's judgement rather than replace it.",
+      "Anything consequential is checked by a person before it takes effect. AI supports a clinician's or reviewer's judgement; it does not replace it.",
   },
   {
     icon: Lock,
@@ -58,10 +68,10 @@ const techPillars = [
       "Models that show the basis for their outputs, so clinicians can review them.",
   },
   {
-    icon: Zap,
-    title: "Low-latency inference",
+    icon: ClipboardCheck,
+    title: "Tested before release",
     description:
-      "Inference pipelines designed to fit into clinical workflows in hospital and home settings.",
+      "Test sets built from representative data, so accuracy is measured before and after each change.",
   },
 ];
 
@@ -79,9 +89,9 @@ export default function AboutPage() {
         eyebrow="About Nasken"
         title={
           <>
-            An AI and software engineering company, building{" "}
-            <span className="text-teal-700">healthcare products</span>{" "}
-            of its own.
+            AI and data engineering for{" "}
+            <span className="text-teal-700">healthcare organisations</span>{" "}
+            and health insurers.
           </>
         }
       />
@@ -103,9 +113,11 @@ export default function AboutPage() {
             <div className="lg:col-span-7 lg:col-start-6 space-y-5 text-lg text-ink-600 leading-relaxed">
               <p>
                 <strong className="text-ink font-medium">Nasken AI</strong> is
-                an AI and software engineering company. We take on consulting
-                and contract engineering projects, and we build healthcare
-                products of our own.
+                an AI and data engineering company for healthcare
+                organisations and health insurers: providers, health tech
+                companies and health plans. We take on consulting and contract
+                engineering work, and we build a healthcare data product of our
+                own.
               </p>
               <p>
                 Nasken was founded by{" "}
@@ -117,16 +129,15 @@ export default function AboutPage() {
                 >
                   Sandesh GV
                 </a>
-                , who has spent 13+ years building software at Bosch, Oracle
-                and Meta.
+                , who has spent 13+ years in software engineering at Bosch,
+                Oracle and Meta. Sandesh is an IEEE Senior Member and a member
+                of the HIMSS digital transformation committee.
               </p>
               <p>
-                We&apos;re building two things: remote patient monitoring for
-                the period after discharge, and a toolkit that converts legacy
-                clinical data into standards-conformant FHIR. Both are in
-                active development. Consent, auditability, and data
-                minimisation are design constraints from the start rather than
-                retrofits.
+                Our product is a toolkit that converts legacy clinical data
+                into standards-conformant FHIR. It is in active development.
+                Consent, auditability and data minimisation are design
+                constraints from the start rather than retrofits.
               </p>
               <p>
                 We&apos;re an early-stage, pre-revenue startup backed by angel
@@ -147,9 +158,8 @@ export default function AboutPage() {
                 Our vision
               </p>
               <p className="font-display text-2xl md:text-3xl font-semibold text-ink leading-[1.25] text-balance">
-                To make data-driven care practical in both hospital and home
-                settings, and to help reduce preventable complications after
-                discharge.
+                To help healthcare organisations and health plans use AI and
+                data in ways they can check, explain and audit.
               </p>
             </div>
           </div>
@@ -161,11 +171,10 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="max-w-2xl mb-12">
             <p className="text-sm text-teal-700 font-semibold mb-4">
-              Our products
+              Our product
             </p>
             <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink leading-[1.1] text-balance">
-              Products in{" "}
-              <span>development</span>
+              FHIR interoperability toolkit, in development
             </h2>
             <p className="mt-5 text-base text-ink-500 leading-relaxed">
               Looking for engineering help instead?{" "}
@@ -178,14 +187,14 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid sm:grid-cols-2 gap-3 max-w-3xl">
             {offerings.map((o) => (
               <div
                 key={o.label}
                 className="flex items-center gap-4 bg-white rounded-md p-5 border border-ink-100 hover:border-teal-200 hover:shadow-sm transition-all"
               >
                 <div className="shrink-0">
-                  <o.icon size={18} className="text-teal-700" strokeWidth={1.8} />
+                  <o.icon size={18} className="text-teal-700" strokeWidth={1.8} aria-hidden="true" />
                 </div>
                 <p className="text-sm font-medium text-ink-700">{o.label}</p>
               </div>
@@ -202,8 +211,7 @@ export default function AboutPage() {
               Technology &amp; approach
             </p>
             <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink leading-[1.1] text-balance">
-              How we build clinical{" "}
-              <span>software</span>
+              How we build healthcare AI and data systems
             </h2>
           </div>
 

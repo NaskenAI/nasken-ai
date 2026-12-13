@@ -1,8 +1,25 @@
-import { Suspense } from "react";
-import { Mail, Phone } from "lucide-react";
+import type { Metadata } from "next";
+import { Linkedin, Mail } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import PageHeader from "@/components/PageHeader";
 import BookingCard from "@/components/BookingCard";
+import { company } from "@/components/company";
+
+const description =
+  "Contact Nasken AI about AI and data engineering for healthcare organisations and health plans. Email info@nasken.ai, book a call or send a message.";
+
+export const metadata: Metadata = {
+  title: "Contact — Nasken AI",
+  description,
+  alternates: { canonical: "https://www.nasken.ai/contact" },
+  openGraph: {
+    title: "Contact — Nasken AI",
+    description,
+    url: "https://www.nasken.ai/contact",
+    siteName: "Nasken AI",
+    type: "website",
+  },
+};
 
 export default function ContactPage() {
   return (
@@ -14,7 +31,7 @@ export default function ContactPage() {
             Contact <span>us</span>
           </>
         }
-        description="Select a topic below and we will route your message to the right person. We aim to reply within 1–2 business days."
+        description="Tell us what you are working on. We aim to reply within 1–2 business days."
       />
 
       {/* Form */}
@@ -22,13 +39,7 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <BookingCard />
 
-          <Suspense
-            fallback={
-              <div className="max-w-2xl mx-auto h-96 bg-ink-50/40 rounded-md animate-pulse" />
-            }
-          >
-            <ContactForm />
-          </Suspense>
+          <ContactForm />
 
           <p className="mt-6 text-center text-sm text-ink-500">
             Prefer email? Reach us at{" "}
@@ -49,21 +60,24 @@ export default function ContactPage() {
             <div className="grid md:grid-cols-2 gap-8">
               <div>
                 <div className="mb-4">
-                  <Phone size={18} className="text-teal-700" strokeWidth={1.8} />
+                  <Linkedin size={18} className="text-teal-700" strokeWidth={1.8} aria-hidden="true" />
                 </div>
                 <p className="text-sm text-ink-500 font-semibold mb-2">
-                  Phone
+                  LinkedIn
                 </p>
                 <a
-                  href="tel:+919449335634"
+                  href={company.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-sm text-ink-700 hover:text-teal-600 transition-colors"
                 >
-                  +91 94493 35634
+                  Nasken on LinkedIn
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </div>
               <div>
                 <div className="mb-4">
-                  <Mail size={18} className="text-teal-700" strokeWidth={1.8} />
+                  <Mail size={18} className="text-teal-700" strokeWidth={1.8} aria-hidden="true" />
                 </div>
                 <p className="text-sm text-ink-500 font-semibold mb-2">
                   Email

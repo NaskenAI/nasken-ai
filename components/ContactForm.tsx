@@ -1,117 +1,23 @@
 "use client";
 
-import { useState, useEffect, useId } from "react";
-import { useSearchParams } from "next/navigation";
-import {
-  Send,
-  Check,
-  AlertCircle,
-  Loader2,
-  Hospital,
-  Briefcase,
-  HelpCircle,
-  Handshake,
-  Code2,
-} from "lucide-react";
+import { useState, useId } from "react";
+import { Send, AlertCircle, Loader2 } from "lucide-react";
 
-const subjectOptions = [
-  {
-    value: "services",
-    label: "Consulting / Engineering Services",
-    icon: Code2,
-    description:
-      "I'd like help with an AI, software or cloud project, or a technical assessment.",
-  },
-  {
-    value: "healthcare",
-    label: "Healthcare AI / Pilot Partnership",
-    icon: Hospital,
-    description:
-      "I'm from a hospital or clinic interested in your products or pilots.",
-  },
-  {
-    value: "careers",
-    label: "Careers / Internship",
-    icon: Briefcase,
-    description: "I'd like to apply for a role or internship at Nasken AI.",
-  },
-  {
-    value: "partnership",
-    label: "Partnership / Collaboration",
-    icon: Handshake,
-    description: "I'd like to explore a partnership or collaboration.",
-  },
-  {
-    value: "general",
-    label: "General Inquiry",
-    icon: HelpCircle,
-    description: "I have a general question or feedback.",
-  },
-];
-
-const GENERAL_SUBJECT = "general";
-
-function resolveSubject(param: string | null): string {
-  // No ?subject= at all: nothing preselected, submit stays disabled.
-  if (param === null) return "";
-  if (subjectOptions.some((s) => s.value === param)) return param;
-  // A value we no longer offer (old ?subject=training links from search
-  // caches and forwarded messages): fall back to the general enquiry so the
-  // form is usable immediately rather than landing in a dead state.
-  return GENERAL_SUBJECT;
-}
+// Collects name, email, company (optional) and message, nothing else.
+// Old links with ?subject= still work; the parameter is ignored.
+const emptyForm = {
+  fullName: "",
+  email: "",
+  organization: "",
+  message: "",
+  website: "", // honeypot
+};
 
 export default function ContactForm() {
-  const searchParams = useSearchParams();
-  const initialSubject = resolveSubject(searchParams.get("subject"));
-
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
-  const [subject, setSubject] = useState(initialSubject);
-  const [form, setForm] = useState({
-    fullName: "",
-    email: "",
-    phone: "",
-    organization: "",
-    message: "",
-    website: "", // honeypot
-  });
-
-  useEffect(() => {
-    if (initialSubject) {
-      setSubject(initialSubject);
-    }
-  }, [initialSubject]);
-
-  // Scrub a now-invalid ?subject= and any legacy ?program= out of the address
-  // bar. history.replaceState is used rather than router.replace because in
-  // the App Router router.replace re-runs the server render; this only edits
-  // the URL, with no navigation and no re-fetch.
-  useEffect(() => {
-    const params = new URLSearchParams(searchParams.toString());
-    let changed = false;
-
-    const raw = params.get("subject");
-    if (raw !== null && !subjectOptions.some((s) => s.value === raw)) {
-      params.delete("subject");
-      changed = true;
-    }
-    if (params.has("program")) {
-      params.delete("program");
-      changed = true;
-    }
-    if (!changed) return;
-
-    const query = params.toString();
-    window.history.replaceState(
-      null,
-      "",
-      query
-        ? `${window.location.pathname}?${query}`
-        : window.location.pathname
-    );
-  }, [searchParams]);
+  const [form, setForm] = useState(emptyForm);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -124,7 +30,7 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ subject, ...form }),
+        body: JSON.stringify(form),
       });
 
       const data = await res.json().catch(() => ({}));
@@ -145,10 +51,8 @@ export default function ContactForm() {
     }
   };
 
-  const selectedOption = subjectOptions.find((s) => s.value === subject);
   const messageId = useId();
   const missing = [
-    !subject && "a topic",
     !form.fullName && "your name",
     !form.email && "your email",
     !form.message && "a message",
@@ -177,15 +81,7 @@ export default function ContactForm() {
         <button
           onClick={() => {
             setSubmitted(false);
-            setForm({
-              fullName: "",
-              email: "",
-              phone: "",
-              organization: "",
-              message: "",
-              website: "",
-            });
-            setSubject("");
+            setForm(emptyForm);
             setError("");
           }}
           className="mt-8 text-sm text-ink-500 hover:text-ink-700 underline underline-offset-2"
@@ -201,56 +97,6 @@ export default function ContactForm() {
       onSubmit={handleSubmit}
       className="relative max-w-2xl mx-auto bg-white border border-ink-100 rounded-md p-8 md:p-10"
     >
-      {/* Subject pills */}
-      <fieldset className="mb-8">
-        <legend className="block text-sm text-ink-500 font-semibold mb-4">
-          What are you contacting us about? <span className="text-coral-500">*</span>
-        </legend>
-        <div className="grid sm:grid-cols-2 gap-2">
-          {subjectOptions.map((option) => {
-            const Icon = option.icon;
-            const active = subject === option.value;
-            return (
-              <button
-                key={option.value}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setSubject(option.value)}
-                className={`flex items-start gap-3 p-3.5 rounded-xl border text-left transition-all ${
-                  active
-                    ? "border-teal-500 bg-teal-50/60 ring-2 ring-teal-500/15"
-                    : "border-ink-100 bg-white hover:border-ink-300 hover:bg-ink-50/50"
-                }`}
-              >
-                <div
-                  className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                    active
-                      ? "bg-teal-500 text-white"
-                      : "bg-ink-50 text-ink-500"
-                  }`}
-                >
-                  <Icon size={16} strokeWidth={2} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p
-                    className={`text-sm font-medium ${
-                      active ? "text-teal-800" : "text-ink-800"
-                    }`}
-                  >
-                    {option.label}
-                  </p>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-        {selectedOption && (
-          <p className="mt-3 text-xs text-ink-500 italic">
-            {selectedOption.description}
-          </p>
-        )}
-      </fieldset>
-
       {/* Form fields */}
       <div className="space-y-5">
         <div className="grid md:grid-cols-2 gap-4">
@@ -272,34 +118,13 @@ export default function ContactForm() {
           />
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
-          <Field
-            label="Phone Number"
-            value={form.phone}
-            onChange={(v) => setForm({ ...form, phone: v })}
-            placeholder="Include country code"
-            type="tel"
-          />
-          <Field
-            label={
-              subject === "healthcare"
-                ? "Hospital / Clinic"
-                : subject === "services"
-                  ? "Company"
-                  : "Organisation (optional)"
-            }
-            value={form.organization}
-            onChange={(v) => setForm({ ...form, organization: v })}
-            placeholder={
-              subject === "healthcare"
-                ? "Your hospital or clinic"
-                : subject === "services"
-                  ? "Your company"
-                  : "Where you work or study"
-            }
-            type="text"
-          />
-        </div>
+        <Field
+          label="Company (optional)"
+          value={form.organization}
+          onChange={(v) => setForm({ ...form, organization: v })}
+          placeholder="Your company or organisation"
+          type="text"
+        />
 
         <div>
           <label
@@ -313,13 +138,7 @@ export default function ContactForm() {
             required
             value={form.message}
             onChange={(e) => setForm({ ...form, message: e.target.value })}
-            placeholder={
-              subject === "healthcare"
-                ? "Tell us about your organisation and how you'd like to collaborate."
-                : subject === "services"
-                  ? "Tell us what you're building and where you need help."
-                  : "Tell us how we can help."
-            }
+            placeholder="Tell us what you're working on and where you need help."
             rows={6}
             className="w-full px-4 py-3 rounded-md border border-ink-200 bg-white text-ink placeholder:text-ink-300 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/15 transition-all resize-none"
           />
@@ -389,7 +208,6 @@ export default function ContactForm() {
           type="submit"
           disabled={
             sending ||
-            !subject ||
             !form.fullName ||
             !form.email ||
             !form.message

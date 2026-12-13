@@ -3,7 +3,7 @@ import { ArrowRight, CalendarDays, CheckCircle2, FileText } from "lucide-react";
 import { company } from "@/components/company";
 
 const heroPoints = [
-  "Fixed-fee two-week assessment",
+  "Fixed-fee 2–4 week assessment",
   "Built in your own cloud",
   "Reply within 1–2 business days",
 ];
@@ -17,19 +17,18 @@ export default function Hero() {
           {/* Left: copy */}
           <div className="max-w-xl">
             <div className="text-sm font-medium text-teal-300 mb-6">
-              AI, software and cloud engineering
+              Healthcare organisations and health insurers
             </div>
 
             <h1 className="font-display text-4xl md:text-5xl font-semibold text-white leading-[1.08] text-balance">
-              AI, software engineering and{" "}
-              <span>
-                consulting
-              </span>
+              AI and data engineering for{" "}
+              <span>healthcare and health plans</span>
             </h1>
 
             <p className="mt-6 text-lg text-ink-300 leading-relaxed max-w-lg">
-              We help companies design, build and review AI, software and
-              cloud systems, and we build our own healthcare AI products.
+              We help providers, health tech companies and health plans set
+              up governance for AI, automate document-heavy work with a person
+              reviewing the output, and get their data ready for AI.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -84,15 +83,15 @@ const findings: {
 }[] = [
   {
     impact: "High",
-    text: "The inference API runs in one region with no failover.",
+    text: "An AI tool summarises prior authorisation requests, with no record of who reviewed each summary.",
   },
   {
     impact: "Medium",
-    text: "There is no evaluation set, so model changes ship untested.",
+    text: "There is no list of the AI tools in use or who owns each one.",
   },
   {
     impact: "Low",
-    text: "The search index rebuilds nightly, so answers lag same-day edits.",
+    text: "Provider directory data is loaded into the FHIR API by hand each week.",
   },
 ];
 
@@ -103,9 +102,9 @@ const impactStyles = {
 };
 
 const roadmap = [
-  { when: "Weeks 1–2", what: "Add failover" },
-  { when: "Month 1", what: "Build an evaluation set" },
-  { when: "Quarter 1", what: "Incremental indexing" },
+  { when: "Weeks 1–2", what: "Log every review" },
+  { when: "Month 1", what: "Write an AI inventory" },
+  { when: "Quarter 1", what: "Automate the directory load" },
 ];
 
 function AssessmentVisual() {
@@ -122,15 +121,17 @@ function AssessmentVisual() {
             </div>
             <div>
               <p className="text-sm font-medium text-ink">
-                Technical assessment
+                AI and data assessment
               </p>
-              <p className="text-xs text-ink-500">Findings, ranked by impact</p>
+              <p className="text-xs text-ink-500">
+                Hypothetical health plan · findings ranked by impact
+              </p>
             </div>
           </div>
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-ink-50 border border-ink-100">
-            <div className="w-1.5 h-1.5 rounded-sm bg-ink-300" />
-            <span className="text-sm font-semibold text-ink-500">
-              Illustrative example
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-coral-50 border border-coral-100">
+            <div aria-hidden="true" className="w-1.5 h-1.5 rounded-sm bg-coral-400" />
+            <span className="text-sm font-semibold text-coral-700">
+              Example
             </span>
           </div>
         </div>
@@ -173,7 +174,8 @@ function AssessmentVisual() {
         </div>
 
         <p className="relative mt-6 pt-5 border-t border-ink-100 text-xs text-ink-500 leading-relaxed">
-          Delivered in two weeks as a written report and a walkthrough call.
+          Example only: not a real client. An assessment is delivered as a
+          written report and a walkthrough call.
         </p>
       </div>
     </div>

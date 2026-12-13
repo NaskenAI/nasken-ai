@@ -7,7 +7,7 @@ const linkColumns = [
   {
     heading: "Services",
     links: [
-      { href: "/services#assessment", label: "Technical assessment" },
+      { href: "/services#engagement", label: "Engagement models" },
       ...services.map((s) => ({ href: `/services#${s.slug}`, label: s.title })),
     ],
   },
@@ -53,8 +53,8 @@ export default function Footer() {
             </Link>
 
             <p className="mt-5 text-sm text-ink-300 leading-relaxed max-w-sm">
-              AI and software engineering, and healthcare AI products of our
-              own.
+              AI and data engineering for healthcare organisations and health
+              insurers.
             </p>
 
             <div className="mt-6 space-y-3 text-sm">

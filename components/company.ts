@@ -11,5 +11,7 @@ export const company = {
   booking: "https://calendly.com/sandeshgv-nasken/30min",
 };
 
-// Update when either legal page changes in substance.
+// "Last updated" dates for the legal pages. Update the matching one when a
+// page changes in substance. legalLastUpdated is used by the terms.
 export const legalLastUpdated = "4 December 2026";
+export const privacyLastUpdated = "13 December 2026";

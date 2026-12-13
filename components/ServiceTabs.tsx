@@ -2,12 +2,12 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { services } from "@/components/servicesData";
 import { serviceIcons } from "@/components/serviceIcons";
 
-// Home-page services explorer: one tab per service instead of four long
-// blocks. /services keeps the full blocks. Follows the WAI-ARIA tabs pattern
+// Home-page services explorer: one tab per published service instead of
+// long blocks. /services keeps the full blocks. Follows the WAI-ARIA tabs pattern
 // (arrow keys, Home/End, roving tabindex).
 export default function ServiceTabs() {
   const [active, setActive] = useState(0);
@@ -40,7 +40,7 @@ export default function ServiceTabs() {
       <div
         role="tablist"
         aria-label="Services"
-        className="grid grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 bg-ink-50 border border-ink-100 rounded-md"
+        className="grid sm:grid-cols-3 gap-2 p-1.5 bg-ink-50 border border-ink-100 rounded-md"
       >
         {services.map((svc, i) => {
           const Icon = serviceIcons[svc.slug];
@@ -98,7 +98,7 @@ export default function ServiceTabs() {
             {s.description}
           </p>
           <ul className="mt-6 space-y-2.5">
-            {s.points.map((p) => (
+            {s.deliverables.map((p) => (
               <li
                 key={p}
                 className="flex items-start gap-3 text-sm text-ink-700 leading-relaxed"
@@ -108,6 +108,10 @@ export default function ServiceTabs() {
               </li>
             ))}
           </ul>
+          <p className="mt-6 text-sm text-ink-500 leading-relaxed">
+            <span className="font-semibold">Suits: </span>
+            {s.suits}
+          </p>
           <Link
             href={`/services#${s.slug}`}
             className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-teal-700 hover:text-teal-700"

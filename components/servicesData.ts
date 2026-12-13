@@ -1,18 +1,26 @@
-// Shared copy for the services offering, used by the home page and /services.
+// Shared copy for the services offering, used by the home page, /services,
+// the navbar and the footer.
+//
+// Rules for this file:
+// - Nasken serves healthcare organisations and health insurers only. Do not
+//   add other sectors.
+// - Describe what we can do and how it works. No clients, results, metrics,
+//   certifications or partner status that are not documented.
+// - Every published service needs a demo or existing work to link to.
 
 export const assessment = {
-  title: "Two-week technical assessment",
+  title: "AI and data assessment",
   summary:
-    "A senior review of your architecture, AI plans or codebase, ending with a written report and a prioritised roadmap.",
+    "A 2–4 week review of one area, such as your AI governance, a document workflow or your data pipelines. It ends with a written report and a ranked plan.",
   covers: [
-    "System architecture and reliability",
-    "AI and ML systems, or your plans for them",
-    "Code quality and delivery practices",
-    "Cloud setup and cost",
+    "Where AI is used or planned, and the risk of each use",
+    "Data sources, data quality and interoperability",
+    "Document workflows that could be automated, with human review",
+    "Access controls, audit logging and where data is stored",
   ],
   delivers: [
     "A written report with findings ranked by impact",
-    "A prioritised roadmap for the next quarter",
+    "A prioritised plan for a pilot or a first project",
     "A walkthrough call with your team",
   ],
   fee: "Fixed fee, agreed before work starts.",
@@ -20,114 +28,128 @@ export const assessment = {
 
 export type SubService = { title: string; line: string; tags: string[] };
 
+export type ServiceDemo = {
+  label: string;
+  href: string;
+  // Shown next to the link, e.g. the project's status.
+  note: string;
+  external: boolean;
+};
+
 export type Service = {
   slug: string;
   title: string;
+  // false keeps the service out of every page, the navbar, the footer and
+  // the metadata. Publish a service only once it has a demo to link to.
+  published: boolean;
   description: string;
-  points: string[];
+  deliverables: string[];
+  suits: string;
+  demo: ServiceDemo | null;
   subServices: SubService[];
 };
 
-export const services: Service[] = [
+const allServices: Service[] = [
   {
-    slug: "ai-agents",
-    title: "Custom AI agents and RAG systems",
+    slug: "ai-governance",
+    title: "AI readiness and governance",
+    published: true,
     description:
-      "Internal knowledge assistants, intake bots and workflow automation built on AWS Bedrock, Azure OpenAI or Vertex AI.",
-    points: [
-      "Retrieval over your documents, tickets and internal wikis",
-      "Evaluation sets, so changes are tested before release",
-      "Deployed in your cloud account, with access controls you manage",
+      "We work out where AI fits in your clinical and administrative work, what could go wrong, and which controls you need before and after you use it. We help you prepare; we do not certify compliance.",
+    deliverables: [
+      "An inventory of the AI you use or plan to use, with the risk of each use",
+      "A data-readiness review: what data you have, where it lives and what is missing",
+      "Draft policies and controls for approving, monitoring and retiring AI tools",
+      "For health plans, a gap review against state insurance regulators' guidance on insurers' use of AI, such as the NAIC Model Bulletin on the Use of Artificial Intelligence Systems by Insurers",
     ],
+    suits:
+      "Providers and health plans that are starting to use AI, or already use it without a written policy.",
+    // TODO(demo): no public demo for AI readiness and governance yet. Add one
+    // (for example, a sample AI inventory and policy template) and link it here.
+    demo: null,
     subServices: [
       {
-        title: "Knowledge assistants",
-        line: "Answers grounded in your internal documents.",
-        tags: ["RAG", "AWS Bedrock"],
+        title: "AI use inventory",
+        line: "Every AI tool and use case, with an owner and a risk rating.",
+        tags: ["Clinical AI", "Administrative AI"],
       },
       {
-        title: "Intake bots",
-        line: "Structured intake from forms, chat or email.",
-        tags: ["Azure OpenAI", "Vertex AI"],
+        title: "Data readiness",
+        line: "Which data is usable for AI, and what needs work first.",
+        tags: ["Data quality", "Access"],
       },
       {
-        title: "Workflow automation",
-        line: "Agents that complete multi-step tasks across your systems.",
-        tags: ["APIs", "Agents"],
+        title: "Policies and controls",
+        line: "Approval, monitoring and human-review rules your team can follow.",
+        tags: ["Governance", "NAIC Model Bulletin"],
       },
     ],
   },
   {
-    slug: "cloud-engineering",
-    title: "Software and cloud engineering",
+    slug: "document-automation",
+    title: "Workflow and document automation",
+    published: true,
     description:
-      "Backend and data infrastructure, cloud architecture and cost optimisation, built inside your own AWS, Azure or GCP account.",
-    points: [
-      "Backend services and APIs",
-      "Data pipelines and storage",
-      "Architecture reviews and cost optimisation",
+      "We build AI pipelines for document-heavy work: intake, review, extraction and routing. A person reviews anything consequential before it takes effect.",
+    deliverables: [
+      "A pipeline that reads documents, pulls out the fields you need and routes each case",
+      "A test set built from your own documents, so accuracy is measured before and after each change",
+      "A review screen where your staff check and correct the output",
+      "Deployment in your own cloud account, with a log of what the system did and who approved it",
     ],
+    suits:
+      "Teams that handle prior authorisation requests, claims documents or clinical notes by hand.",
+    demo: {
+      label: "scribecheck on GitHub",
+      href: "https://github.com/NaskenAI/scribecheck",
+      note: "Checks AI-written clinical notes against the consultation transcript. Pre-alpha.",
+      external: true,
+    },
     subServices: [
       {
-        title: "Backend and data",
-        line: "Services and pipelines your team can maintain.",
-        tags: ["APIs", "Data pipelines"],
+        title: "Clinical documentation checks",
+        line: "Compare AI-written notes with the source for omissions and changed facts.",
+        tags: ["Clinical notes", "Evaluation"],
       },
       {
-        title: "Cloud architecture",
-        line: "Infrastructure set up in your own account.",
-        tags: ["AWS", "Azure", "GCP"],
+        title: "Prior authorisation",
+        line: "Pull the facts a reviewer needs from the request and attached records.",
+        tags: ["Extraction", "Human review"],
       },
       {
-        title: "Cost optimisation",
-        line: "Find and remove unnecessary cloud spend.",
-        tags: ["Billing review", "Right-sizing"],
+        title: "Claims documents",
+        line: "Sort, extract and route incoming claims paperwork.",
+        tags: ["Classification", "Routing"],
       },
     ],
   },
   {
-    slug: "crm-automation",
-    title: "CRM and workflow automation",
+    slug: "data-engineering",
+    title: "Data engineering and integration",
+    published: true,
     description:
-      "HubSpot and Salesforce integrations, AI lead qualification and automated follow-ups.",
-    points: [
-      "Integrations between your CRM and other systems",
-      "AI lead qualification and routing",
-      "Automated follow-ups and reporting",
+      "We get health data ready for AI and for other systems to use: pipelines, FHIR and HL7 interoperability, and data-quality checks.",
+    deliverables: [
+      "Pipelines that move data from EHR exports, CSVs and HL7 v2 feeds into FHIR R4",
+      "Terminology mapping from local codes to standard code systems",
+      "Conformance validation and a data-quality report for each load",
+      "FHIR-based data APIs for health plans",
     ],
-    subServices: [
-      {
-        title: "CRM integrations",
-        line: "Connect HubSpot or Salesforce to your other tools.",
-        tags: ["HubSpot", "Salesforce"],
-      },
-      {
-        title: "Lead qualification",
-        line: "Score and route inbound leads.",
-        tags: ["AI", "Routing"],
-      },
-      {
-        title: "Follow-up automation",
-        line: "Scheduled and triggered follow-ups.",
-        tags: ["Workflows", "Email"],
-      },
-    ],
-  },
-  {
-    slug: "fhir-engineering",
-    title: "Healthcare data and FHIR engineering",
-    description:
-      "Legacy CSV and EHR data converted to FHIR, with validation and data-quality reporting, for digital health companies and clinics.",
-    points: [
-      "Mapping legacy CSV and EHR data to FHIR",
-      "Terminology mapping and conformance validation",
-      "Data-quality reports for each conversion",
-    ],
+    suits:
+      "Health tech companies and providers with legacy data, and health plans building FHIR APIs.",
+    // TODO(demo): no public demo yet. This links to the FHIR toolkit, which is
+    // in development and has no public demo. Replace with a demo when one exists.
+    demo: {
+      label: "Our FHIR interoperability toolkit",
+      href: "/#products",
+      note: "In development. No public demo yet.",
+      external: false,
+    },
     subServices: [
       {
         title: "Legacy-to-FHIR conversion",
-        line: "CSV and EHR exports converted to FHIR resources.",
-        tags: ["FHIR R4", "CSV", "EHR"],
+        line: "CSV, EHR and HL7 v2 data converted to FHIR resources.",
+        tags: ["FHIR R4", "HL7 v2"],
       },
       {
         title: "Terminology mapping",
@@ -135,69 +157,157 @@ export const services: Service[] = [
         tags: ["Terminology", "Mapping"],
       },
       {
-        title: "Validation and reporting",
-        line: "Conformance checks and data-quality reports.",
+        title: "Validation and data quality",
+        line: "Conformance checks and a data-quality report for each load.",
         tags: ["Validation", "Data quality"],
+      },
+    ],
+  },
+  {
+    slug: "edge-ai",
+    title: "Edge AI",
+    published: false,
+    description:
+      "We run models on devices for remote patient monitoring and medical devices: compression and quantisation, porting to device chips and microcontrollers, and on-device testing.",
+    deliverables: [
+      "A compressed, quantised model that fits your device's memory and power budget",
+      "The model ported to your target chip or microcontroller",
+      "On-device tests of accuracy and speed against the original model",
+    ],
+    suits:
+      "Health tech and medical device companies that need AI to run on the device rather than in the cloud.",
+    // TODO(demo): unpublished until there is a public demo of on-device AI.
+    demo: null,
+    subServices: [
+      {
+        title: "Model compression",
+        line: "Quantisation and pruning to fit the device.",
+        tags: ["Quantisation", "Pruning"],
+      },
+      {
+        title: "Porting",
+        line: "Models running on device chips and microcontrollers.",
+        tags: ["Microcontrollers", "Device chips"],
+      },
+      {
+        title: "On-device testing",
+        line: "Accuracy and speed measured on the real hardware.",
+        tags: ["Testing", "Benchmarks"],
+      },
+    ],
+  },
+  {
+    slug: "inference-cost",
+    title: "AI cost and inference optimisation",
+    published: false,
+    description:
+      "We lower the cost of running clinical and administrative AI at volume: right-sized models, lower token and compute spend, and a clear split between what runs in the cloud and what runs on device.",
+    deliverables: [
+      "A breakdown of what each AI workload costs to run",
+      "Smaller or cheaper models where they meet your accuracy bar, tested on your data",
+      "Changes to prompts, caching and batching that cut token and compute spend",
+    ],
+    suits:
+      "Organisations whose AI costs grow with every document, claim or patient processed.",
+    // TODO(demo): unpublished until there is a public demo or worked example.
+    demo: null,
+    subServices: [
+      {
+        title: "Cost breakdown",
+        line: "Spend per workload, per document and per model.",
+        tags: ["Tokens", "Compute"],
+      },
+      {
+        title: "Right-sizing",
+        line: "The smallest model that meets your accuracy bar.",
+        tags: ["Model selection", "Evaluation"],
+      },
+      {
+        title: "Cloud or device",
+        line: "Decide what runs in the cloud and what runs on device.",
+        tags: ["Cloud", "On-device"],
       },
     ],
   },
 ];
 
-export const audiences = [
+// Only published services. Every page, the navbar and the footer use this.
+export const services = allServices.filter((s) => s.published);
+
+export const serviceTitle = (slug: string) =>
+  allServices.find((s) => s.slug === slug)?.title ?? slug;
+
+export type Audience = {
+  slug: string;
+  title: string;
+  eyebrow: string;
+  problems: string[];
+  serviceSlugs: string[];
+  firstEngagement: string;
+};
+
+export const audiences: Audience[] = [
   {
-    slug: "startups",
-    title: "Startups",
-    eyebrow: "Build the first version",
-    points: [
-      "Architecture review before you scale",
-      "First AI features, built and evaluated",
-      "Cloud set up correctly from the start",
+    slug: "providers",
+    title: "Healthcare providers",
+    eyebrow: "Hospitals, clinics and labs",
+    problems: [
+      "Clinicians spend time checking AI-drafted notes for errors",
+      "Staff key in referrals and prior authorisation paperwork by hand",
+      "Clinical data sits in exports and spreadsheets that other systems cannot read",
     ],
+    serviceSlugs: ["ai-governance", "document-automation", "data-engineering"],
+    firstEngagement:
+      "A 2–4 week assessment of one workflow, then a pilot on that workflow.",
   },
   {
-    slug: "scale-ups",
-    title: "Scale-ups",
-    eyebrow: "Grow existing systems",
-    points: [
-      "Reliability and cloud cost reviews",
-      "AI added to existing products",
-      "Additional senior engineering capacity",
+    slug: "health-tech",
+    title: "Health tech companies",
+    eyebrow: "Software and digital health",
+    problems: [
+      "Customers ask how your AI is governed and tested",
+      "Each new customer means a one-off data conversion",
+      "Model changes ship without measured accuracy",
     ],
+    serviceSlugs: ["data-engineering", "document-automation", "ai-governance"],
+    firstEngagement:
+      "A 2–4 week review of your data pipeline or AI testing, then a scoped build.",
   },
   {
-    slug: "established-companies",
-    title: "Established companies",
-    eyebrow: "Modernise and automate",
-    points: [
-      "Internal knowledge assistants",
-      "CRM and workflow automation",
-      "Integration with existing systems",
+    slug: "health-plans",
+    title: "Health plans",
+    eyebrow: "Health insurers",
+    problems: [
+      "State insurance regulators have issued guidance on insurers' use of AI, and you need to show how you meet it",
+      "Prior authorisation and claims documents are reviewed by hand",
+      "Member and provider data needs to be available through FHIR-based APIs",
     ],
-  },
-  {
-    slug: "digital-health",
-    title: "Digital health companies",
-    eyebrow: "Health data and FHIR",
-    points: [
-      "Legacy data converted to FHIR",
-      "Terminology mapping and validation",
-      "Data-quality reporting",
-    ],
-  },
-  {
-    slug: "hospitals-clinics",
-    title: "Hospitals, clinics and labs",
-    eyebrow: "Pilot our products",
-    points: [
-      "Post-discharge remote monitoring",
-      "FHIR interoperability toolkit",
-      "Pilot partnerships",
-    ],
+    serviceSlugs: ["ai-governance", "document-automation", "data-engineering"],
+    firstEngagement:
+      "A 2–4 week AI governance gap review, then a pilot on one document workflow.",
   },
 ];
 
-// Only platforms named in our service descriptions. Add to this list only
-// what the team actually works with.
+export const engagementModels = [
+  {
+    title: "Fixed-scope assessment",
+    description:
+      "Two to four weeks at a fixed fee agreed before we start. You get a written report, findings ranked by impact and a plan for what to do next.",
+  },
+  {
+    title: "Scoped project",
+    description:
+      "A defined build, such as a document pipeline or a FHIR conversion. Deliverables, timeline and price are agreed up front.",
+  },
+  {
+    title: "Embedded engineering capacity",
+    description:
+      "Our engineers join your team and work in your repositories and tools, under your direction. A small senior team leads the work, with engineering capacity in India.",
+  },
+];
+
+// Only platforms and standards named in our service descriptions. Add to
+// this list only what the team actually works with.
 export const technologies = [
   "AWS",
   "Microsoft Azure",
@@ -205,17 +315,8 @@ export const technologies = [
   "AWS Bedrock",
   "Azure OpenAI",
   "Vertex AI",
-  "HubSpot",
-  "Salesforce",
   "FHIR R4",
-];
-
-// Every figure here must be literally true today.
-export const stats = [
-  { value: "2 weeks", label: "Technical assessment, at a fixed fee" },
-  { value: "3", label: "Cloud platforms: AWS, Azure and GCP" },
-  { value: "4", label: "Service areas" },
-  { value: "2", label: "Healthcare products in development" },
+  "HL7 v2",
 ];
 
 export const trustPoints = [
@@ -231,6 +332,6 @@ export const trustPoints = [
   {
     title: "Fixed-fee starting point",
     description:
-      "Engagements can start with a two-week assessment at a fixed fee agreed before work starts.",
+      "Engagements can start with a 2–4 week assessment at a fixed fee agreed before work starts.",
   },
 ];
