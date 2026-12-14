@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { Linkedin, Mail } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
-import PageHeader from "@/components/PageHeader";
-import BookingCard from "@/components/BookingCard";
 import { company } from "@/components/company";
+import { faqs } from "@/components/siteData";
+import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 
 const description =
-  "Contact Nasken AI about AI and data engineering for healthcare organisations and health plans. Email info@nasken.ai, book a call or send a message.";
+  "Contact Nasken AI about AI and data engineering for healthcare and health insurance. Book a call, send a message or email info@nasken.ai.";
 
 export const metadata: Metadata = {
   title: "Contact — Nasken AI",
@@ -24,74 +23,67 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="Contact"
-        title={
-          <>
-            Contact <span>us</span>
-          </>
-        }
-        description="Tell us what you are working on. We aim to reply within 1–2 business days."
-      />
+      <section className="bg-ink-50 border-b border-ink-100">
+        <Container className="py-14 md:py-20 grid lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-5 space-y-5">
+            <Eyebrow>Contact</Eyebrow>
+            <h1 className="font-display text-4xl md:text-5xl font-extrabold tracking-tight text-ink leading-[1.1] text-balance">
+              Tell us the outcome you need
+            </h1>
+            <p className="text-lg text-ink-700 leading-relaxed">
+              {"Book a 30-minute call, or send a message and we'll reply within 1–2 business days."}
+            </p>
 
-      {/* Form */}
-      <section className="py-12 md:py-16">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <BookingCard />
-
-          <ContactForm />
-
-          <p className="mt-6 text-center text-sm text-ink-500">
-            Prefer email? Reach us at{" "}
-            <a
-              href="mailto:info@nasken.ai"
-              className="text-teal-700 hover:text-teal-700 font-medium"
-            >
-              info@nasken.ai
-            </a>
-          </p>
-        </div>
-      </section>
-
-      {/* Office info */}
-      <section className="py-16 md:py-24 bg-ink-50/40 border-t border-ink-100">
-        <div className="max-w-5xl mx-auto px-6 lg:px-10">
-          <div className="bg-white border border-ink-100 rounded-md p-8 md:p-10">
-            <div className="grid md:grid-cols-2 gap-8">
-              <div>
-                <div className="mb-4">
-                  <Linkedin size={18} className="text-teal-700" strokeWidth={1.8} aria-hidden="true" />
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-ink-100 bg-white p-5">
+                <div>
+                  <p className="text-[17px] font-bold text-ink">Book a 30-minute call</p>
+                  <p className="text-[15px] text-ink-500">Pick a time that suits you.</p>
                 </div>
-                <p className="text-sm text-ink-500 font-semibold mb-2">
-                  LinkedIn
-                </p>
-                <a
-                  href={company.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-ink-700 hover:text-teal-600 transition-colors"
-                >
-                  Nasken on LinkedIn
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
+                <ButtonLink href={company.booking} size="sm">
+                  Choose a time
+                </ButtonLink>
               </div>
-              <div>
-                <div className="mb-4">
-                  <Mail size={18} className="text-teal-700" strokeWidth={1.8} aria-hidden="true" />
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-ink-100 bg-white p-5">
+                <div>
+                  <p className="text-[17px] font-bold text-ink">Email</p>
+                  <p className="text-[15px] text-ink-500">For anything else.</p>
                 </div>
-                <p className="text-sm text-ink-500 font-semibold mb-2">
-                  Email
-                </p>
                 <a
-                  href="mailto:info@nasken.ai"
-                  className="text-sm text-ink-700 hover:text-teal-600 transition-colors block"
+                  href={`mailto:${company.email}`}
+                  className="inline-flex min-h-11 items-center text-[15px] font-semibold text-teal-700 hover:text-teal-800"
                 >
-                  info@nasken.ai
+                  {company.email}
                 </a>
               </div>
             </div>
+
+            <p className="text-sm text-ink-500 leading-relaxed">
+              {"Please don't send patient information or other protected health information by email or through this form."}
+            </p>
           </div>
-        </div>
+
+          <div className="lg:col-span-7 space-y-4">
+            <h2 className="text-2xl font-extrabold text-ink">Send a message</h2>
+            <ContactForm />
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-16 md:py-20">
+        <Container className="space-y-8">
+          <h2 className="font-display text-3xl md:text-4xl font-extrabold tracking-tight text-ink">
+            Questions buyers ask first
+          </h2>
+          <dl className="grid md:grid-cols-2 gap-x-12 gap-y-7">
+            {faqs.map((f) => (
+              <div key={f.q} className="space-y-1.5">
+                <dt className="text-lg font-bold text-ink">{f.q}</dt>
+                <dd className="text-[15px] text-ink-500 leading-relaxed">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
       </section>
     </>
   );

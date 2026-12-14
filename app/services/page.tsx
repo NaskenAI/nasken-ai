@@ -1,25 +1,27 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Building2, HeartPulse, Hospital, Mail, type LucideIcon } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
-import {
-  audiences,
-  engagementModels,
-  serviceTitle,
-} from "@/components/servicesData";
 import { company } from "@/components/company";
-import ServiceBlocks from "@/components/ServiceBlocks";
+import { services } from "@/components/servicesData";
+import { dataHandling, engagementModels } from "@/components/siteData";
+import {
+  ArrowLink,
+  BulletList,
+  Container,
+  CtaBand,
+  Eyebrow,
+  InfoItem,
+  SmallLabel,
+  SplitSection,
+} from "@/components/ui";
 
 // Names only the published services. Update if a service is published.
 const description =
-  "AI and data engineering for healthcare organisations and health insurers: AI readiness and governance, workflow and document automation, and data engineering and FHIR integration.";
+  "AI and data engineering for healthcare and health insurance: AI readiness and governance, workflow and document automation, and data engineering and FHIR integration.";
 
 export const metadata: Metadata = {
   title: "Services — Nasken AI",
   description,
-  alternates: {
-    canonical: "https://www.nasken.ai/services",
-  },
+  alternates: { canonical: "https://www.nasken.ai/services" },
   openGraph: {
     title: "Services — Nasken AI",
     description,
@@ -27,230 +29,94 @@ export const metadata: Metadata = {
     siteName: "Nasken AI",
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Services — Nasken AI",
-    description,
-  },
 };
-
-const audienceIcons: Record<string, LucideIcon> = {
-  providers: Hospital,
-  "health-tech": HeartPulse,
-  "health-plans": Building2,
-};
-
-const steps = [
-  {
-    title: "Scoping call",
-    description:
-      "We agree what to review, who we should talk to, and the fixed fee.",
-  },
-  {
-    title: "Review",
-    description:
-      "Two to four weeks with access to the relevant systems and documents, plus short conversations with your team.",
-  },
-  {
-    title: "Report and walkthrough",
-    description:
-      "You get the written report and a call to go through it. You can carry out the plan with us or with your own team.",
-  },
-];
 
 export default function ServicesPage() {
   return (
     <>
       <PageHeader
         eyebrow="Services"
-        title={
-          <>
-            AI and data engineering for{" "}
-            <span className="text-teal-700">healthcare</span>
-          </>
-        }
-        description="We work with healthcare organisations and health insurers that need AI built and run responsibly."
+        title="Three services for healthcare and health insurance"
+        description="Each service starts with a defined first step and a result agreed before work begins. Where we have published work you can inspect, it's linked."
+        links={services.map((s) => ({ href: `#${s.slug}`, label: s.title }))}
       />
 
-      {/* Service lines */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="max-w-2xl mb-10">
-            <p className="text-sm text-teal-700 font-semibold mb-4">
-              What we do
-            </p>
-            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink leading-[1.1] text-balance">
-              Our service lines
-            </h2>
+      {services.map((s, i) => (
+        <SplitSection
+          key={s.slug}
+          id={s.slug}
+          tint={i % 2 === 1}
+          aside={
+            <>
+              <InfoItem label="Who it's for">{s.whoFor}</InfoItem>
+              <InfoItem label="Typical engagement">{s.typicalEngagement}</InfoItem>
+              {s.example && (
+                <div className="space-y-1 border-t border-ink-100 pt-5">
+                  <SmallLabel>Example</SmallLabel>
+                  <p className="text-lg font-bold text-ink">{s.example.name}</p>
+                  <p className="text-[15px] text-ink-500 leading-relaxed">{s.example.note}</p>
+                  {s.example.href && (
+                    <ArrowLink href={s.example.href}>
+                      {s.example.href.includes("github.com") ? "View on GitHub" : "View the example"}
+                    </ArrowLink>
+                  )}
+                </div>
+              )}
+            </>
+          }
+        >
+          <p className="text-sm font-bold text-teal-700">{String(i + 1).padStart(2, "0")}</p>
+          <h2 className="font-display text-3xl md:text-[34px] font-extrabold tracking-tight text-ink">
+            {s.title}
+          </h2>
+          <p className="text-lg text-ink-700 leading-relaxed">{s.intro}</p>
+          <div className="grid sm:grid-cols-2 gap-x-10 gap-y-6 pt-1">
+            <div className="space-y-2.5">
+              <h3 className="text-sm font-bold tracking-[0.06em] text-ink">WHAT WE DO</h3>
+              <BulletList items={s.whatWeDo} />
+            </div>
+            <div className="space-y-2.5">
+              <h3 className="text-sm font-bold tracking-[0.06em] text-ink">WHAT YOU GET</h3>
+              <BulletList items={s.whatYouGet} />
+            </div>
           </div>
-          <ServiceBlocks />
-        </div>
-      </section>
+        </SplitSection>
+      ))}
 
-      {/* Who we work with */}
+      {/* Engagement models and data handling */}
       <section
-        id="who-we-work-with"
-        className="scroll-mt-24 py-16 md:py-24 bg-ink-50/40 border-y border-ink-100"
+        id="engagement"
+        className={`scroll-mt-24 py-16 md:py-20 ${services.length % 2 === 1 ? "bg-ink-50" : "bg-white"}`}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="max-w-2xl mb-12">
-            <p className="text-sm text-teal-700 font-semibold mb-4">
-              Who we work with
-            </p>
-            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink leading-[1.1] text-balance">
-              Providers, health tech companies and health plans
-            </h2>
+        <Container className="grid lg:grid-cols-12 gap-10 lg:gap-12">
+          <div className="lg:col-span-7 space-y-5">
+            <Eyebrow>Ways to work with us</Eyebrow>
+            <dl className="divide-y divide-ink-200">
+              {engagementModels.map((m) => (
+                <div key={m.title} className="py-4 first:pt-0 space-y-1">
+                  <dt className="text-lg font-bold text-ink">{m.title}</dt>
+                  <dd className="text-[15px] text-ink-500 leading-relaxed">{m.text}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-
-          <div className="grid lg:grid-cols-3 gap-4">
-            {audiences.map((a) => {
-              const Icon = audienceIcons[a.slug];
-              return (
-                <article
-                  key={a.slug}
-                  className="bg-white border border-ink-100 rounded-md p-7"
-                >
-                  <Icon size={20} className="text-teal-700 mb-5" strokeWidth={1.8} aria-hidden="true" />
-                  <p className="text-sm text-ink-500 font-semibold">{a.eyebrow}</p>
-                  <h3 className="mt-1.5 font-display text-xl font-semibold text-ink">
-                    {a.title}
-                  </h3>
-
-                  <h4 className="mt-5 mb-2 text-sm text-ink-500 font-semibold">
-                    Common problems
-                  </h4>
-                  <ul className="space-y-2">
-                    {a.problems.map((p) => (
-                      <li
-                        key={p}
-                        className="flex items-start gap-2.5 text-sm text-ink-700 leading-snug"
-                      >
-                        <span aria-hidden="true" className="mt-[7px] w-1.5 h-1.5 rounded-sm bg-teal-500 shrink-0" />
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <h4 className="mt-5 mb-2 text-sm text-ink-500 font-semibold">
-                    Services that apply
-                  </h4>
-                  <ul className="flex flex-wrap gap-1.5">
-                    {a.serviceSlugs.map((slug) => (
-                      <li key={slug}>
-                        <Link
-                          href={`#${slug}`}
-                          className="inline-block px-2 py-0.5 rounded-sm bg-teal-50 border border-teal-100 text-xs font-medium text-teal-800 hover:border-teal-300"
-                        >
-                          {serviceTitle(slug)}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <h4 className="mt-5 mb-1.5 text-sm text-ink-500 font-semibold">
-                    A typical first engagement
-                  </h4>
-                  <p className="text-sm text-ink-700 leading-relaxed">
-                    {a.firstEngagement}
-                  </p>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Engagement models */}
-      <section id="engagement" className="scroll-mt-24 py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid lg:grid-cols-12 gap-10 mb-12">
-            <div className="lg:col-span-4">
-              <p className="text-sm text-teal-700 font-semibold mb-4">
-                How we work
+          <div className="lg:col-span-5 rounded-xl border border-ink-100 bg-white p-7 space-y-4">
+            <h2 className="text-2xl font-extrabold text-ink">How we handle your data</h2>
+            {dataHandling.map((d) => (
+              <p key={d.title} className="text-[15px] text-ink-500 leading-relaxed">
+                <strong className="text-ink">{d.title}</strong> {d.text}
               </p>
-              <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink leading-[1.1] text-balance">
-                Engagement models
-              </h2>
-            </div>
-            <div className="lg:col-span-7 lg:col-start-6">
-              <p className="text-lg text-ink-500 leading-relaxed">
-                We work inside your own cloud accounts and repositories, so
-                your data and code stay with you. Most clients start with an
-                assessment.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-4">
-            {engagementModels.map((m) => (
-              <div
-                key={m.title}
-                className="bg-white border border-ink-100 rounded-md p-7"
-              >
-                <h3 className="font-display text-xl font-semibold text-ink mb-2">
-                  {m.title}
-                </h3>
-                <p className="text-sm text-ink-500 leading-relaxed">
-                  {m.description}
-                </p>
-              </div>
             ))}
           </div>
-
-          <h3 className="mt-14 mb-6 font-display text-2xl font-semibold text-ink">
-            How an assessment works
-          </h3>
-          <ol className="grid md:grid-cols-3 gap-8">
-            {steps.map((step, i) => (
-              <li key={step.title}>
-                <span className="inline-flex w-9 h-9 items-center justify-center rounded-sm border border-teal-200 bg-teal-50 font-display text-base text-teal-800">
-                  {i + 1}
-                </span>
-                <h4 className="mt-4 font-display text-xl font-semibold text-ink">
-                  {step.title}
-                </h4>
-                <p className="mt-2 text-sm text-ink-500 leading-relaxed">
-                  {step.description}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
+        </Container>
       </section>
 
-      {/* Closing CTA: email first. No form here. */}
-      <section className="pb-24 md:pb-32">
-        <div className="max-w-5xl mx-auto px-6 lg:px-10">
-          <div className="relative overflow-hidden bg-ink-950 rounded-md p-10 md:p-16">
-            <div className="relative max-w-2xl">
-              <h2 className="font-display text-3xl md:text-4xl font-semibold text-white leading-[1.1] text-balance">
-                Tell us what you are working on
-              </h2>
-              <p className="mt-4 text-lg text-ink-300 leading-relaxed">
-                Email us a few lines about the problem. We reply within 1–2
-                business days, usually with a proposal for an assessment.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href={`mailto:${company.email}`}
-                  className="inline-flex items-center gap-2 bg-white text-ink px-6 py-3.5 rounded-md text-sm font-medium hover:bg-teal-50 transition-all"
-                >
-                  <Mail size={16} aria-hidden="true" />
-                  {company.email}
-                </a>
-                <a
-                  href={company.booking}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-white px-6 py-3.5 rounded-md text-sm font-medium border border-ink-700 hover:border-teal-400 hover:bg-white/5 transition-all"
-                >
-                  Book a call
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CtaBand
+        title="Not sure which service fits?"
+        text="Start with the two-week assessment. It tells you where AI will pay off and what to fix first."
+        primary={{ href: company.booking, label: "Book a 30-minute call" }}
+        secondary={{ href: "/contact", label: "Send a message" }}
+      />
     </>
   );
 }

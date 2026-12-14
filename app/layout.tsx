@@ -1,39 +1,37 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 // Self-hosted at build time by next/font (no requests to Google from the browser).
-const plexSans = IBM_Plex_Sans({
+const jakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
-  display: "swap",
-});
-
-const sourceSerif = Source_Serif_4({
-  subsets: ["latin"],
-  variable: "--font-serif",
   display: "swap",
 });
 
 // Names only the published services. Update if a service is published.
 const siteDescription =
-  "Nasken builds and reviews AI and data systems for healthcare providers, health tech companies and health plans: AI readiness and governance, document automation, and FHIR data engineering.";
+  "Nasken builds and reviews AI and data systems for healthcare providers, health tech companies and health insurers: AI readiness and governance, document automation, and FHIR data engineering.";
+
+const siteTitle =
+  "Nasken AI — AI and data engineering for healthcare and health insurance";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.nasken.ai"),
-  title: "Nasken AI — AI and data engineering for healthcare and health plans",
+  title: siteTitle,
   description:
     siteDescription,
   keywords: [
     "Healthcare AI",
     "Healthcare AI governance",
+    "Health insurance AI",
     "Health plan AI",
     "AI readiness",
     "Document automation",
-    "Prior authorisation",
+    "Prior authorization",
     "Healthcare data engineering",
     "FHIR",
     "HL7",
@@ -44,7 +42,7 @@ export const metadata: Metadata = {
     canonical: "https://www.nasken.ai",
   },
   openGraph: {
-    title: "Nasken AI — AI and data engineering for healthcare and health plans",
+    title: siteTitle,
     description:
       siteDescription,
     url: "https://www.nasken.ai",
@@ -53,7 +51,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nasken AI — AI and data engineering for healthcare and health plans",
+    title: siteTitle,
     description:
       siteDescription,
   },
@@ -65,7 +63,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${plexSans.variable} ${sourceSerif.variable}`}>
+    <html lang="en" className={jakartaSans.variable}>
       <body className="font-sans bg-white text-ink antialiased">
         <a
           href="#main"

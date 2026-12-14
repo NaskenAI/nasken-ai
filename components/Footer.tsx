@@ -1,135 +1,53 @@
 import Link from "next/link";
-import { Mail, Linkedin } from "lucide-react";
-import { audiences, services } from "@/components/servicesData";
 import { company } from "@/components/company";
+import { navItems } from "@/components/siteData";
+import { SmartLink } from "@/components/ui";
 
-const linkColumns = [
-  {
-    heading: "Services",
-    links: [
-      { href: "/services#engagement", label: "Engagement models" },
-      ...services.map((s) => ({ href: `/services#${s.slug}`, label: s.title })),
-    ],
-  },
-  {
-    heading: "Who we help",
-    links: audiences.map((a) => ({ href: `/#${a.slug}`, label: a.title })),
-  },
-  {
-    heading: "Company",
-    links: [
-      { href: "/#products", label: "Products" },
-      { href: "/about", label: "About" },
-      { href: "/contact", label: "Contact" },
-    ],
-  },
-];
+const linkClass =
+  "inline-flex min-h-11 items-center text-sm text-ink-200 hover:text-white transition-colors";
 
 export default function Footer() {
   return (
-    <footer className="bg-ink-950 text-ink-100 relative overflow-hidden">
-
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-10 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-          {/* Brand */}
-          <div className="md:col-span-12 lg:col-span-3">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-md bg-teal-700 flex items-center justify-center">
-                <svg
-                  viewBox="0 0 24 24"
-                  className="w-5 h-5 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M3 12h3l2-5 4 10 2-5h7" />
-                </svg>
-              </div>
-              <span className="font-display text-xl font-semibold text-white">
-                Nasken<span className="text-teal-400">.</span>AI
-              </span>
+    <footer className="bg-ink-950 text-ink-300">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-6">
+        <div className="flex flex-wrap items-start justify-between gap-x-12 gap-y-6">
+          <div className="max-w-sm space-y-2">
+            <Link href="/" className="text-lg font-bold text-white">
+              Nasken.AI
             </Link>
-
-            <p className="mt-5 text-sm text-ink-300 leading-relaxed max-w-sm">
-              AI and data engineering for healthcare organisations and health
-              insurers.
-            </p>
-
-            <div className="mt-6 space-y-3 text-sm">
-              {/* <div className="flex items-start gap-3 text-ink-300">
-                <MapPin size={16} className="mt-0.5 text-teal-400 shrink-0" />
-                <span>
-                  #2880, Someshwara Nilaya, Saptagiri Extension,
-                  <br />
-                  Tumkur, Karnataka, India — 572102
-                </span>
-              </div> */}
-              <a
-                href="mailto:info@nasken.ai"
-                className="flex items-center gap-3 text-ink-300 hover:text-teal-400 transition-colors"
-              >
-                <Mail size={16} className="text-teal-400 shrink-0" />
-                info@nasken.ai
-              </a>
-            </div>
-          </div>
-
-          {/* Link columns */}
-          {linkColumns.map((col) => (
-            <div
-              key={col.heading}
-              className={col.heading === "Services" ? "md:col-span-4 lg:col-span-3" : "md:col-span-3 lg:col-span-2"}
+            <p className="text-sm leading-relaxed">{company.tagline}</p>
+            <a
+              href={`mailto:${company.email}`}
+              className="inline-flex min-h-11 items-center text-sm text-ink-200 hover:text-white"
             >
-              <h4 className="text-sm font-semibold text-ink-400 mb-4">
-                {col.heading}
-              </h4>
-              <ul className="space-y-2.5 text-sm">
-                {col.links.map((l) => (
-                  <li key={l.href}>
-                    <Link
-                      href={l.href}
-                      className="text-ink-300 hover:text-white transition-colors"
-                    >
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-
-          {/* Connect */}
-          <div className="md:col-span-2 lg:col-span-2">
-            <h4 className="text-sm font-semibold text-ink-400 mb-4">
-              Connect
-            </h4>
-            <div className="flex gap-3">
-              <a
-                href={company.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Nasken AI on LinkedIn"
-                className="w-10 h-10 rounded-sm border border-ink-700 flex items-center justify-center text-ink-300 hover:text-white hover:border-teal-400 transition-all"
-              >
-                <Linkedin size={16} />
-              </a>
-            </div>
+              {company.email}
+            </a>
           </div>
+
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-6 max-w-2xl">
+            {navItems.map((item) => (
+              <Link key={item.href} href={item.href} className={linkClass}>
+                {item.label}
+              </Link>
+            ))}
+            <SmartLink href={company.github} className={linkClass}>
+              GitHub
+            </SmartLink>
+            <SmartLink href={company.linkedin} className={linkClass}>
+              LinkedIn
+            </SmartLink>
+          </nav>
         </div>
 
-        {/* Bottom strip */}
-        <div className="mt-12 pt-8 border-t border-ink-800 flex flex-col md:flex-row justify-between gap-4 text-xs text-ink-400">
-          <p>
-            © {new Date().getFullYear()} {company.legalName} All rights
-            reserved.
+        <div className="mt-8 pt-2 border-t border-ink-800 flex flex-wrap items-center justify-between gap-x-6 text-[13px]">
+          <p className="py-3">
+            © {new Date().getFullYear()} {company.legalName}
           </p>
-          <div className="flex gap-5">
-            <Link href="/privacy" className="hover:text-white transition-colors">
+          <div className="flex gap-6">
+            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-white">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-white transition-colors">
+            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-white">
               Terms of Service
             </Link>
           </div>

@@ -2,10 +2,11 @@
 
 Source for [nasken.ai](https://nasken.ai), the website of Nasken Inc.
 
-Nasken AI is an AI and data engineering company for healthcare organisations and health insurers. The site presents two things:
+Nasken AI is an AI and data engineering company for healthcare and health insurance. The site presents:
 
-- **Services:** three published service lines (AI readiness and governance, workflow and document automation, data engineering and integration), usually starting with a fixed-fee, 2–4 week assessment.
-- **Product:** a toolkit that converts legacy clinical data into FHIR, in active development and open to pilot partners.
+- **Services:** three published service lines (AI readiness and governance, workflow and document automation, data engineering and integration), usually starting with a fixed-fee, two-week assessment.
+- **Products:** scribecheck (open source), a FHIR interoperability toolkit (in development, open to pilot partners) and ThoughtLog (in development).
+- **Industries, our work and resources:** who we work with, published work, and white papers, blog posts and podcast episodes once there are any.
 
 Built with Next.js 14 (App Router), TypeScript, Tailwind CSS and Lucide icons, and deployed on Vercel.
 
@@ -48,10 +49,14 @@ The form collects name, email, company (optional) and message, nothing else. The
 
 | Route | Content |
 |---|---|
-| `/` | Hero, who we help, services (tabbed), platforms, FHIR toolkit, why work with us, contact form |
-| `/services` | Service lines, who we work with, engagement models, email call to action |
-| `/about` | Company overview and founder, vision, product in development, how we build |
-| `/contact` | Booking link, contact form, email and LinkedIn |
+| `/` | Hero, what we've built, how we work, services, who we work with, founder, call to action |
+| `/industries` | Healthcare providers, health tech companies and health insurers |
+| `/services` | Service lines, engagement models, how we handle data |
+| `/products` | scribecheck, FHIR interoperability toolkit, ThoughtLog |
+| `/work` | Case studies and public comments (each shown once it has entries), open-source code |
+| `/resources` | White papers, blog posts and podcast episodes. Returns 404 and is left out of the menus until `components/resourcesData.ts` has an item |
+| `/about` | Company, founder, working principles |
+| `/contact` | Booking link, email, contact form, FAQ |
 | `/privacy` | Privacy policy |
 | `/terms` | Terms of service |
 
@@ -61,35 +66,41 @@ The form collects name, email, company (optional) and message, nothing else. The
 app/
   layout.tsx            Root layout: font, metadata, navbar, footer
   page.tsx              Home page
+  industries/page.tsx   Industries
   services/page.tsx     Services
+  products/page.tsx     Products
+  work/page.tsx         Our work
+  resources/page.tsx    Resources
   about/page.tsx        About
   contact/page.tsx      Contact
   privacy/page.tsx      Privacy policy
   terms/page.tsx        Terms of service
   api/contact/route.ts  Contact form handler (validation, honeypot, rate limit, HubSpot)
-  globals.css           Global styles, scroll-reveal and reduced-motion rules
+  globals.css           Global styles and reduced-motion rules
 components/
-  company.ts            Legal entity, email, LinkedIn, booking link, legal-page dates
+  company.ts            Legal entity, email, LinkedIn, GitHub, booking link, legal-page dates
+  siteData.ts           Menu, how we work, industries, engagement models, data handling, founder, principles, FAQ
+  servicesData.ts       Services (with published flag)
+  productsData.ts       Products and their status
+  workData.ts           Case studies and public comments
+  resourcesData.ts      White papers, blog posts, podcast episodes
+  ui.tsx                Shared building blocks: buttons, links, section headers, split sections, call-to-action band
   LegalDocument.tsx     Shared layout for the privacy policy and terms
-  servicesData.ts       Services (with published flag), audiences, engagement models, platforms, trust points
-  ServiceDemoLink.tsx   Demo / related-work link under each service
-  serviceIcons.ts       Icon for each service
-  Navbar.tsx            Sticky nav with dropdowns, section highlighting, mobile menu
+  Navbar.tsx            Sticky nav and mobile menu
   Footer.tsx            Footer links
   Hero.tsx              Home hero and example assessment card
-  PageHeader.tsx        Dark banner used at the top of inner pages
-  ServiceTabs.tsx       Tabbed services section on the home page
-  ServiceBlocks.tsx     Full service blocks on /services
-  ContactForm.tsx       Contact form (home page and /contact)
-  RevealObserver.tsx    Fades sections in as they scroll into view
-  BackToTop.tsx         Back-to-top button
+  PageHeader.tsx        Light banner at the top of inner pages
+  ContactForm.tsx       Contact form (/contact)
 public/                 Static assets
 ```
 
 ## Editing content
 
-- **Services, audiences and platforms:** edit `components/servicesData.ts`. The home page, `/services`, the navbar and the footer all read from this file. Keep platforms literally true. Edge AI and AI cost optimisation are written but have `published: false`, so they appear nowhere; publish a service only once it has a demo to link to (search for `TODO(demo)`). When you publish one, also update the descriptions in `app/layout.tsx` and `app/services/page.tsx`, which name the published services.
-- **Product description:** edit `app/page.tsx` (`focusBlock`) and `app/about/page.tsx`.
+- **Services:** edit `components/servicesData.ts`. The home page and `/services` read from this file. Edge AI and AI cost optimisation are written but have `published: false`, so they appear nowhere; publish a service only once it has a demo to link to (search for `TODO(demo)`). When you publish one, also update the descriptions in `app/layout.tsx` and `app/services/page.tsx`, which name the published services.
+- **Products:** edit `components/productsData.ts`. State each product's real status.
+- **Industries, how we work, engagement models, data handling, founder, FAQ:** edit `components/siteData.ts`.
+- **Case studies and public comments:** add entries to `components/workData.ts`. Each section on `/work` appears once its list has an entry. Publish a case study only with the client's written permission.
+- **Resources:** add white papers, blog posts or podcast episodes to `components/resourcesData.ts`. The first entry switches on `/resources` and its menu item; each section appears once it has entries. Put PDFs in `public/white-papers/`.
 - **Site metadata:** set in `app/layout.tsx`. Each page also exports its own `metadata`.
 - **Company details and links:** the legal entity, contact email, LinkedIn URL, governing law and the Calendly booking link live in `components/company.ts`. The footer, legal pages and booking buttons read from it. The footer shows LinkedIn only; add other networks there when real pages exist.
 - **Booking:** "Book a call" buttons are plain outbound links to Calendly. Don't embed Calendly's widget or script; the privacy policy says the site sets no cookies and loads nothing from other companies' servers.
@@ -102,8 +113,8 @@ public/                 Static assets
   - Ink `#0B1F2A`: text and dark sections
   - Teal `#0E7C7B`: brand and accents
   - Coral `#F26C5A`: used sparingly for status labels
-- **Layout:** dark hero and page banners, white navbar, light content sections, dark footer.
-- **Motion:** sections fade in on scroll. Everything is visible without JavaScript, and animation is turned off for visitors whose device is set to reduce motion.
+- **Layout:** white navbar, dark home hero, light page banners, alternating white and light grey sections, dark call-to-action band and footer.
+- **Motion:** none beyond hover colours; animation is turned off for visitors whose device is set to reduce motion.
 
 ## Deployment
 

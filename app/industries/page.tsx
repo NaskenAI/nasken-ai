@@ -1,0 +1,81 @@
+import type { Metadata } from "next";
+import PageHeader from "@/components/PageHeader";
+import { company } from "@/components/company";
+import { industries } from "@/components/siteData";
+import {
+  ArrowLink,
+  BulletList,
+  CtaBand,
+  InfoItem,
+  SmallLabel,
+  SplitSection,
+} from "@/components/ui";
+
+const description =
+  "Nasken works only in healthcare: with healthcare providers, health tech companies and health insurers.";
+
+export const metadata: Metadata = {
+  title: "Industries — Nasken AI",
+  description,
+  alternates: { canonical: "https://www.nasken.ai/industries" },
+  openGraph: {
+    title: "Industries — Nasken AI",
+    description,
+    url: "https://www.nasken.ai/industries",
+    siteName: "Nasken AI",
+    type: "website",
+  },
+};
+
+export default function IndustriesPage() {
+  return (
+    <>
+      <PageHeader
+        eyebrow="Industries"
+        title="Healthcare, and only healthcare"
+        description="We work with three kinds of healthcare organization. Each has its own problems, data and rules."
+        links={industries.map((i) => ({ href: `#${i.slug}`, label: i.title }))}
+      />
+
+      {industries.map((i, n) => (
+        <SplitSection
+          key={i.slug}
+          id={i.slug}
+          tint={n % 2 === 1}
+          aside={
+            <>
+              <div className="space-y-1">
+                <SmallLabel>How we help</SmallLabel>
+                <ul>
+                  {i.help.map((h) => (
+                    <li key={h.label}>
+                      <ArrowLink href={h.href}>{h.label}</ArrowLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <InfoItem label="Related work">{i.relatedWork}</InfoItem>
+              <InfoItem label="Typical first step">{i.firstStep}</InfoItem>
+            </>
+          }
+        >
+          <h2 className="font-display text-3xl md:text-[34px] font-extrabold tracking-tight text-ink">
+            {i.title}
+          </h2>
+          <p className="text-lg text-ink-700 leading-relaxed">{i.description}</p>
+          <div className="space-y-2.5">
+            <h3 className="text-sm font-bold tracking-[0.06em] text-ink">COMMON PROBLEMS</h3>
+            <BulletList items={i.problems} />
+          </div>
+        </SplitSection>
+      ))}
+
+      <CtaBand
+        title="Tell us the outcome you need."
+        text="Book a 30-minute call, or send us a message. We reply within 1–2 business days."
+        primary={{ href: company.booking, label: "Book a 30-minute call" }}
+        secondary={{ href: "/contact", label: "Send a message" }}
+      />
+    </>
+  );
+}

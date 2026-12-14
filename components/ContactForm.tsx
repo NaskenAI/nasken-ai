@@ -95,7 +95,7 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="relative max-w-2xl mx-auto bg-white border border-ink-100 rounded-md p-8 md:p-10"
+      className="relative bg-white border border-ink-100 rounded-xl p-8 md:p-10"
     >
       {/* Form fields */}
       <div className="space-y-5">
@@ -122,7 +122,7 @@ export default function ContactForm() {
           label="Company (optional)"
           value={form.organization}
           onChange={(v) => setForm({ ...form, organization: v })}
-          placeholder="Your company or organisation"
+          placeholder="Your company or organization"
           type="text"
         />
 
