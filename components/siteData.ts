@@ -149,7 +149,7 @@ export const dataHandling = [
 ];
 
 export const founder = {
-  name: "Sandesh Gubbi Virupaksha",
+  name: "Sandesh GV",
   role: "founder",
   linkedin: "https://www.linkedin.com/in/sandeshgv/",
   facts: [
