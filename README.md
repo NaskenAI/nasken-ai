@@ -50,12 +50,12 @@ The form collects name, email, company (optional) and message, nothing else. The
 | Route | Content |
 |---|---|
 | `/` | Hero, what we've built, how we work, services, who we work with, founder, call to action |
-| `/industries` | Healthcare providers, health tech companies and health insurers |
+| `/industries` | Healthcare providers, health tech companies, health insurers, and rural hospitals and clinics (with our rural commitments) |
 | `/services` | Service lines, engagement models, how we handle data |
 | `/products` | scribecheck, FHIR interoperability toolkit, ThoughtLog |
 | `/work` | Case studies and public comments (each shown once it has entries), open-source code |
 | `/resources` | White papers, blog posts and podcast episodes. Returns 404 and is left out of the menus until `components/resourcesData.ts` has an item |
-| `/about` | Company, founder, working principles |
+| `/about` | Company, founder, commitment to rural healthcare, working principles |
 | `/contact` | Booking link, email, contact form, FAQ |
 | `/privacy` | Privacy policy |
 | `/terms` | Terms of service |

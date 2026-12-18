@@ -12,7 +12,7 @@ import {
 } from "@/components/ui";
 
 const description =
-  "Nasken works only in healthcare: with healthcare providers, health tech companies and health insurers.";
+  "Nasken works only in healthcare: with healthcare providers, health tech companies and health insurers, and with a particular commitment to rural hospitals and clinics.";
 
 export const metadata: Metadata = {
   title: "Industries — Nasken AI",
@@ -33,7 +33,7 @@ export default function IndustriesPage() {
       <PageHeader
         eyebrow="Industries"
         title="Healthcare, and only healthcare"
-        description="We work with three kinds of healthcare organization. Each has its own problems, data and rules."
+        description="We work with healthcare providers, health tech companies and health insurers, with a particular commitment to rural hospitals and clinics. Each has its own problems, data and rules."
         links={industries.map((i) => ({ href: `#${i.slug}`, label: i.title }))}
       />
 
@@ -67,6 +67,13 @@ export default function IndustriesPage() {
             <h3 className="text-sm font-bold tracking-[0.06em] text-ink">COMMON PROBLEMS</h3>
             <BulletList items={i.problems} />
           </div>
+          {i.commitments && (
+            <div className="space-y-2.5">
+              <h3 className="text-sm font-bold tracking-[0.06em] text-ink">OUR COMMITMENT</h3>
+              <BulletList items={i.commitments} />
+              <ArrowLink href="/about#rural-healthcare">More on our commitment</ArrowLink>
+            </div>
+          )}
         </SplitSection>
       ))}
 

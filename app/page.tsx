@@ -116,7 +116,7 @@ export default function HomePage() {
             link={{ href: "/industries", label: "Industry details" }}
           />
           <div className="grid md:grid-cols-3 gap-5">
-            {industries.map((i) => (
+            {industries.filter((i) => i.onHome !== false).map((i) => (
               <div
                 key={i.slug}
                 className="flex flex-col gap-3 rounded-xl border border-ink-100 p-7"
@@ -128,6 +128,14 @@ export default function HomePage() {
                 </p>
               </div>
             ))}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 rounded-xl border border-teal-100 bg-teal-50 px-7 py-5">
+            <p className="max-w-3xl text-base text-ink-700 leading-relaxed">
+              <strong className="text-ink">Rural hospitals and clinics:</strong> pricing
+              that fits small teams, free guides and tools, and work under state rural
+              health programs.
+            </p>
+            <ArrowLink href="/industries#rural">Our commitment to rural healthcare</ArrowLink>
           </div>
         </Container>
       </section>

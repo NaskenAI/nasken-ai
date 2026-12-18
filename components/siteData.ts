@@ -51,7 +51,32 @@ export type Industry = {
   help: { label: string; href: string }[];
   relatedWork: string;
   firstStep: string;
+  // false keeps the industry off the home page's "Who we work with" cards.
+  onHome?: boolean;
+  // Shown as an "Our commitment" list on /industries.
+  commitments?: string[];
 };
+
+// Rural healthcare commitments, shown on /about and (short form) on
+// /industries. Each one was confirmed by Sandesh in December 2026; keep them
+// true. No discount is published: pricing is agreed per engagement.
+export const ruralCommitments = [
+  {
+    title: "Pricing for small teams",
+    short: "Pricing scoped to small rural teams and budgets",
+    text: "We scope and price work to fit rural hospitals and clinics with small teams and budgets. Ask us when you get in touch.",
+  },
+  {
+    title: "Free guides and tools",
+    short: "Guides and open-source tools for small teams, free to use",
+    text: "What we build for small rural teams, including guides and open-source tools, is free to use.",
+  },
+  {
+    title: "State rural health programs",
+    short: "Work under state Rural Health Transformation Program plans, starting in Massachusetts",
+    text: "We're pursuing work under state Rural Health Transformation Program plans, starting in Massachusetts, where the plan funds better technology and connectivity for rural providers.",
+  },
+];
 
 export const industries: Industry[] = [
   {
@@ -110,6 +135,27 @@ export const industries: Industry[] = [
     ],
     relatedWork: "The FHIR interoperability toolkit (in development)",
     firstStep: "The two-week assessment",
+  },
+  {
+    slug: "rural",
+    title: "Rural hospitals and clinics",
+    description:
+      "Critical access hospitals, rural hospitals, rural health clinics and community health centers serving rural communities.",
+    problems: [
+      "Small IT teams running the same systems as large hospitals",
+      "Patient data that doesn't move easily between hospitals, clinics and partners",
+      "Staff time lost to documentation and re-keying",
+      "Technology funding that comes with tight timelines and reporting",
+    ],
+    help: [
+      { label: "AI readiness and governance", href: "/services#ai-governance" },
+      { label: "Workflow and document automation", href: "/services#document-automation" },
+      { label: "Data engineering and integration", href: "/services#data-engineering" },
+    ],
+    relatedWork: "scribecheck, open source and free to use",
+    firstStep: "The two-week assessment",
+    onHome: false,
+    commitments: ruralCommitments.map((c) => c.short),
   },
 ];
 
