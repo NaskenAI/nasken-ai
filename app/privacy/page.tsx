@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import LegalDocument from "@/components/LegalDocument";
-import { company, legalLastUpdated } from "@/components/company";
+import { company, privacyLastUpdated } from "@/components/company";
 
 const description =
   "How Nasken Inc. collects, uses and shares information through nasken.ai, including the contact form.";
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
         description="What we collect through this website, why, and what you can ask us to do with it."
       />
 
-      <LegalDocument lastUpdated={legalLastUpdated}>
+      <LegalDocument lastUpdated={privacyLastUpdated}>
         <h2 id="who-we-are">Who we are</h2>
         <p>
           This website, nasken.ai, is operated by {company.legalName},{" "}
@@ -52,9 +52,8 @@ export default function PrivacyPage() {
         <h2 id="what-we-collect">Information we collect</h2>
         <p>
           <strong>Information you send us.</strong> When you use the contact
-          form, we collect the topic you choose, your name, your email address
-          and your message, and your phone number and organisation if you give
-          them. If you email us directly, we receive whatever your email
+          form, we collect your name, your email address and your message, and
+          your company if you give it. If you email us directly, we receive whatever your email
           contains.
         </p>
         <p>

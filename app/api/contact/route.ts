@@ -3,19 +3,11 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Kept in sync with the pills in app/contact/page.tsx.
-const SUBJECTS: Record<string, string> = {
-  services: "Consulting / Engineering Services",
-  healthcare: "Healthcare AI / Pilot Partnership",
-  careers: "Careers / Internship",
-  partnership: "Partnership / Collaboration",
-  general: "General Inquiry",
-};
-
+// The form collects name, email, company (optional) and message only.
+// Any other fields in the request body are ignored.
 const LIMITS = {
   fullName: 100,
   email: 200,
-  phone: 40,
   organization: 200,
   message: 5000,
 };
@@ -120,15 +112,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const subject = str(body.subject);
   const fullName = str(body.fullName);
   const email = str(body.email);
-  const phone = str(body.phone);
   const organization = str(body.organization);
   const message = str(body.message);
 
   const errors: string[] = [];
-  if (!SUBJECTS[subject]) errors.push("A valid subject is required.");
   if (!fullName) errors.push("Full name is required.");
   if (!email) errors.push("Email is required.");
   else if (!EMAIL_RE.test(email)) errors.push("Email format is invalid.");
@@ -136,7 +125,6 @@ export async function POST(req: Request) {
 
   if (fullName.length > LIMITS.fullName) errors.push("Full name is too long.");
   if (email.length > LIMITS.email) errors.push("Email is too long.");
-  if (phone.length > LIMITS.phone) errors.push("Phone number is too long.");
   if (organization.length > LIMITS.organization)
     errors.push("Organisation is too long.");
   if (message.length > LIMITS.message) errors.push("Message is too long.");
@@ -176,9 +164,8 @@ export async function POST(req: Request) {
     contactField("email", email),
     contactField("firstname", first),
     contactField("lastname", last),
-    ...(phone ? [contactField("phone", phone)] : []),
     ...(organization ? [contactField("company", organization)] : []),
-    contactField("message", `[${SUBJECTS[subject]}] ${message}`),
+    contactField("message", message),
   ];
 
   // No hutk: the site sets no cookies, so there is no tracking token to send.

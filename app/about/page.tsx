@@ -1,252 +1,116 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
+import { company } from "@/components/company";
+import { founder, principles, ruralCommitments } from "@/components/siteData";
 import {
-  HeartPulse,
-  Brain,
-  Layers,
-  Stethoscope,
-  Sparkles,
-  Cpu,
-  Lock,
-  Zap,
-  Eye,
-  Award,
-} from "lucide-react";
+  ArrowLink,
+  Container,
+  CtaBand,
+  Eyebrow,
+  SectionHeader,
+} from "@/components/ui";
 
-const offerings = [
-  {
-    icon: Stethoscope,
-    label: "At-home wound assessment for diabetic foot ulcers",
-  },
-  { icon: HeartPulse, label: "Structured post-discharge recovery tracking" },
-  {
-    icon: Layers,
-    label: "Legacy clinical data to FHIR conversion and validation",
-  },
-  { icon: Brain, label: "Terminology mapping and data-quality reporting" },
-];
+const description =
+  "Nasken Inc. is an AI and data engineering firm based in Boston, Massachusetts, working with healthcare providers, health tech companies and health insurers.";
 
-const techPillars = [
-  {
-    icon: Cpu,
-    title: "Production-grade ML",
-    description:
-      "Machine learning and data engineering practices suited to systems that run in production.",
+export const metadata: Metadata = {
+  title: "About — Nasken AI",
+  description,
+  alternates: { canonical: "https://www.nasken.ai/about" },
+  openGraph: {
+    title: "About — Nasken AI",
+    description,
+    url: "https://www.nasken.ai/about",
+    siteName: "Nasken AI",
+    type: "website",
   },
-  {
-    icon: Sparkles,
-    title: "Clinical decision support",
-    description:
-      "Applied ML for wound assessment and recovery tracking, built to support a clinician's judgement rather than replace it.",
-  },
-  {
-    icon: Lock,
-    title: "Secure by design",
-    description:
-      "Consent capture, audit logging and data minimisation built in from the start.",
-  },
-  {
-    icon: Layers,
-    title: "Standards-first data",
-    description:
-      "FHIR R4 as the target format, with conformance validation and terminology mapping treated as first-class problems.",
-  },
-  {
-    icon: Eye,
-    title: "Explainable AI",
-    description:
-      "Models that show the basis for their outputs, so clinicians can review them.",
-  },
-  {
-    icon: Zap,
-    title: "Low-latency inference",
-    description:
-      "Inference pipelines designed to fit into clinical workflows in hospital and home settings.",
-  },
-];
-
-const recognitions = [
-  {
-    name: "NVIDIA Inception Program",
-    description: "Member of NVIDIA's startup programme.",
-  },
-];
+};
 
 export default function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="About Nasken"
-        title={
-          <>
-            An AI and software engineering company, building{" "}
-            <span className="text-teal-600">healthcare products</span>{" "}
-            of its own.
-          </>
-        }
+        eyebrow="About"
+        title="About Nasken"
+        description="Nasken Inc. is an AI and data engineering firm based in Boston, Massachusetts. We work with healthcare providers, health tech companies and health insurers."
       />
 
-      {/* Story */}
+      {/* Founder */}
       <section className="py-16 md:py-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-4">
-              <div className="sticky top-28">
-                <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
-                  Our story
-                </p>
-                <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
-                  Company overview
-                </h2>
-              </div>
-            </div>
-            <div className="lg:col-span-7 lg:col-start-6 space-y-5 text-lg text-ink-600 leading-relaxed">
-              <p>
-                <strong className="text-ink font-medium">Nasken AI</strong> is
-                an AI and software engineering company. We take on consulting
-                and contract engineering projects, and we build healthcare
-                products of our own.
-              </p>
-              <p>
-                We&apos;re building two things: remote patient monitoring for
-                the period after discharge, and a toolkit that converts legacy
-                clinical data into standards-conformant FHIR. Both are in
-                active development. Consent, auditability, and data
-                minimisation are design constraints from the start rather than
-                retrofits.
-              </p>
-              <p>
-                We&apos;re an early-stage, pre-revenue startup backed by angel
-                investment, currently focused on core platform development,
-                pilot programs, and clinical partnerships.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Vision */}
-      <section className="py-16 md:py-20">
-        <div className="max-w-5xl mx-auto px-6 lg:px-10">
-          <div className="relative bg-gradient-to-br from-teal-50 via-white to-coral-50 rounded-2xl p-10 md:p-16 border border-teal-100/60 overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-teal-200/30 blur-3xl rounded-full" />
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-coral-200/20 blur-3xl rounded-full" />
-            <div className="relative">
-              <p className="text-xs uppercase tracking-widest text-teal-700 font-semibold mb-5">
-                Our vision
-              </p>
-              <p className="font-display text-2xl md:text-3xl font-semibold text-ink leading-[1.25] tracking-tight text-balance">
-                To make data-driven care practical in both hospital and home
-                settings, and to help reduce preventable complications after
-                discharge.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Our products */}
-      <section className="py-16 md:py-20 bg-ink-50/40 border-y border-ink-100">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="max-w-2xl mb-12">
-            <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
-              Our products
-            </p>
-            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
-              Products in{" "}
-              <span className="text-teal-600">development</span>
+        <Container className="flex flex-wrap items-center gap-12">
+          {founder.photo && (
+            <Image
+              src={founder.photo}
+              alt={founder.name}
+              width={280}
+              height={350}
+              className="rounded-xl object-cover"
+            />
+          )}
+          <div className="flex-1 basis-[28rem] space-y-4">
+            <Eyebrow>{"Who you'll work with"}</Eyebrow>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink">
+              {founder.name}, {founder.role}
             </h2>
-            <p className="mt-5 text-base text-ink-500 leading-relaxed">
-              Looking for engineering help instead?{" "}
-              <Link
-                href="/services"
-                className="text-teal-600 hover:text-teal-700 font-medium underline underline-offset-2"
-              >
-                See our services
-              </Link>
-            </p>
+            <ul className="list-disc pl-5 space-y-1.5 text-[17px] text-ink-700 leading-relaxed marker:text-teal-500">
+              {founder.facts.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+            <ArrowLink href={founder.linkedin}>LinkedIn profile</ArrowLink>
           </div>
+        </Container>
+      </section>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {offerings.map((o) => (
+      {/* Rural healthcare */}
+      <section id="rural-healthcare" className="scroll-mt-24 bg-ink-50 py-16 md:py-20">
+        <Container className="space-y-10">
+          <SectionHeader
+            eyebrow="Rural healthcare"
+            title="Our commitment to rural healthcare"
+            intro="Rural hospitals and clinics need the same AI and data work as large health systems, usually with much smaller teams and budgets. We want what we build to work for them too."
+            link={{ href: "/industries#rural", label: "How we help rural providers" }}
+          />
+          <div className="grid md:grid-cols-3 gap-5">
+            {ruralCommitments.map((c) => (
               <div
-                key={o.label}
-                className="flex items-center gap-4 bg-white rounded-2xl p-5 border border-ink-100 hover:border-teal-200 hover:shadow-sm transition-all"
+                key={c.title}
+                className="flex flex-col gap-2 rounded-xl border border-ink-100 bg-white p-6"
               >
-                <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center shrink-0">
-                  <o.icon size={18} className="text-teal-600" strokeWidth={1.8} />
-                </div>
-                <p className="text-sm font-medium text-ink-700">{o.label}</p>
+                <h3 className="text-[19px] font-bold text-ink">{c.title}</h3>
+                <p className="text-[15px] text-ink-500 leading-relaxed">{c.text}</p>
               </div>
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* Technology pillars */}
-      <section className="py-24 md:py-32">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <p className="text-xs uppercase tracking-widest text-teal-600 font-semibold mb-4">
-              Technology &amp; approach
-            </p>
-            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
-              How we build clinical{" "}
-              <span className="text-teal-600">software</span>
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {techPillars.map((p) => (
+      {/* Principles */}
+      <section className="py-16 md:py-20">
+        <Container className="space-y-10">
+          <SectionHeader eyebrow="How we work" title="What you can expect from us" />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {principles.map((p) => (
               <div
                 key={p.title}
-                className="group relative bg-white border border-ink-100 rounded-2xl p-7 hover:border-teal-200 transition-all"
+                className="flex flex-col gap-2 rounded-xl border border-ink-100 bg-white p-6"
               >
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-teal-50 to-teal-100/50 border border-teal-100 flex items-center justify-center mb-5">
-                  <p.icon
-                    size={20}
-                    className="text-teal-600"
-                    strokeWidth={1.8}
-                  />
-                </div>
-                <h3 className="font-display text-xl font-semibold text-ink mb-2 tracking-tight">
-                  {p.title}
-                </h3>
-                <p className="text-sm text-ink-500 leading-relaxed">
-                  {p.description}
-                </p>
+                <h3 className="text-[19px] font-bold text-ink">{p.title}</h3>
+                <p className="text-[15px] text-ink-500 leading-relaxed">{p.text}</p>
+                {p.link && <ArrowLink href={p.link.href}>{p.link.label}</ArrowLink>}
               </div>
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* Recognitions */}
-      <section className="py-24 md:py-32">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="max-w-2xl mb-12">
-            <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink leading-[1.1] text-balance">
-              Affiliations
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {recognitions.map((r) => (
-              <div
-                key={r.name}
-                className="bg-white border border-ink-100 rounded-2xl p-6 hover:border-teal-200 transition-all"
-              >
-                <h3 className="font-display text-lg font-semibold text-ink tracking-tight mb-2">
-                  {r.name}
-                </h3>
-                <p className="text-sm text-ink-500 leading-relaxed">
-                  {r.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <CtaBand
+        title="Tell us the outcome you need."
+        text="Book a 30-minute call, or send us a message. We reply within 1–2 business days."
+        primary={{ href: company.booking, label: "Book a 30-minute call" }}
+        secondary={{ href: "/contact", label: "Send a message" }}
+      />
     </>
   );
 }

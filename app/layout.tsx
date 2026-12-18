@@ -3,49 +3,57 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import RevealObserver from "@/components/RevealObserver";
-import BackToTop from "@/components/BackToTop";
 
-const plusJakarta = Plus_Jakarta_Sans({
+// Self-hosted at build time by next/font (no requests to Google from the browser).
+const jakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-sans",
   display: "swap",
 });
 
+// Names only the published services. Update if a service is published.
+const siteDescription =
+  "Nasken builds and reviews AI and data systems for healthcare providers, health tech companies and health insurers: AI readiness and governance, document automation, and FHIR data engineering.";
+
+const siteTitle =
+  "Nasken AI — AI and data engineering for healthcare and health insurance";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.nasken.ai"),
-  title: "Nasken AI — AI, software engineering and consulting",
+  title: siteTitle,
   description:
-    "Nasken AI helps companies design, build and review AI, software and cloud systems, and builds healthcare AI products: post-discharge remote patient monitoring and a FHIR interoperability toolkit.",
+    siteDescription,
   keywords: [
-    "AI consulting",
-    "Software engineering services",
-    "Cloud engineering",
-    "Custom AI agents",
-    "Post-discharge RPM",
-    "Remote Patient Monitoring",
-    "FHIR",
-    "Health data interoperability",
-    "Diabetic foot ulcer",
     "Healthcare AI",
+    "Healthcare AI governance",
+    "Health insurance AI",
+    "Health plan AI",
+    "AI readiness",
+    "Document automation",
+    "Prior authorization",
+    "Healthcare data engineering",
+    "FHIR",
+    "HL7",
+    "Health data interoperability",
     "Nasken AI",
   ],
   alternates: {
     canonical: "https://www.nasken.ai",
   },
   openGraph: {
-    title: "Nasken AI — AI, software engineering and consulting",
+    title: siteTitle,
     description:
-      "Nasken AI helps companies design, build and review AI, software and cloud systems, and builds healthcare AI products: post-discharge remote patient monitoring and a FHIR interoperability toolkit.",
+      siteDescription,
     url: "https://www.nasken.ai",
     siteName: "Nasken AI",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nasken AI — AI, software engineering and consulting",
+    title: siteTitle,
     description:
-      "Nasken AI helps companies design, build and review AI, software and cloud systems, and builds healthcare AI products: post-discharge remote patient monitoring and a FHIR interoperability toolkit.",
+      siteDescription,
   },
 };
 
@@ -55,11 +63,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={plusJakarta.variable}>
+    <html lang="en" className={jakartaSans.variable}>
       <body className="font-sans bg-white text-ink antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-ink focus:text-white focus:text-sm"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-sm focus:bg-ink focus:text-white focus:text-sm"
         >
           Skip to content
         </a>
@@ -68,8 +76,6 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <BackToTop />
-        <RevealObserver />
       </body>
     </html>
   );

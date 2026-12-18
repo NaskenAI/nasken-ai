@@ -1,11 +1,12 @@
 # Nasken AI website
 
-Source for [nasken.ai](https://nasken.ai), the website of Nasken AI Private Limited.
+Source for [nasken.ai](https://nasken.ai), the website of Nasken Inc.
 
-Nasken AI is an AI and software engineering company. The site presents two things:
+Nasken AI is an AI and data engineering company for healthcare and health insurance. The site presents:
 
-- **Services:** consulting and contract engineering, usually starting with a fixed-fee, two-week technical assessment.
-- **Products:** two healthcare AI products in active development and open to pilot partners. One is post-discharge remote patient monitoring; the other is a toolkit that converts legacy clinical data into FHIR.
+- **Services:** three published service lines (AI readiness and governance, workflow and document automation, data engineering and integration), usually starting with a fixed-fee, two-week assessment.
+- **Products:** scribecheck (open source), a FHIR interoperability toolkit (in development, open to pilot partners) and ThoughtLog (in development).
+- **Industries, our work and resources:** who we work with, published work, and white papers, blog posts and podcast episodes once there are any.
 
 Built with Next.js 14 (App Router), TypeScript, Tailwind CSS and Lucide icons, and deployed on Vercel.
 
@@ -42,16 +43,20 @@ The portal ID and form GUID are public identifiers, so the live values are built
 
 If HubSpot rejects a submission, the route logs the status and response body and returns a 502.
 
-The HubSpot form must have fields with the internal names `email`, `firstname`, `lastname`, `phone`, `company` and `message`, and its captcha must be off. HubSpot does no spam checking on API submissions, so the route keeps its own honeypot field and per-IP rate limit. No HubSpot tracking cookie (`hutk`) is sent; the site sets no cookies.
+The form collects name, email, company (optional) and message, nothing else. The HubSpot form must have fields with the internal names `email`, `firstname`, `lastname`, `company` and `message`, none of its other fields may be required, and its captcha must be off. HubSpot does no spam checking on API submissions, so the route keeps its own honeypot field and per-IP rate limit. No HubSpot tracking cookie (`hutk`) is sent; the site sets no cookies.
 
 ## Pages
 
 | Route | Content |
 |---|---|
-| `/` | Hero, who we help, key facts, services (tabbed), platforms, healthcare products, why work with us, contact form |
-| `/services` | Technical assessment, detailed service areas, engagement models |
-| `/about` | Company overview, vision, products in development, how we build clinical software |
-| `/contact` | Booking link and contact form; `?subject=services` (or `healthcare`, `careers`, `partnership`, `general`) preselects a topic |
+| `/` | Hero, what we've built, how we work, services, who we work with, founder, call to action |
+| `/industries` | Healthcare providers, health tech companies, health insurers, and rural hospitals and clinics (with our rural commitments) |
+| `/services` | Service lines, engagement models, how we handle data |
+| `/products` | scribecheck, FHIR interoperability toolkit, ThoughtLog |
+| `/work` | Case studies and public comments (each shown once it has entries), open-source code |
+| `/resources` | White papers, blog posts and podcast episodes. Returns 404 and is left out of the menus until `components/resourcesData.ts` has an item |
+| `/about` | Company, founder, commitment to rural healthcare, working principles |
+| `/contact` | Booking link, email, contact form, FAQ |
 | `/privacy` | Privacy policy |
 | `/terms` | Terms of service |
 
@@ -61,39 +66,45 @@ The HubSpot form must have fields with the internal names `email`, `firstname`, 
 app/
   layout.tsx            Root layout: font, metadata, navbar, footer
   page.tsx              Home page
+  industries/page.tsx   Industries
   services/page.tsx     Services
+  products/page.tsx     Products
+  work/page.tsx         Our work
+  resources/page.tsx    Resources
   about/page.tsx        About
   contact/page.tsx      Contact
   privacy/page.tsx      Privacy policy
   terms/page.tsx        Terms of service
   api/contact/route.ts  Contact form handler (validation, honeypot, rate limit, HubSpot)
-  globals.css           Global styles, scroll-reveal and reduced-motion rules
+  globals.css           Global styles and reduced-motion rules
 components/
-  company.ts            Legal entity, email, LinkedIn, booking link, legal-page date
+  company.ts            Legal entity, email, LinkedIn, GitHub, booking link, legal-page dates
+  siteData.ts           Menu, how we work, industries, engagement models, data handling, founder, principles, FAQ
+  servicesData.ts       Services (with published flag)
+  productsData.ts       Products and their status
+  workData.ts           Case studies and public comments
+  resourcesData.ts      White papers, blog posts, podcast episodes
+  ui.tsx                Shared building blocks: buttons, links, section headers, split sections, call-to-action band
   LegalDocument.tsx     Shared layout for the privacy policy and terms
-  servicesData.ts       Services, audiences, platforms, stats and trust points
-  serviceIcons.ts       Icon for each service
-  Navbar.tsx            Sticky nav with dropdowns, section highlighting, mobile menu
+  Navbar.tsx            Sticky nav and mobile menu
   Footer.tsx            Footer links
   Hero.tsx              Home hero and example assessment card
-  PageHeader.tsx        Dark banner used at the top of inner pages
-  ServiceTabs.tsx       Tabbed services section on the home page
-  ServiceBlocks.tsx     Full service blocks on /services
-  ContactForm.tsx       Contact form (home page and /contact)
-  RevealObserver.tsx    Fades sections in as they scroll into view
-  BackToTop.tsx         Back-to-top button
+  PageHeader.tsx        Light banner at the top of inner pages
+  ContactForm.tsx       Contact form (/contact)
 public/                 Static assets
 ```
 
 ## Editing content
 
-- **Services, audiences, platforms and stats:** edit `components/servicesData.ts`. The home page, `/services`, the navbar and the footer all read from this file. Keep stats and platforms literally true.
-- **Product descriptions:** edit `app/page.tsx` (`focusBlocks`) and `app/about/page.tsx`.
-- **Contact topics:** edit `subjectOptions` in `components/ContactForm.tsx`. Add any new topic to the `SUBJECTS` map in `app/api/contact/route.ts` too; the server rejects topics that aren't in it.
+- **Services:** edit `components/servicesData.ts`. The home page and `/services` read from this file. Edge AI and AI cost optimisation are written but have `published: false`, so they appear nowhere; publish a service only once it has a demo to link to (search for `TODO(demo)`). When you publish one, also update the descriptions in `app/layout.tsx` and `app/services/page.tsx`, which name the published services.
+- **Products:** edit `components/productsData.ts`. State each product's real status.
+- **Industries, how we work, engagement models, data handling, founder, FAQ:** edit `components/siteData.ts`.
+- **Case studies and public comments:** add entries to `components/workData.ts`. Each section on `/work` appears once its list has an entry. Publish a case study only with the client's written permission.
+- **Resources:** add white papers, blog posts or podcast episodes to `components/resourcesData.ts`. The first entry switches on `/resources` and its menu item; each section appears once it has entries. Put PDFs in `public/white-papers/`.
 - **Site metadata:** set in `app/layout.tsx`. Each page also exports its own `metadata`.
 - **Company details and links:** the legal entity, contact email, LinkedIn URL, governing law and the Calendly booking link live in `components/company.ts`. The footer, legal pages and booking buttons read from it. The footer shows LinkedIn only; add other networks there when real pages exist.
 - **Booking:** "Book a call" buttons are plain outbound links to Calendly. Don't embed Calendly's widget or script; the privacy policy says the site sets no cookies and loads nothing from other companies' servers.
-- **Legal pages:** `/privacy` and `/terms`, linked from the footer and the contact form. The privacy policy names the services that handle visitor data (Vercel, HubSpot, Google Workspace, and Calendly for bookings) and says the site sets no cookies and runs no analytics. If you add analytics, a chat widget, a new form or email provider, or anything else that receives visitor data, update the policy and `legalLastUpdated` in `components/company.ts` in the same change.
+- **Legal pages:** `/privacy` and `/terms`, linked from the footer and the contact form. The privacy policy names the services that handle visitor data (Vercel, HubSpot, Google Workspace, and Calendly for bookings) and says the site sets no cookies and runs no analytics. If you add analytics, a chat widget, a new form or email provider, or anything else that receives visitor data, update the policy and `privacyLastUpdated` in `components/company.ts` in the same change. The terms use `legalLastUpdated`.
 
 ## Design
 
@@ -102,8 +113,8 @@ public/                 Static assets
   - Ink `#0B1F2A`: text and dark sections
   - Teal `#0E7C7B`: brand and accents
   - Coral `#F26C5A`: used sparingly for status labels
-- **Layout:** dark hero and page banners, white navbar, light content sections, dark footer.
-- **Motion:** sections fade in on scroll. Everything is visible without JavaScript, and animation is turned off for visitors whose device is set to reduce motion.
+- **Layout:** white navbar, dark home hero, light page banners, alternating white and light grey sections, dark call-to-action band and footer.
+- **Motion:** none beyond hover colours; animation is turned off for visitors whose device is set to reduce motion.
 
 ## Deployment
 
