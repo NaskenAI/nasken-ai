@@ -76,6 +76,9 @@ app/
   privacy/page.tsx      Privacy policy
   terms/page.tsx        Terms of service
   api/contact/route.ts  Contact form handler (validation, honeypot, rate limit, HubSpot)
+  sitemap.ts            /sitemap.xml (list each published page here)
+  robots.ts             /robots.txt (points crawlers to the sitemap)
+  opengraph-image.tsx   Link-preview image (1200×630), generated at build time
   globals.css           Global styles and reduced-motion rules
 components/
   company.ts            Legal entity, email, LinkedIn, GitHub, booking link, legal-page dates
@@ -101,7 +104,8 @@ public/                 Static assets
 - **Industries, how we work, engagement models, data handling, founder, FAQ:** edit `components/siteData.ts`.
 - **Case studies and public comments:** add entries to `components/workData.ts`. Each section on `/work` appears once its list has an entry. Publish a case study only with the client's written permission.
 - **Resources:** add white papers, blog posts or podcast episodes to `components/resourcesData.ts`. The first entry switches on `/resources` and its menu item; each section appears once it has entries. Put PDFs in `public/white-papers/`.
-- **Site metadata:** set in `app/layout.tsx`. Each page also exports its own `metadata`.
+- **Site metadata:** set in `app/layout.tsx`. Each page also exports its own `metadata`. Keep titles under about 60 characters and descriptions under about 155, with the search term first, so search results show them whole. `app/layout.tsx` also outputs schema.org structured data built from `company.ts` and the founder in `siteData.ts`.
+- **Search engines:** when you add a page, add its path to `app/sitemap.ts`.
 - **Company details and links:** the legal entity, contact email, LinkedIn URL, governing law and the Calendly booking link live in `components/company.ts`. The footer, legal pages and booking buttons read from it. The footer shows LinkedIn only; add other networks there when real pages exist.
 - **Booking:** "Book a call" buttons are plain outbound links to Calendly. Don't embed Calendly's widget or script; the privacy policy says the site sets no cookies and loads nothing from other companies' servers.
 - **Legal pages:** `/privacy` and `/terms`, linked from the footer and the contact form. The privacy policy names the services that handle visitor data (Vercel, HubSpot, Google Workspace, and Calendly for bookings) and says the site sets no cookies and runs no analytics. If you add analytics, a chat widget, a new form or email provider, or anything else that receives visitor data, update the policy and `privacyLastUpdated` in `components/company.ts` in the same change. The terms use `legalLastUpdated`.
@@ -119,10 +123,6 @@ public/                 Static assets
 ## Deployment
 
 The site deploys on [Vercel](https://vercel.com). Import the repository and deploy; no environment variables are required. With Vercel's GitHub integration, pushes to `main` deploy to production. The custom domain is set under **Settings → Domains**.
-
-## Before launch
-
-- Add an Open Graph image (`public/og-image.png`, 1200×630).
 
 ## Licence
 

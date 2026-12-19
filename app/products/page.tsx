@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/components/seo";
 import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
 import { products } from "@/components/productsData";
@@ -16,14 +17,15 @@ const description =
   "Healthcare tools Nasken builds alongside its client work: scribecheck, a FHIR interoperability toolkit and ThoughtLog.";
 
 export const metadata: Metadata = {
-  title: "Products — Nasken AI",
+  title: "Healthcare AI Tools: scribecheck, FHIR Toolkit — Nasken AI",
   description,
   alternates: { canonical: "https://www.nasken.ai/products" },
   openGraph: {
-    title: "Products — Nasken AI",
+    title: "Healthcare AI Tools: scribecheck, FHIR Toolkit — Nasken AI",
     description,
     url: "https://www.nasken.ai/products",
     siteName: "Nasken AI",
+    images: [shareImage],
     type: "website",
   },
 };

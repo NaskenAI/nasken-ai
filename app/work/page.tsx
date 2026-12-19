@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/components/seo";
 import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
 import { products } from "@/components/productsData";
@@ -16,14 +17,15 @@ const description =
   "Nasken's work in healthcare AI and data engineering, including open-source code published on GitHub.";
 
 export const metadata: Metadata = {
-  title: "Our work — Nasken AI",
+  title: "Healthcare AI and Data Engineering Work — Nasken AI",
   description,
   alternates: { canonical: "https://www.nasken.ai/work" },
   openGraph: {
-    title: "Our work — Nasken AI",
+    title: "Healthcare AI and Data Engineering Work — Nasken AI",
     description,
     url: "https://www.nasken.ai/work",
     siteName: "Nasken AI",
+    images: [shareImage],
     type: "website",
   },
 };

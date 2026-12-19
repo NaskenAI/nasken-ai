@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/components/seo";
 import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
 import { services } from "@/components/servicesData";
@@ -19,14 +20,15 @@ const description =
   "AI and data engineering for healthcare and health insurance: AI readiness and governance, workflow and document automation, and data engineering and FHIR integration.";
 
 export const metadata: Metadata = {
-  title: "Services — Nasken AI",
+  title: "Healthcare AI Governance, Automation and FHIR — Nasken AI",
   description,
   alternates: { canonical: "https://www.nasken.ai/services" },
   openGraph: {
-    title: "Services — Nasken AI",
+    title: "Healthcare AI Governance, Automation and FHIR — Nasken AI",
     description,
     url: "https://www.nasken.ai/services",
     siteName: "Nasken AI",
+    images: [shareImage],
     type: "website",
   },
 };

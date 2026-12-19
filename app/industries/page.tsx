@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/components/seo";
 import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
 import { industries } from "@/components/siteData";
@@ -15,14 +16,15 @@ const description =
   "Nasken works only in healthcare: with healthcare providers, health tech companies and health insurers, and with a particular commitment to rural hospitals and clinics.";
 
 export const metadata: Metadata = {
-  title: "Industries — Nasken AI",
+  title: "Healthcare AI for Providers, Health Tech, Insurers — Nasken AI",
   description,
   alternates: { canonical: "https://www.nasken.ai/industries" },
   openGraph: {
-    title: "Industries — Nasken AI",
+    title: "Healthcare AI for Providers, Health Tech, Insurers — Nasken AI",
     description,
     url: "https://www.nasken.ai/industries",
     siteName: "Nasken AI",
+    images: [shareImage],
     type: "website",
   },
 };

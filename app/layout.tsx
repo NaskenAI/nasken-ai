@@ -3,6 +3,9 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { company } from "@/components/company";
+import { founder } from "@/components/siteData";
+import { shareImage } from "@/components/seo";
 
 // Self-hosted at build time by next/font (no requests to Google from the browser).
 const jakartaSans = Plus_Jakarta_Sans({
@@ -13,11 +16,34 @@ const jakartaSans = Plus_Jakarta_Sans({
 });
 
 // Names only the published services. Update if a service is published.
+// Kept under about 155 characters so search results show it whole.
 const siteDescription =
-  "Nasken builds and reviews AI and data systems for healthcare providers, health tech companies and health insurers: AI readiness and governance, document automation, and FHIR data engineering.";
+  "Nasken builds and governs AI for healthcare providers, health tech companies and health insurers: AI governance, document automation, FHIR data engineering.";
 
-const siteTitle =
-  "Nasken AI — AI and data engineering for healthcare and health insurance";
+// Kept under about 60 characters so search results show it whole.
+const siteTitle = "Healthcare AI and FHIR Data Engineering — Nasken AI";
+
+// Structured data (schema.org) so search engines know who runs the site.
+// Built from company.ts and siteData.ts; no street address is published.
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Nasken AI",
+  legalName: company.legalName,
+  url: "https://www.nasken.ai",
+  logo: "https://www.nasken.ai/logo.svg",
+  email: company.email,
+  description: siteDescription,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Boston",
+    addressRegion: "MA",
+    addressCountry: "US",
+  },
+  areaServed: { "@type": "Country", name: "United States" },
+  founder: { "@type": "Person", name: founder.name, sameAs: founder.linkedin },
+  sameAs: [company.linkedin, company.github],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.nasken.ai"),
@@ -49,11 +75,11 @@ export const metadata: Metadata = {
     siteName: "Nasken AI",
     type: "website",
   },
+  // No title or description here: every page would inherit the homepage's.
+  // X falls back to each page's own og:title and og:description instead.
   twitter: {
     card: "summary_large_image",
-    title: siteTitle,
-    description:
-      siteDescription,
+    images: [shareImage],
   },
 };
 
@@ -65,6 +91,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={jakartaSans.variable}>
       <body className="font-sans bg-white text-ink antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-sm focus:bg-ink focus:text-white focus:text-sm"
