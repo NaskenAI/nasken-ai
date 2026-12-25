@@ -211,8 +211,7 @@ export default function ScribeNoteCheckPage() {
           <DownloadButton href={templateHref} label="Download the sheet" />
           <p>
             Nasken is a Boston firm that helps healthcare providers and health tech companies
-            choose, <TextLink href="/services">test and govern AI</TextLink>. This page is
-            general information, not legal or clinical advice.
+            choose, <TextLink href="/services">test and govern AI</TextLink>.
           </p>
         </div>
       </GuideLayout>
