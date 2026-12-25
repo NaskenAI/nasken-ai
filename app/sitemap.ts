@@ -7,9 +7,7 @@ const base = "https://www.nasken.ai";
 const paths = [
   "",
   "/services",
-  "/products",
   "/industries",
-  "/work",
   "/about",
   "/boston",
   "/contact",
