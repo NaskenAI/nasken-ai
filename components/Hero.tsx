@@ -29,9 +29,6 @@ export default function Hero() {
             <ButtonLink href={company.booking} variant="accent">
               Book a 30-minute call
             </ButtonLink>
-            <ButtonLink href="#our-work" variant="outlineOnDark">
-              {"See what we've built"}
-            </ButtonLink>
           </div>
           <ul className="flex flex-wrap gap-x-6 gap-y-2.5 text-[15px] text-ink-200">
             {heroPoints.map((p) => (

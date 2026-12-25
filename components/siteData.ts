@@ -12,8 +12,6 @@ export type NavItem = { href: string; label: string };
 export const navItems: NavItem[] = [
   { href: "/industries", label: "Industries" },
   { href: "/services", label: "Services" },
-  { href: "/products", label: "Products" },
-  { href: "/work", label: "Our work" },
   ...(hasResources ? [{ href: "/resources", label: "Resources" }] : []),
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
