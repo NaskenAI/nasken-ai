@@ -138,6 +138,38 @@ export default function CustomerPage({ params }: Props) {
         </Container>
       </section>
 
+      {/* Free tools */}
+      <section className="border-t border-ink-100 py-16 md:py-20">
+        <Container className="space-y-8">
+          <SectionHeader
+            eyebrow="Free tools"
+            title="Templates to start with"
+            intro="Free to download and change. No sign-up, and no need to call us first."
+            link={{ href: "/resources", label: "All guides and templates" }}
+          />
+          <div
+            className={`grid gap-5 sm:grid-cols-2 ${
+              c.tools.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"
+            }`}
+          >
+            {c.tools.map((t) => (
+              <div
+                key={t.href}
+                className="flex flex-col gap-2 rounded-xl border border-ink-100 bg-white p-6"
+              >
+                <h3 className="text-lg font-bold text-ink">{t.title}</h3>
+                <p className="text-[15px] leading-relaxed text-ink-500">{t.text}</p>
+                <div className="mt-auto">
+                  <ArrowLink href={t.href}>
+                    Get it free<span className="sr-only">: {t.title}</span>
+                  </ArrowLink>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
       {/* Questions */}
       <section className="bg-ink-50 py-16 md:py-20">
         <Container className="space-y-8">
