@@ -117,7 +117,7 @@ public/                 Static assets
 
 ## Design
 
-- **Font:** Plus Jakarta Sans for headings and body text, loaded with `next/font`.
+- **Font:** Plus Jakarta Sans for headings and body text, stored in `assets/fonts/` and loaded with `next/font/local`, so builds don't depend on Google Fonts.
 - **Colours** (defined in `tailwind.config.ts`):
   - Ink `#0B1F2A`: text and dark sections
   - Teal `#0E7C7B`: brand and accents
