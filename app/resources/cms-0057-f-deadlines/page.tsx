@@ -266,8 +266,8 @@ export default function CmsDeadlinesPage() {
           <p>
             Nasken is a Boston firm that builds and tests{" "}
             <TextLink href="/services">healthcare data connections</TextLink>, and reports on
-            the quality of the data behind them. This page is general information, not legal
-            advice, and a finished checklist {"doesn't"} prove compliance.
+            the quality of the data behind them. A finished checklist {"doesn't"} prove
+            compliance.
           </p>
         </div>
       </GuideLayout>
