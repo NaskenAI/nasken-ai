@@ -63,9 +63,11 @@ const allServices: Service[] = [
     whoFor: "Providers and health insurers adopting AI tools",
     typicalEngagement:
       "The two-week assessment, then a governance setup project",
-    // TODO(demo): no public demo for AI readiness and governance yet. Add one
-    // (for example, a sample AI inventory and policy template) and link it here.
-    example: null,
+    example: {
+      name: "AI inventory template",
+      note: "Free spreadsheet and guide for Massachusetts health insurers.",
+      href: "/resources/ai-inventory-template",
+    },
   },
   {
     slug: "document-automation",

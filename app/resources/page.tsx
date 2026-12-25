@@ -6,6 +6,7 @@ import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
 import {
   blogPosts,
+  guides,
   hasResources,
   podcastEpisodes,
   podcastName,
@@ -51,6 +52,7 @@ export default function ResourcesPage() {
   if (!hasResources) notFound();
 
   const links = [
+    guides.length > 0 && { href: "#guides", label: "Guides and templates" },
     whitePapers.length > 0 && { href: "#white-papers", label: "White papers" },
     blogPosts.length > 0 && { href: "#blog", label: "Blog" },
     podcastEpisodes.length > 0 && { href: "#podcast", label: "Podcast" },
@@ -64,6 +66,37 @@ export default function ResourcesPage() {
         description={description}
         links={links}
       />
+
+      {guides.length > 0 && (
+        <section id="guides" className="scroll-mt-24 py-16 md:py-20">
+          <Container className="space-y-8">
+            <SectionHeader
+              eyebrow="Guides"
+              title="Guides and templates"
+              intro="Practical guides with free templates you can use and change."
+            />
+            <div className="grid md:grid-cols-2 gap-5">
+              {guides.map((g) => (
+                <article
+                  key={g.href}
+                  className="flex flex-col gap-3 rounded-xl border border-ink-100 bg-white p-7"
+                >
+                  <p className="text-[13px] font-semibold text-teal-700">{g.topic}</p>
+                  <h3 className="text-[21px] font-bold leading-snug text-ink">
+                    <SmartLink href={g.href} className="hover:text-teal-700">
+                      {g.title}
+                    </SmartLink>
+                  </h3>
+                  <p className="text-[15px] text-ink-500 leading-relaxed">{g.summary}</p>
+                  <p className="mt-auto text-sm text-ink-500">
+                    <time dateTime={g.date}>{formatDate(g.date)}</time>
+                  </p>
+                </article>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       {whitePapers.length > 0 && (
         <section id="white-papers" className="scroll-mt-24 py-16 md:py-20">

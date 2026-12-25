@@ -32,6 +32,10 @@ const rules = [
     title: "Division of Insurance Bulletin 2024-10",
     text: "Issued in December 2024. It reminds licensed insurers that insurance law applies to decisions supported by AI, and describes the documentation the Division may ask for in an investigation or examination.",
     help: "We build the AI inventory, controls and review records, and map them to the bulletin.",
+    guide: {
+      label: "Free AI inventory template",
+      href: "/resources/ai-inventory-template",
+    },
     source: {
       label: "Read the bulletin",
       href: "https://www.mass.gov/doc/bulletin-2024-10-the-use-of-artificial-intelligence-systems-in-insurance-issued-december-9-2024/download",
@@ -88,7 +92,8 @@ export default function BostonPage() {
                 <p className="text-base text-ink-700 leading-relaxed">
                   <strong className="text-ink">How we help:</strong> {r.help}
                 </p>
-                <div className="mt-auto">
+                <div className="mt-auto flex flex-col items-start">
+                  {r.guide && <ArrowLink href={r.guide.href}>{r.guide.label}</ArrowLink>}
                   <ArrowLink href={r.source.href}>{r.source.label}</ArrowLink>
                 </div>
               </div>

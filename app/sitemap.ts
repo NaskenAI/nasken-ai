@@ -16,7 +16,7 @@ const paths = [
   "/privacy",
   "/terms",
   // /resources returns 404 until it has content, so list it only then.
-  ...(hasResources ? ["/resources"] : []),
+  ...(hasResources ? ["/resources", "/resources/ai-inventory-template"] : []),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

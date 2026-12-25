@@ -1,8 +1,19 @@
-// Content for /resources: white papers, blog posts and podcast episodes.
+// Content for /resources: guides, white papers, blog posts and podcast episodes.
 //
 // The page and its "Resources" menu item appear only once at least one list
 // below has an entry, and each section shows only when its list has entries.
 // Add real, published items only: no placeholders or "coming soon" entries.
+
+// A guide has its own page under app/resources/, often with a free template.
+export type Guide = {
+  title: string;
+  // Short label above the title, e.g. "Health insurance · AI governance".
+  topic: string;
+  summary: string;
+  // ISO date, e.g. "2027-01-15".
+  date: string;
+  href: string;
+};
 
 export type WhitePaper = {
   title: string;
@@ -34,6 +45,17 @@ export type PodcastEpisode = {
   href: string;
 };
 
+export const guides: Guide[] = [
+  {
+    title: "AI inventory template for Massachusetts health insurers",
+    topic: "Health insurance · AI governance",
+    summary:
+      "What the Division of Insurance can ask about your AI, what to record for each use, and a free Excel template mapped to Bulletin 2024-10.",
+    date: "2026-12-25",
+    href: "/resources/ai-inventory-template",
+  },
+];
+
 export const whitePapers: WhitePaper[] = [];
 
 export const blogPosts: BlogPost[] = [];
@@ -44,4 +66,7 @@ export const podcastName = "";
 export const podcastEpisodes: PodcastEpisode[] = [];
 
 export const hasResources =
-  whitePapers.length > 0 || blogPosts.length > 0 || podcastEpisodes.length > 0;
+  guides.length > 0 ||
+  whitePapers.length > 0 ||
+  blogPosts.length > 0 ||
+  podcastEpisodes.length > 0;
