@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -7,10 +7,12 @@ import { company } from "@/components/company";
 import { founder } from "@/components/siteData";
 import { shareImage } from "@/components/seo";
 
-// Self-hosted at build time by next/font (no requests to Google from the browser).
-const jakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+// Plus Jakarta Sans, stored in the repo so neither the build nor the browser
+// needs Google Fonts. One variable file covers every weight; it has Latin
+// characters only. License: assets/fonts/OFL.txt.
+const jakartaSans = localFont({
+  src: "../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+  weight: "200 800",
   variable: "--font-sans",
   display: "swap",
 });
