@@ -104,7 +104,6 @@ export default function ScribeConsentPage() {
           Another {"state's"} recording law may apply as well. The simplest approach is to ask
           every patient, wherever they are.
         </p>
-        <p>This page is general information, not legal advice.</p>
       </div>
     </QuestionLayout>
   );
