@@ -6,10 +6,12 @@ import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
 import {
   blogPosts,
+  formatDate,
   guides,
   hasResources,
   podcastEpisodes,
   podcastName,
+  questions,
   whitePapers,
 } from "@/components/resourcesData";
 import {
@@ -22,7 +24,7 @@ import {
 } from "@/components/ui";
 
 const description =
-  "Guides, articles and conversations on AI and data engineering for healthcare and health insurance.";
+  "Plain answers and free templates on AI and health data, for clinics, hospitals and health insurers.";
 
 export const metadata: Metadata = {
   title: "Resources — Nasken AI",
@@ -38,13 +40,7 @@ export const metadata: Metadata = {
   },
 };
 
-const formatDate = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
+const readers = ["Getting started", "Clinics and hospitals", "Health insurers"] as const;
 
 // The page exists only once resourcesData.ts has at least one item; until
 // then it returns 404 and the menus leave it out.
@@ -53,6 +49,7 @@ export default function ResourcesPage() {
 
   const links = [
     guides.length > 0 && { href: "#guides", label: "Guides and templates" },
+    questions.length > 0 && { href: "#questions", label: "Common questions" },
     whitePapers.length > 0 && { href: "#white-papers", label: "White papers" },
     blogPosts.length > 0 && { href: "#blog", label: "Blog" },
     podcastEpisodes.length > 0 && { href: "#podcast", label: "Podcast" },
@@ -92,6 +89,41 @@ export default function ResourcesPage() {
                     <time dateTime={g.date}>{formatDate(g.date)}</time>
                   </p>
                 </article>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {questions.length > 0 && (
+        <section id="questions" className="scroll-mt-24 bg-ink-50 py-16 md:py-20">
+          <Container className="space-y-8">
+            <SectionHeader
+              eyebrow="Common questions"
+              title="Plain answers to common questions"
+              intro="Short answers, with links to the official rules."
+            />
+            <div className="grid gap-5 md:grid-cols-3">
+              {readers.map((reader) => (
+                <div
+                  key={reader}
+                  className="space-y-5 rounded-xl border border-ink-100 bg-white p-7"
+                >
+                  <h3 className="text-[21px] font-bold text-ink">{reader}</h3>
+                  {questions
+                    .filter((q) => q.reader === reader)
+                    .map((q) => (
+                      <div key={q.href} className="border-t border-ink-100 pt-3">
+                        <SmartLink
+                          href={q.href}
+                          className="inline-block py-2 font-semibold leading-snug text-teal-700 hover:text-teal-800"
+                        >
+                          {q.title}
+                        </SmartLink>
+                        <p className="text-[15px] leading-relaxed text-ink-500">{q.summary}</p>
+                      </div>
+                    ))}
+                </div>
               ))}
             </div>
           </Container>
