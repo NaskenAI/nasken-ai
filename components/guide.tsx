@@ -84,17 +84,29 @@ function Disclaimer() {
 }
 
 // The first cell of each row is its heading. Tables with three or more columns
-// scroll sideways on phones instead of stretching the page.
-export function GuideTable({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
+// scroll sideways on phones instead of stretching the page. Set `compact` when
+// the cells are short, such as numbers, so the whole table fits on a phone.
+export function GuideTable({
+  head,
+  rows,
+  compact = false,
+}: {
+  head: string[];
+  rows: ReactNode[][];
+  compact?: boolean;
+}) {
+  const pad = compact ? "px-2.5 py-3 sm:px-5" : "px-5 py-3";
   return (
     <div className="overflow-x-auto rounded-xl border border-ink-100">
       <table
-        className={`w-full text-left text-[15px] ${head.length > 2 ? "min-w-[640px]" : ""}`}
+        className={`w-full text-left text-[15px] ${
+          head.length > 2 && !compact ? "min-w-[640px]" : ""
+        }`}
       >
         <thead className="bg-ink-50 text-ink">
           <tr>
             {head.map((h) => (
-              <th key={h} scope="col" className="px-5 py-3 font-bold">
+              <th key={h} scope="col" className={`${pad} font-bold`}>
                 {h}
               </th>
             ))}
@@ -103,11 +115,11 @@ export function GuideTable({ head, rows }: { head: string[]; rows: ReactNode[][]
         <tbody>
           {rows.map(([first, ...rest], i) => (
             <tr key={i} className="border-t border-ink-100 align-top">
-              <th scope="row" className="px-5 py-3 font-semibold text-ink">
+              <th scope="row" className={`${pad} font-semibold text-ink`}>
                 {first}
               </th>
               {rest.map((cell, j) => (
-                <td key={j} className="px-5 py-3">
+                <td key={j} className={pad}>
                   {cell}
                 </td>
               ))}

@@ -40,6 +40,27 @@ export const howWeWork = [
   },
 ];
 
+// How an engagement runs, shown on /assessment and the /for pages. Each step
+// is a promise to clients: change it here if it stops being true.
+export const startSteps = [
+  {
+    title: "Talk",
+    text: "A 30-minute call. We sign an NDA before you share anything detailed.",
+  },
+  {
+    title: "Start small",
+    text: "A two-week assessment at a fixed fee, or one project at a price agreed in advance.",
+  },
+  {
+    title: "Know your team",
+    text: "Before you sign, we tell you who will do the work, who employs them and where they are. If you need US-based staff, tell us at the start.",
+  },
+  {
+    title: "Keep everything",
+    text: "We work in your cloud account and tools, so the code, documents and data stay with you.",
+  },
+];
+
 export type Industry = {
   slug: string;
   title: string;
@@ -49,6 +70,8 @@ export type Industry = {
   help: { label: string; href: string }[];
   relatedWork: string;
   firstStep: string;
+  // The page written for this type of customer; see customersData.ts.
+  page: { href: string; label: string };
   // false keeps the industry off the home page's "Who we work with" cards.
   onHome?: boolean;
   // Shown as an "Our commitment" list on /industries.
@@ -95,6 +118,7 @@ export const industries: Industry[] = [
     relatedWork:
       "scribecheck (open source) and the FHIR interoperability toolkit (in development)",
     firstStep: "The two-week assessment",
+    page: { href: "/for/clinics-and-hospitals", label: "Help for clinics and hospitals" },
   },
   {
     slug: "health-tech",
@@ -115,6 +139,7 @@ export const industries: Industry[] = [
     relatedWork:
       "The FHIR interoperability toolkit (in development) and scribecheck (open source)",
     firstStep: "A scoped pilot, or embedded engineers",
+    page: { href: "/for/health-tech-companies", label: "Help for health tech companies" },
   },
   {
     slug: "health-insurers",
@@ -133,6 +158,7 @@ export const industries: Industry[] = [
     ],
     relatedWork: "The FHIR interoperability toolkit (in development)",
     firstStep: "The two-week assessment",
+    page: { href: "/for/health-insurers", label: "Help for health insurers" },
   },
   {
     slug: "rural",
@@ -152,6 +178,7 @@ export const industries: Industry[] = [
     ],
     relatedWork: "scribecheck, open source and free to use",
     firstStep: "The two-week assessment",
+    page: { href: "/for/rural-health", label: "Help for rural hospitals and clinics" },
     onHome: false,
     commitments: ruralCommitments.map((c) => c.short),
   },
