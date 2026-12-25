@@ -127,7 +127,6 @@ export const customers: Customer[] = [
     reading: [
       { href: "/resources/ai-coverage-denials", label: "Can a health insurer use AI to deny care?" },
       { href: "/resources/cms-0057-f-deadlines", label: "CMS-0057-F deadlines by plan type" },
-      { href: "/resources/what-is-fhir", label: "What is FHIR?" },
     ],
     tools: [tools.inventory, tools.cms, tools.vendor, tools.pilot],
   },
@@ -225,7 +224,6 @@ export const customers: Customer[] = [
           "The mapping between their data and yours",
           "Checks that catch bad data early",
         ],
-        link: { href: "/resources/what-is-fhir", label: "What is FHIR?" },
       },
       {
         title: "Test an AI feature before launch",
@@ -261,7 +259,6 @@ export const customers: Customer[] = [
       },
     ],
     reading: [
-      { href: "/resources/what-is-fhir", label: "What is FHIR?" },
       { href: "/resources/ai-scribe-note-check", label: "How to check AI scribe notes for errors" },
       {
         href: "/resources/choose-healthcare-ai-consultant",

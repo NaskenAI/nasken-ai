@@ -138,13 +138,6 @@ export const questions: Question[] = [
     date: "2026-12-25",
     href: "/resources/clinic-ai-policy",
   },
-  {
-    title: "What is FHIR?",
-    reader: "Getting started",
-    summary: "The health data standard, explained without the jargon.",
-    date: "2026-12-25",
-    href: "/resources/what-is-fhir",
-  },
 ];
 
 export const whitePapers: WhitePaper[] = [];
