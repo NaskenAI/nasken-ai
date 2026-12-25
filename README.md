@@ -51,6 +51,8 @@ The form collects name, email, company (optional) and message, nothing else. The
 |---|---|
 | `/` | Hero, what we've built, how we work, services, who we work with, common questions, founder, call to action |
 | `/industries` | Healthcare providers, health tech companies, health insurers, and rural hospitals and clinics (with our rural commitments) |
+| `/for/health-insurers`, `/for/clinics-and-hospitals`, `/for/health-tech-companies`, `/for/rural-health` | A page for each type of customer: when to call, three starter projects, common questions. Text is in `components/customersData.ts` |
+| `/assessment` | The two-week assessment: what we look at, what you get, an example finding, who it suits |
 | `/services` | Service lines, engagement models, how we handle data |
 | `/products` | scribecheck, FHIR interoperability toolkit, ThoughtLog |
 | `/work` | Case studies and public comments (each shown once it has entries), open-source code |
