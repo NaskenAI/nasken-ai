@@ -2,8 +2,7 @@ import { Download } from "lucide-react";
 import type { ReactNode } from "react";
 import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
-import { formatDate, guides, questions } from "@/components/resourcesData";
-import { founder } from "@/components/siteData";
+import { guides, questions } from "@/components/resourcesData";
 import { ArrowLink, Container, CtaBand, SmallLabel, SmartLink } from "@/components/ui";
 
 // Building blocks shared by the guides under app/resources/.
@@ -46,8 +45,8 @@ export function DownloadButton({ href, label }: { href: string; label: string })
 const findItem = (path: string) =>
   [...guides, ...questions].find((r) => r.href === path);
 
-// Tells search engines who wrote the page and when. The details come from the
-// page's entry in resourcesData.ts.
+// Tells search engines what the page is about. The details come from the page's
+// entry in resourcesData.ts. No author or date, because the page shows neither.
 function ArticleJsonLd({ path }: { path: string }) {
   const item = findItem(path);
   if (!item) return null;
@@ -56,9 +55,7 @@ function ArticleJsonLd({ path }: { path: string }) {
     "@type": "Article",
     headline: item.title,
     description: item.summary,
-    datePublished: item.date,
     mainEntityOfPage: `https://www.nasken.ai${path}`,
-    author: { "@type": "Person", name: founder.name, url: founder.linkedin },
     publisher: {
       "@type": "Organization",
       name: "Nasken AI",
@@ -79,14 +76,8 @@ function Disclaimer() {
     <div className="space-y-2 rounded-xl border border-ink-200 bg-ink-50 px-6 py-5 text-[15px] leading-relaxed text-ink-700">
       <h2 className="font-bold text-ink">Please note</h2>
       <p>
-        This page is general information. It is not legal, medical or compliance advice, and
-        reading it does not make you a client of Nasken. Nasken is not a law firm.
-      </p>
-      <p>
-        Laws, rules and products change, and we may not have updated this page. Check the
-        official sources we link to, and ask a qualified lawyer or other professional about
-        your own situation before you act. Our{" "}
-        <TextLink href="/terms">terms of service</TextLink> also apply.
+        General info only—not legal, medical, or compliance advice. Consult a qualified
+        professional. <TextLink href="/terms">Terms of Service</TextLink> apply.
       </p>
     </div>
   );
@@ -155,7 +146,7 @@ export function GuideLayout({
     text: string;
     href: string;
     button: string;
-    // ISO date and the same date in words.
+    // When it was written, for our own records. Not shown on the page.
     date: string;
     dateLabel: string;
   };
@@ -174,13 +165,6 @@ export function GuideLayout({
           <p className="text-lg font-bold text-ink">{card.title}</p>
           <p className="text-[15px] leading-relaxed text-ink-500">{card.text}</p>
           <DownloadButton href={card.href} label={card.button} />
-          <p className="text-sm text-ink-500">
-            By{" "}
-            <TextLink href={founder.linkedin}>{founder.name}</TextLink>, {founder.role},
-            IEEE Senior Member. Published{" "}
-            <time dateTime={card.date}>{card.dateLabel}</time>
-          </p>
-          <p className="text-sm text-ink-500">General information, not legal advice.</p>
         </aside>
       </Container>
     </section>
@@ -188,7 +172,7 @@ export function GuideLayout({
 }
 
 // One plain question, with the short answer under the title. The card on the
-// right says who wrote it and links to related pages.
+// right links to related pages.
 export function QuestionLayout({
   path,
   title,
@@ -205,8 +189,6 @@ export function QuestionLayout({
   cta: string;
   children: ReactNode;
 }) {
-  const date = findItem(path)?.date;
-
   return (
     <>
       <ArticleJsonLd path={path} />
@@ -219,34 +201,14 @@ export function QuestionLayout({
             <Disclaimer />
           </article>
 
-          <aside className="space-y-6 rounded-xl border border-ink-100 bg-ink-50 p-7 lg:sticky lg:top-24 lg:col-span-4">
-            <div className="space-y-2">
-              <SmallLabel>Written by</SmallLabel>
-              <p className="text-lg font-bold text-ink">
-                {founder.name}, {founder.role} of Nasken
-              </p>
-              <ul className="list-disc space-y-1 pl-5 text-[15px] leading-relaxed text-ink-500 marker:text-teal-500">
-                {founder.facts.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-              <ArrowLink href={founder.linkedin}>LinkedIn profile</ArrowLink>
-              {date && (
-                <p className="text-sm text-ink-500">
-                  Published <time dateTime={date}>{formatDate(date)}</time>
-                </p>
-              )}
-              <p className="text-sm text-ink-500">General information, not legal advice.</p>
-            </div>
-            <div className="border-t border-ink-100 pt-5">
-              <SmallLabel>Related</SmallLabel>
-              <div className="flex flex-col items-start pt-1">
-                {related.map((r) => (
-                  <ArrowLink key={r.href} href={r.href}>
-                    {r.label}
-                  </ArrowLink>
-                ))}
-              </div>
+          <aside className="rounded-xl border border-ink-100 bg-ink-50 p-7 lg:sticky lg:top-24 lg:col-span-4">
+            <SmallLabel>Related</SmallLabel>
+            <div className="flex flex-col items-start pt-1">
+              {related.map((r) => (
+                <ArrowLink key={r.href} href={r.href}>
+                  {r.label}
+                </ArrowLink>
+              ))}
             </div>
           </aside>
         </Container>
