@@ -163,8 +163,7 @@ export default function AiInventoryTemplatePage() {
           <p>
             The Division can ask these questions even if you have no written program.
             The bulletin {"doesn't"} prescribe a format, and insurers may show
-            compliance in other ways. This page is general information, not legal
-            advice.
+            compliance in other ways.
           </p>
         </div>
 
