@@ -79,14 +79,8 @@ function Disclaimer() {
     <div className="space-y-2 rounded-xl border border-ink-200 bg-ink-50 px-6 py-5 text-[15px] leading-relaxed text-ink-700">
       <h2 className="font-bold text-ink">Please note</h2>
       <p>
-        This page is general information. It is not legal, medical or compliance advice, and
-        reading it does not make you a client of Nasken. Nasken is not a law firm.
-      </p>
-      <p>
-        Laws, rules and products change, and we may not have updated this page. Check the
-        official sources we link to, and ask a qualified lawyer or other professional about
-        your own situation before you act. Our{" "}
-        <TextLink href="/terms">terms of service</TextLink> also apply.
+        General info only—not legal, medical, or compliance advice. Consult a qualified
+        professional. <TextLink href="/terms">Terms of Service</TextLink> apply.
       </p>
     </div>
   );
