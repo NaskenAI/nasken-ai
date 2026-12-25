@@ -73,6 +73,25 @@ function ArticleJsonLd({ path }: { path: string }) {
   );
 }
 
+// Shown at the end of every guide and question page.
+function Disclaimer() {
+  return (
+    <div className="space-y-2 rounded-xl border border-ink-200 bg-ink-50 px-6 py-5 text-[15px] leading-relaxed text-ink-700">
+      <h2 className="font-bold text-ink">Please note</h2>
+      <p>
+        This page is general information. It is not legal, medical or compliance advice, and
+        reading it does not make you a client of Nasken. Nasken is not a law firm.
+      </p>
+      <p>
+        Laws, rules and products change, and we may not have updated this page. Check the
+        official sources we link to, and ask a qualified lawyer or other professional about
+        your own situation before you act. Our{" "}
+        <TextLink href="/terms">terms of service</TextLink> also apply.
+      </p>
+    </div>
+  );
+}
+
 // The first cell of each row is its heading. Tables with three or more columns
 // scroll sideways on phones instead of stretching the page.
 export function GuideTable({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
@@ -135,6 +154,7 @@ export function GuideLayout({
       <Container className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
         <article className="min-w-0 space-y-12 text-[17px] leading-relaxed text-ink-700 lg:col-span-8">
           {children}
+          <Disclaimer />
         </article>
 
         <aside className="order-first space-y-4 rounded-xl border border-ink-100 bg-ink-50 p-7 lg:sticky lg:top-24 lg:order-none lg:col-span-4">
@@ -148,6 +168,7 @@ export function GuideLayout({
             IEEE Senior Member. Published{" "}
             <time dateTime={card.date}>{card.dateLabel}</time>
           </p>
+          <p className="text-sm text-ink-500">General information, not legal advice.</p>
         </aside>
       </Container>
     </section>
@@ -183,6 +204,7 @@ export function QuestionLayout({
         <Container className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
           <article className="min-w-0 space-y-12 text-[17px] leading-relaxed text-ink-700 lg:col-span-8">
             {children}
+            <Disclaimer />
           </article>
 
           <aside className="space-y-6 rounded-xl border border-ink-100 bg-ink-50 p-7 lg:sticky lg:top-24 lg:col-span-4">
@@ -202,6 +224,7 @@ export function QuestionLayout({
                   Published <time dateTime={date}>{formatDate(date)}</time>
                 </p>
               )}
+              <p className="text-sm text-ink-500">General information, not legal advice.</p>
             </div>
             <div className="border-t border-ink-100 pt-5">
               <SmallLabel>Related</SmallLabel>
