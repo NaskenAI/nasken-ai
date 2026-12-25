@@ -131,6 +131,7 @@ export default function CmsDeadlinesPage() {
       />
 
       <GuideLayout
+        path="/resources/cms-0057-f-deadlines"
         card={{
           title: "CMS-0057-F readiness checklist",
           text: "Pick your plan type to see your dates and the items that apply. Excel file, no sign-up.",
