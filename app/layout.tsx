@@ -21,7 +21,7 @@ const siteDescription =
   "Nasken builds and governs AI for healthcare providers, health tech companies and health insurers: AI governance, document automation, FHIR data engineering.";
 
 // Kept under about 60 characters so search results show it whole.
-const siteTitle = "Healthcare AI and FHIR Data Engineering — Nasken AI";
+const siteTitle = "Healthcare AI Consultants in Boston | Nasken AI";
 
 // Structured data (schema.org) so search engines know who runs the site.
 // Built from company.ts and siteData.ts; no street address is published.
