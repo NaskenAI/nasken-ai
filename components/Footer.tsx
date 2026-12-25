@@ -30,6 +30,9 @@ export default function Footer() {
                 {item.label}
               </Link>
             ))}
+            <Link href="/boston" className={linkClass}>
+              Healthcare AI in Boston
+            </Link>
             <SmartLink href={company.github} className={linkClass}>
               GitHub
             </SmartLink>
