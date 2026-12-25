@@ -58,7 +58,7 @@ The form collects name, email, company (optional) and message, nothing else. The
 | `/resources/ai-inventory-template` | Guide and free Excel template for Massachusetts health insurers. The file is in `public/templates/` |
 | `/resources/cms-0057-f-deadlines` | Guide to the CMS prior authorization rule by plan type, with a free Excel checklist |
 | `/resources/ai-scribe-note-check` | Guide to reviewing AI scribe notes, with a free Excel review sheet |
-| `/resources/choose-healthcare-ai-consultant`, `/resources/chatgpt-patient-information`, `/resources/ai-scribe-patient-consent-massachusetts`, `/resources/ai-coverage-denials`, `/resources/clinic-ai-policy`, `/resources/what-is-fhir` | Question pages: one plain question each, with the short answer first and links to the official rules |
+| `/resources/choose-healthcare-ai-consultant`, `/resources/chatgpt-patient-information`, `/resources/ai-scribe-patient-consent-massachusetts`, `/resources/ai-coverage-denials`, `/resources/clinic-ai-policy` | Question pages: one plain question each, with the short answer first and links to the official rules |
 | `/boston` | Healthcare AI consulting in Boston and Massachusetts, with the state and federal rules that apply |
 | `/about` | Company, founder, commitment to rural healthcare, working principles |
 | `/contact` | Booking link, email, contact form, FAQ |
