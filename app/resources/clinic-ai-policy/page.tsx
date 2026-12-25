@@ -1,7 +1,15 @@
-import { GuideTable, H2, listClass, QuestionLayout, TextLink } from "@/components/guide";
+import {
+  DownloadButton,
+  GuideTable,
+  H2,
+  listClass,
+  QuestionLayout,
+  TextLink,
+} from "@/components/guide";
 import { articleMetadata } from "@/components/seo";
 
 const path = "/resources/clinic-ai-policy";
+const templateHref = "/templates/ai-policy-template-for-clinics.docx";
 
 const section1557Href =
   "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-92/subpart-C/section-92.210";
@@ -10,7 +18,7 @@ const agHref = "https://www.mass.gov/doc/ago-ai-advisory-41624/download";
 export const metadata = articleMetadata({
   title: "What Should a Clinic's AI Policy Say?",
   description:
-    "Eight short sections for a clinic's AI policy, with example wording you can copy, and the rules it should reflect in Massachusetts.",
+    "Eight short sections for a clinic's AI policy, the rules it should reflect in Massachusetts, and a free two-page Word template.",
   path,
   date: "2026-12-25",
 });
@@ -64,6 +72,11 @@ export default function ClinicPolicyPage() {
         <H2>What should it cover?</H2>
         <p>Eight short sections. The wording is an example, so change it to fit your clinic.</p>
         <GuideTable head={["Section", "Example wording"]} rows={sections} />
+        <p>
+          The free template covers all eight in two pages, with a table for your approved tools.
+          It is a Word file, with the parts to fill in marked in yellow.
+        </p>
+        <DownloadButton href={templateHref} label="Download the template" />
       </div>
 
       <div className="space-y-4">
