@@ -24,7 +24,44 @@ export type Customer = {
   }[];
   faqs: { q: string; a: string }[];
   reading: { href: string; label: string }[];
+  // Free templates from /resources, shown in this order.
+  tools: Tool[];
 };
+
+export type Tool = { title: string; text: string; href: string };
+
+const tools = {
+  policy: {
+    title: "AI policy template",
+    text: "A two-page Word policy to fill in.",
+    href: "/resources/clinic-ai-policy",
+  },
+  vendor: {
+    title: "AI vendor scorecard",
+    text: "21 questions, and a side-by-side comparison.",
+    href: "/resources/ai-vendor-questions",
+  },
+  pilot: {
+    title: "AI pilot planner",
+    text: "Goals, savings, and a go or stop decision.",
+    href: "/resources/ai-pilot-plan",
+  },
+  scribe: {
+    title: "Scribe note review sheet",
+    text: "Measure how often AI notes have errors.",
+    href: "/resources/ai-scribe-note-check",
+  },
+  inventory: {
+    title: "AI inventory template",
+    text: "One list of the AI you use, with its risks.",
+    href: "/resources/ai-inventory-template",
+  },
+  cms: {
+    title: "CMS-0057-F checklist",
+    text: "Your dates and what must be ready.",
+    href: "/resources/cms-0057-f-deadlines",
+  },
+} satisfies Record<string, Tool>;
 
 export const customers: Customer[] = [
   {
@@ -92,6 +129,7 @@ export const customers: Customer[] = [
       { href: "/resources/cms-0057-f-deadlines", label: "CMS-0057-F deadlines by plan type" },
       { href: "/resources/what-is-fhir", label: "What is FHIR?" },
     ],
+    tools: [tools.inventory, tools.cms, tools.vendor, tools.pilot],
   },
   {
     slug: "clinics-and-hospitals",
@@ -161,6 +199,7 @@ export const customers: Customer[] = [
       },
       { href: "/resources/clinic-ai-policy", label: "What should a clinic's AI policy say?" },
     ],
+    tools: [tools.policy, tools.scribe, tools.vendor, tools.pilot],
   },
   {
     slug: "health-tech-companies",
@@ -229,6 +268,11 @@ export const customers: Customer[] = [
         label: "How do I choose a healthcare AI consultant?",
       },
     ],
+    tools: [
+      tools.pilot,
+      tools.scribe,
+      { ...tools.vendor, text: "See the 21 questions your buyers may ask you." },
+    ],
   },
   {
     slug: "rural-health",
@@ -294,5 +338,6 @@ export const customers: Customer[] = [
       { href: "/resources/clinic-ai-policy", label: "What should a clinic's AI policy say?" },
       { href: "/resources/ai-scribe-note-check", label: "How to check AI scribe notes for errors" },
     ],
+    tools: [tools.policy, tools.vendor, tools.pilot, tools.scribe],
   },
 ];
