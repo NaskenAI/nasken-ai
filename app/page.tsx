@@ -62,6 +62,7 @@ export default function HomePage() {
             eyebrow="How we work"
             title="Assess, prepare data, build, adopt"
             intro="Every engagement starts by agreeing the outcome and how it will be measured."
+            link={{ href: "/assessment", label: "About the two-week assessment" }}
           />
           <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {howWeWork.map((step) => (
@@ -124,9 +125,12 @@ export default function HomePage() {
               >
                 <h3 className="text-xl font-bold text-ink">{i.title}</h3>
                 <BulletList items={i.problems.slice(0, 3)} />
-                <p className="mt-auto pt-2 text-sm text-ink-700">
-                  <strong>Typical first step:</strong> {i.firstStep}
-                </p>
+                <div className="mt-auto pt-2">
+                  <p className="text-sm text-ink-700">
+                    <strong>Typical first step:</strong> {i.firstStep}
+                  </p>
+                  <ArrowLink href={i.page.href}>{i.page.label}</ArrowLink>
+                </div>
               </div>
             ))}
           </div>
