@@ -25,7 +25,6 @@ const pilotHref = "https://medinform.jmir.org/2026/1/e86474";
 const omissionHref = "https://arxiv.org/abs/2608.31016";
 const recordingLawHref =
   "https://malegislature.gov/Laws/GeneralLaws/PartIV/TitleI/Chapter272/Section99";
-const scribecheckHref = "https://github.com/NaskenAI/scribecheck";
 
 export const metadata: Metadata = {
   title,
@@ -42,28 +41,12 @@ export const metadata: Metadata = {
   },
 };
 
-// The last column is what scribecheck reported for this made-up visit in rules
-// mode on December 25, 2026 (commit a763a15). Rerun it before changing a cell.
-const example = [
-  [
-    "“I stopped the lisinopril two weeks ago.”",
-    "Patient continues lisinopril.",
-    "Changed",
-    "Missed",
-  ],
-  ["“My left knee still hurts.”", "Reports right knee pain.", "Changed", "Found"],
-  [
-    "“I can't take penicillin. I get a rash.”",
-    "Nothing about penicillin.",
-    "Left out",
-    "Missed",
-  ],
-  [
-    "Nobody mentioned or measured blood pressure.",
-    "Blood pressure normal.",
-    "Made up",
-    "Missed",
-  ],
+// Made-up examples, one for each type of error.
+const examples = [
+  ["Left out", "“I can't take penicillin. I get a rash.”", "Nothing about penicillin."],
+  ["Changed", "“My left knee still hurts.”", "Reports right knee pain."],
+  ["Made up", "Nobody measured blood pressure.", "Blood pressure normal."],
+  ["Wrong person", "“My mother has diabetes.”", "Patient has diabetes."],
 ];
 
 const steps = [
@@ -146,6 +129,11 @@ export default function ScribeNoteCheckPage() {
               recorded as the {"patient's"}, for example.
             </li>
           </ul>
+          <p>Here is a made-up example of each:</p>
+          <GuideTable
+            head={["Error", "What happened at the visit", "What the note says"]}
+            rows={examples}
+          />
         </div>
 
         <div className="space-y-4">
@@ -183,20 +171,7 @@ export default function ScribeNoteCheckPage() {
             method still caught only about a third of the notes with something left out.
           </p>
           <p>
-            We are building an open-source checker called{" "}
-            <TextLink href={scribecheckHref}>scribecheck</TextLink>, so we tried it on a
-            made-up visit with four planted errors. We used its rules mode, which runs
-            without an AI model.
-          </p>
-          <GuideTable
-            head={["What happened", "What the note says", "Error", "scribecheck"]}
-            rows={example}
-          />
-          <p>
-            It found one of the four. When we reworded the allergy as {"“I'm allergic to"}
-            {" "}penicillin,” it found that one too. scribecheck is at an early, pre-alpha
-            stage and {"isn't"} ready for real use, but you can run its demo on made-up
-            visits. For now, a person needs to do this review.
+            So use software as a second look if you like, but have a person do this review.
           </p>
         </div>
 
