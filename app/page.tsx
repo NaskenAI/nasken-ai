@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero";
 import { company } from "@/components/company";
 import { products } from "@/components/productsData";
+import { questions } from "@/components/resourcesData";
 import { services } from "@/components/servicesData";
 import { founder, howWeWork, industries } from "@/components/siteData";
 import {
@@ -140,8 +141,37 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* Common questions */}
+      {questions.length > 0 && (
+        <section id="questions" className="scroll-mt-24 bg-ink-50 py-16 md:py-20">
+          <Container className="space-y-8">
+            <SectionHeader
+              eyebrow="Common questions"
+              title="Plain answers about AI in healthcare"
+              link={{ href: "/resources", label: "All guides and questions" }}
+            />
+            <div className="grid gap-5 md:grid-cols-2">
+              {questions.slice(0, 4).map((q) => (
+                <div
+                  key={q.href}
+                  className="flex flex-col gap-2 rounded-xl border border-ink-100 bg-white p-6"
+                >
+                  <h3 className="text-[19px] font-bold leading-snug text-ink">{q.title}</h3>
+                  <p className="text-[15px] leading-relaxed text-ink-500">{q.summary}</p>
+                  <div className="mt-auto">
+                    <ArrowLink href={q.href}>
+                      Read the answer<span className="sr-only">: {q.title}</span>
+                    </ArrowLink>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
+
       {/* Founder */}
-      <section className="bg-ink-50 py-14">
+      <section className="py-14">
         <Container className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
           <div className="max-w-3xl space-y-2">
             <Eyebrow as="h2">{"Who you'll work with"}</Eyebrow>
