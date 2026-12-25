@@ -49,13 +49,16 @@ The form collects name, email, company (optional) and message, nothing else. The
 
 | Route | Content |
 |---|---|
-| `/` | Hero, what we've built, how we work, services, who we work with, founder, call to action |
+| `/` | Hero, what we've built, how we work, services, who we work with, common questions, founder, call to action |
 | `/industries` | Healthcare providers, health tech companies, health insurers, and rural hospitals and clinics (with our rural commitments) |
 | `/services` | Service lines, engagement models, how we handle data |
 | `/products` | scribecheck, FHIR interoperability toolkit, ThoughtLog |
 | `/work` | Case studies and public comments (each shown once it has entries), open-source code |
 | `/resources` | Guides, white papers, blog posts and podcast episodes. Returns 404 and is left out of the menus until `components/resourcesData.ts` has an item |
 | `/resources/ai-inventory-template` | Guide and free Excel template for Massachusetts health insurers. The file is in `public/templates/` |
+| `/resources/cms-0057-f-deadlines` | Guide to the CMS prior authorization rule by plan type, with a free Excel checklist |
+| `/resources/ai-scribe-note-check` | Guide to reviewing AI scribe notes, with a free Excel review sheet |
+| `/resources/choose-healthcare-ai-consultant`, `/resources/chatgpt-patient-information`, `/resources/ai-scribe-patient-consent-massachusetts`, `/resources/ai-coverage-denials`, `/resources/clinic-ai-policy`, `/resources/what-is-fhir` | Question pages: one plain question each, with the short answer first and links to the official rules |
 | `/boston` | Healthcare AI consulting in Boston and Massachusetts, with the state and federal rules that apply |
 | `/about` | Company, founder, commitment to rural healthcare, working principles |
 | `/contact` | Booking link, email, contact form, FAQ |
@@ -105,7 +108,7 @@ public/                 Static assets
 - **Products:** edit `components/productsData.ts`. State each product's real status.
 - **Industries, how we work, engagement models, data handling, founder, FAQ:** edit `components/siteData.ts`.
 - **Case studies and public comments:** add entries to `components/workData.ts`. Each section on `/work` appears once its list has an entry. Publish a case study only with the client's written permission.
-- **Resources:** add guides, white papers, blog posts or podcast episodes to `components/resourcesData.ts`. The first entry switches on `/resources` and its menu item; each section appears once it has entries. A guide also needs its own page under `app/resources/` and a line in `app/sitemap.ts`. Put PDFs in `public/white-papers/` and templates in `public/templates/`.
+- **Resources:** add guides, questions, white papers, blog posts or podcast episodes to `components/resourcesData.ts`. The first entry switches on `/resources` and its menu item; each section appears once it has entries. A guide also needs its own page under `app/resources/`, built from the pieces in `components/guide.tsx`; the sitemap picks it up from the list. A question page works the same way, using `QuestionLayout`. Both layouts add the disclaimer, so don't repeat it in the page. Link every number and legal statement to its source, and recheck the sources when you edit. The author shown is the founder in `components/siteData.ts`. Put PDFs in `public/white-papers/` and templates in `public/templates/`.
 - **Site metadata:** set in `app/layout.tsx`. Each page also exports its own `metadata`. Keep titles under about 60 characters and descriptions under about 155, with the search term first, so search results show them whole. `app/layout.tsx` also outputs schema.org structured data built from `company.ts` and the founder in `siteData.ts`.
 - **Search engines:** when you add a page, add its path to `app/sitemap.ts`.
 - **Company details and links:** the legal entity, contact email, LinkedIn URL, governing law and the Calendly booking link live in `components/company.ts`. The footer, legal pages and booking buttons read from it. The footer shows LinkedIn only; add other networks there when real pages exist.
