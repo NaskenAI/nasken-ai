@@ -86,6 +86,7 @@ export default function ScribeNoteCheckPage() {
       />
 
       <GuideLayout
+        path="/resources/ai-scribe-note-check"
         card={{
           title: "AI scribe note review sheet",
           text: "Record errors note by note, and the sheet works out the rates. Excel file with made-up examples, no sign-up.",
