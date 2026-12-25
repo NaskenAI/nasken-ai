@@ -110,7 +110,6 @@ export default function CoverageDenialsPage() {
           letter. You can also ask whether AI was used and who made the decision, although the
           insurer may not have to tell you about the AI.
         </p>
-        <p>This page is general information, not legal advice.</p>
       </div>
     </QuestionLayout>
   );
