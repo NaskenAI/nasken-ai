@@ -1,6 +1,10 @@
 import { Download } from "lucide-react";
 import type { ReactNode } from "react";
-import { Container, SmallLabel, SmartLink } from "@/components/ui";
+import PageHeader from "@/components/PageHeader";
+import { company } from "@/components/company";
+import { formatDate, guides, questions } from "@/components/resourcesData";
+import { founder } from "@/components/siteData";
+import { ArrowLink, Container, CtaBand, SmallLabel, SmartLink } from "@/components/ui";
 
 // Building blocks shared by the guides under app/resources/.
 
@@ -39,12 +43,44 @@ export function DownloadButton({ href, label }: { href: string; label: string })
   );
 }
 
-// The first cell of each row is its heading. Wide tables scroll sideways on
-// phones instead of stretching the page.
+const findItem = (path: string) =>
+  [...guides, ...questions].find((r) => r.href === path);
+
+// Tells search engines who wrote the page and when. The details come from the
+// page's entry in resourcesData.ts.
+function ArticleJsonLd({ path }: { path: string }) {
+  const item = findItem(path);
+  if (!item) return null;
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: item.title,
+    description: item.summary,
+    datePublished: item.date,
+    mainEntityOfPage: `https://www.nasken.ai${path}`,
+    author: { "@type": "Person", name: founder.name, url: founder.linkedin },
+    publisher: {
+      "@type": "Organization",
+      name: "Nasken AI",
+      url: "https://www.nasken.ai",
+    },
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
+// The first cell of each row is its heading. Tables with three or more columns
+// scroll sideways on phones instead of stretching the page.
 export function GuideTable({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-ink-100">
-      <table className="w-full min-w-[640px] text-left text-[15px]">
+      <table
+        className={`w-full text-left text-[15px] ${head.length > 2 ? "min-w-[640px]" : ""}`}
+      >
         <thead className="bg-ink-50 text-ink">
           <tr>
             {head.map((h) => (
@@ -76,9 +112,12 @@ export function GuideTable({ head, rows }: { head: string[]; rows: ReactNode[][]
 // The article on the left, and a download card that stays in view on the right
 // (on phones, the card comes first).
 export function GuideLayout({
+  path,
   children,
   card,
 }: {
+  // The page's own path, as listed in resourcesData.ts.
+  path: string;
   children: ReactNode;
   card: {
     title: string;
@@ -92,6 +131,7 @@ export function GuideLayout({
 }) {
   return (
     <section className="py-14 md:py-16">
+      <ArticleJsonLd path={path} />
       <Container className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
         <article className="min-w-0 space-y-12 text-[17px] leading-relaxed text-ink-700 lg:col-span-8">
           {children}
@@ -103,10 +143,86 @@ export function GuideLayout({
           <p className="text-[15px] leading-relaxed text-ink-500">{card.text}</p>
           <DownloadButton href={card.href} label={card.button} />
           <p className="text-sm text-ink-500">
-            Published <time dateTime={card.date}>{card.dateLabel}</time>
+            By{" "}
+            <TextLink href={founder.linkedin}>{founder.name}</TextLink>, {founder.role},
+            IEEE Senior Member. Published{" "}
+            <time dateTime={card.date}>{card.dateLabel}</time>
           </p>
         </aside>
       </Container>
     </section>
+  );
+}
+
+// One plain question, with the short answer under the title. The card on the
+// right says who wrote it and links to related pages.
+export function QuestionLayout({
+  path,
+  title,
+  shortAnswer,
+  related,
+  cta,
+  children,
+}: {
+  // The page's own path, as listed in resourcesData.ts.
+  path: string;
+  title: string;
+  shortAnswer: string;
+  related: { href: string; label: string }[];
+  cta: string;
+  children: ReactNode;
+}) {
+  const date = findItem(path)?.date;
+
+  return (
+    <>
+      <ArticleJsonLd path={path} />
+      <PageHeader eyebrow="Common questions" title={title} description={shortAnswer} />
+
+      <section className="py-14 md:py-16">
+        <Container className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          <article className="min-w-0 space-y-12 text-[17px] leading-relaxed text-ink-700 lg:col-span-8">
+            {children}
+          </article>
+
+          <aside className="space-y-6 rounded-xl border border-ink-100 bg-ink-50 p-7 lg:sticky lg:top-24 lg:col-span-4">
+            <div className="space-y-2">
+              <SmallLabel>Written by</SmallLabel>
+              <p className="text-lg font-bold text-ink">
+                {founder.name}, {founder.role} of Nasken
+              </p>
+              <ul className="list-disc space-y-1 pl-5 text-[15px] leading-relaxed text-ink-500 marker:text-teal-500">
+                {founder.facts.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+              <ArrowLink href={founder.linkedin}>LinkedIn profile</ArrowLink>
+              {date && (
+                <p className="text-sm text-ink-500">
+                  Published <time dateTime={date}>{formatDate(date)}</time>
+                </p>
+              )}
+            </div>
+            <div className="border-t border-ink-100 pt-5">
+              <SmallLabel>Related</SmallLabel>
+              <div className="flex flex-col items-start pt-1">
+                {related.map((r) => (
+                  <ArrowLink key={r.href} href={r.href}>
+                    {r.label}
+                  </ArrowLink>
+                ))}
+              </div>
+            </div>
+          </aside>
+        </Container>
+      </section>
+
+      <CtaBand
+        title={cta}
+        text="Book a 30-minute call, or send us a message. We reply within 1–2 business days."
+        primary={{ href: company.booking, label: "Book a 30-minute call" }}
+        secondary={{ href: "/contact", label: "Send a message" }}
+      />
+    </>
   );
 }
