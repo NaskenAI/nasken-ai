@@ -121,6 +121,7 @@ export default function AiInventoryTemplatePage() {
       />
 
       <GuideLayout
+        path="/resources/ai-inventory-template"
         card={{
           title: "AI inventory spreadsheet",
           text: "Excel file with formulas, lists and made-up examples. No sign-up.",
