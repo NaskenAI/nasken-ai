@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/components/seo";
 import ContactForm from "@/components/ContactForm";
 import { company } from "@/components/company";
 import { faqs } from "@/components/siteData";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     description,
     url: "https://www.nasken.ai/contact",
     siteName: "Nasken AI",
+    images: [shareImage],
     type: "website",
   },
 };

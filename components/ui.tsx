@@ -94,15 +94,24 @@ export function ArrowLink({ href, children }: { href: string; children: ReactNod
   );
 }
 
-export function Eyebrow({ children, onDark = false }: { children: ReactNode; onDark?: boolean }) {
+// `as="h2"` makes the label the section's heading without changing how it looks.
+export function Eyebrow({
+  children,
+  onDark = false,
+  as: Tag = "p",
+}: {
+  children: ReactNode;
+  onDark?: boolean;
+  as?: "p" | "h2";
+}) {
   return (
-    <p
+    <Tag
       className={`text-[13px] font-bold uppercase tracking-[0.08em] ${
         onDark ? "text-teal-200" : "text-teal-600"
       }`}
     >
       {children}
-    </p>
+    </Tag>
   );
 }
 

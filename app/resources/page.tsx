@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/components/seo";
 import { notFound } from "next/navigation";
 import { Play } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
     description,
     url: "https://www.nasken.ai/resources",
     siteName: "Nasken AI",
+    images: [shareImage],
     type: "website",
   },
 };

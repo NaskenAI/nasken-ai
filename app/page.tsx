@@ -144,7 +144,7 @@ export default function HomePage() {
       <section className="bg-ink-50 py-14">
         <Container className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
           <div className="max-w-3xl space-y-2">
-            <Eyebrow>{"Who you'll work with"}</Eyebrow>
+            <Eyebrow as="h2">{"Who you'll work with"}</Eyebrow>
             <p className="text-xl md:text-[22px] font-semibold text-ink leading-relaxed">
               Led by {founder.name}, with 13+ years of software engineering at
               Bosch, Oracle and Meta.

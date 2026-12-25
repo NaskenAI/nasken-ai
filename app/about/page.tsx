@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/components/seo";
 import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
@@ -15,14 +16,15 @@ const description =
   "Nasken Inc. is an AI and data engineering firm based in Boston, Massachusetts, working with healthcare providers, health tech companies and health insurers.";
 
 export const metadata: Metadata = {
-  title: "About — Nasken AI",
+  title: "About Nasken: Healthcare AI Engineering in Boston",
   description,
   alternates: { canonical: "https://www.nasken.ai/about" },
   openGraph: {
-    title: "About — Nasken AI",
+    title: "About Nasken: Healthcare AI Engineering in Boston",
     description,
     url: "https://www.nasken.ai/about",
     siteName: "Nasken AI",
+    images: [shareImage],
     type: "website",
   },
 };

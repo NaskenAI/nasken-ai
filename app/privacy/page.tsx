@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/components/seo";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import LegalDocument from "@/components/LegalDocument";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     description,
     url: "https://www.nasken.ai/privacy",
     siteName: "Nasken AI",
+    images: [shareImage],
     type: "website",
   },
 };
