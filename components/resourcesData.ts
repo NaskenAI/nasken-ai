@@ -45,7 +45,24 @@ export type PodcastEpisode = {
   href: string;
 };
 
+// The order here is the order on the page.
 export const guides: Guide[] = [
+  {
+    title: "CMS-0057-F deadlines by plan type",
+    topic: "Health insurance · Prior authorization",
+    summary:
+      "When the federal prior authorization rule applies to each type of plan, what the four APIs must do, and a free Excel readiness checklist.",
+    date: "2026-12-25",
+    href: "/resources/cms-0057-f-deadlines",
+  },
+  {
+    title: "How to check AI scribe notes for errors",
+    topic: "Healthcare providers · AI quality",
+    summary:
+      "Which errors to look for, how to review a sample of notes and how many to check, with a free Excel review sheet.",
+    date: "2026-12-25",
+    href: "/resources/ai-scribe-note-check",
+  },
   {
     title: "AI inventory template for Massachusetts health insurers",
     topic: "Health insurance · AI governance",
