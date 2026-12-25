@@ -54,7 +54,9 @@ The form collects name, email, company (optional) and message, nothing else. The
 | `/services` | Service lines, engagement models, how we handle data |
 | `/products` | scribecheck, FHIR interoperability toolkit, ThoughtLog |
 | `/work` | Case studies and public comments (each shown once it has entries), open-source code |
-| `/resources` | White papers, blog posts and podcast episodes. Returns 404 and is left out of the menus until `components/resourcesData.ts` has an item |
+| `/resources` | Guides, white papers, blog posts and podcast episodes. Returns 404 and is left out of the menus until `components/resourcesData.ts` has an item |
+| `/resources/ai-inventory-template` | Guide and free Excel template for Massachusetts health insurers. The file is in `public/templates/` |
+| `/boston` | Healthcare AI consulting in Boston and Massachusetts, with the state and federal rules that apply |
 | `/about` | Company, founder, commitment to rural healthcare, working principles |
 | `/contact` | Booking link, email, contact form, FAQ |
 | `/privacy` | Privacy policy |
@@ -103,7 +105,7 @@ public/                 Static assets
 - **Products:** edit `components/productsData.ts`. State each product's real status.
 - **Industries, how we work, engagement models, data handling, founder, FAQ:** edit `components/siteData.ts`.
 - **Case studies and public comments:** add entries to `components/workData.ts`. Each section on `/work` appears once its list has an entry. Publish a case study only with the client's written permission.
-- **Resources:** add white papers, blog posts or podcast episodes to `components/resourcesData.ts`. The first entry switches on `/resources` and its menu item; each section appears once it has entries. Put PDFs in `public/white-papers/`.
+- **Resources:** add guides, white papers, blog posts or podcast episodes to `components/resourcesData.ts`. The first entry switches on `/resources` and its menu item; each section appears once it has entries. A guide also needs its own page under `app/resources/` and a line in `app/sitemap.ts`. Put PDFs in `public/white-papers/` and templates in `public/templates/`.
 - **Site metadata:** set in `app/layout.tsx`. Each page also exports its own `metadata`. Keep titles under about 60 characters and descriptions under about 155, with the search term first, so search results show them whole. `app/layout.tsx` also outputs schema.org structured data built from `company.ts` and the founder in `siteData.ts`.
 - **Search engines:** when you add a page, add its path to `app/sitemap.ts`.
 - **Company details and links:** the legal entity, contact email, LinkedIn URL, governing law and the Calendly booking link live in `components/company.ts`. The footer, legal pages and booking buttons read from it. The footer shows LinkedIn only; add other networks there when real pages exist.
