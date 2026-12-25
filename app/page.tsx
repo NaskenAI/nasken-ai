@@ -1,6 +1,5 @@
 import Hero from "@/components/Hero";
 import { company } from "@/components/company";
-import { products } from "@/components/productsData";
 import { questions } from "@/components/resourcesData";
 import { services } from "@/components/servicesData";
 import { founder, howWeWork, industries } from "@/components/siteData";
@@ -15,45 +14,9 @@ import {
 } from "@/components/ui";
 
 export default function HomePage() {
-  const homeProducts = products.filter((p) => p.showOnHome);
-
   return (
     <>
       <Hero />
-
-      {/* What we've built */}
-      <section id="our-work" className="scroll-mt-24 bg-ink-50 py-16 md:py-20">
-        <Container className="space-y-8">
-          <SectionHeader
-            eyebrow="Our work"
-            title="What we've built so far"
-            intro="scribecheck is open source, so you can read the code. Our FHIR toolkit is in development and open to pilot partners."
-            link={{ href: "/products", label: "All products" }}
-          />
-          <div className="grid md:grid-cols-2 gap-5">
-            {homeProducts.map((p) => {
-              const action = p.actions.find((a) => a.primary) ?? p.actions[0];
-              return (
-                <div
-                  key={p.slug}
-                  className="flex flex-col gap-3 rounded-xl border border-ink-100 bg-white p-7"
-                >
-                  <p className="text-[13px] font-semibold text-ink-500">
-                    {[p.area, ...p.chips.map((c) => c.label)].join(" · ")}
-                  </p>
-                  <h3 className="text-[22px] font-bold text-ink">{p.name}</h3>
-                  <p className="text-base text-ink-700 leading-relaxed">{p.homeDescription}</p>
-                  {action && (
-                    <div className="mt-auto">
-                      <ArrowLink href={action.href}>{action.label}</ArrowLink>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </Container>
-      </section>
 
       {/* How we work */}
       <section id="how-we-work" className="scroll-mt-24 py-16 md:py-20">
@@ -81,7 +44,7 @@ export default function HomePage() {
         <Container className="space-y-10">
           <SectionHeader
             eyebrow="Services"
-            title="Three services, each backed by work you can see"
+            title="Three services for healthcare and health insurance"
             link={{ href: "/services", label: "All service details" }}
           />
           <div className="grid md:grid-cols-3 gap-5">
