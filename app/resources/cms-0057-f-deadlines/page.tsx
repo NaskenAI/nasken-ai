@@ -27,6 +27,8 @@ const factSheetHref =
 const ruleHref = "https://www.cms.gov/files/document/cms-0057-f.pdf";
 const apiSectionHref =
   "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.121";
+const metricsHref =
+  "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-422/subpart-C/section-422.122";
 const stateRulesHref =
   "https://www.mass.gov/news/governor-healey-announces-final-regs-that-eliminate-prior-authorization-requirements-for-routine-and-essential-health-care";
 const stateScopeHref =
@@ -67,7 +69,7 @@ const dates = [
   ],
   [
     "Plans on a federally-facilitated Exchange",
-    "First plan year starting on or after January 1, 2026. The decision times don't apply",
+    "January 1, 2026. The decision times don't apply",
     "First plan year starting on or after January 1, 2027",
   ],
   [
@@ -154,7 +156,8 @@ export default function CmsDeadlinesPage() {
           <p>
             For Medicaid managed care, look up the rating period in your contract with the
             state. A plan whose rating period starts on July 1 has until July 1, 2027 for
-            the APIs.
+            the APIs. The rule also leaves it to the state to ask members for permission to
+            exchange their data between insurers.
           </p>
         </div>
 
@@ -189,11 +192,14 @@ export default function CmsDeadlinesPage() {
               Every denial gives a specific reason, however the request was sent.
             </li>
             <li>
-              Prior authorization metrics go on your public website every year. The first
-              set was due by March 31, 2026.
+              By March 31 each year, you post{" "}
+              <TextLink href={metricsHref}>prior authorization metrics</TextLink> on your
+              public website. They cover the year before: what needs approval, how many
+              requests were approved or denied, and how long decisions took.
             </li>
             <li>
-              You report to CMS each year how much members use the Patient Access API.
+              By the same date, you report to CMS how many members used the Patient Access
+              API.
             </li>
           </ul>
           <p>
