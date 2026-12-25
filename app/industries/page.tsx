@@ -69,6 +69,7 @@ export default function IndustriesPage() {
             <h3 className="text-sm font-bold tracking-[0.06em] text-ink">COMMON PROBLEMS</h3>
             <BulletList items={i.problems} />
           </div>
+          <ArrowLink href={i.page.href}>{i.page.label}</ArrowLink>
           {i.commitments && (
             <div className="space-y-2.5">
               <h3 className="text-sm font-bold tracking-[0.06em] text-ink">OUR COMMITMENT</h3>
