@@ -129,7 +129,6 @@ export default function ClinicPolicyPage() {
           Once a year, and whenever you add a tool, a vendor changes its terms, or something
           goes wrong.
         </p>
-        <p>This page is general information, not legal advice.</p>
       </div>
     </QuestionLayout>
   );
