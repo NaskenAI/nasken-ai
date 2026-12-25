@@ -114,7 +114,6 @@ export default function ChatGptPage() {
           other tool, even without the name. If it happens, tell the privacy officer the same
           day.”
         </p>
-        <p>This page is general information, not legal advice.</p>
       </div>
     </QuestionLayout>
   );
