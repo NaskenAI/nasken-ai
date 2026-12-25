@@ -5,8 +5,7 @@ Source for [nasken.ai](https://nasken.ai), the website of Nasken Inc.
 Nasken AI is an AI and data engineering company for healthcare and health insurance. The site presents:
 
 - **Services:** three published service lines (AI readiness and governance, workflow and document automation, data engineering and integration), usually starting with a fixed-fee, two-week assessment.
-- **Products:** scribecheck (open source), a FHIR interoperability toolkit (in development, open to pilot partners) and ThoughtLog (in development).
-- **Industries, our work and resources:** who we work with, published work, and white papers, blog posts and podcast episodes once there are any.
+- **Industries and resources:** who we work with, guides with free templates, and white papers, blog posts and podcast episodes once there are any.
 
 Built with Next.js 14 (App Router), TypeScript, Tailwind CSS and Lucide icons, and deployed on Vercel.
 
@@ -49,15 +48,13 @@ The form collects name, email, company (optional) and message, nothing else. The
 
 | Route | Content |
 |---|---|
-| `/` | Hero, what we've built, how we work, services, who we work with, common questions, founder, call to action |
+| `/` | Hero, how we work, services, who we work with, common questions, founder, call to action |
 | `/industries` | Healthcare providers, health tech companies, health insurers, and rural hospitals and clinics (with our rural commitments) |
 | `/resources/ai-vendor-questions` | Guide to choosing an AI tool, with a free Excel scorecard |
 | `/resources/ai-pilot-plan` | Guide to planning an AI pilot, with a free Excel planner. The example figures on the page match the ones in the file |
 | `/for/health-insurers`, `/for/clinics-and-hospitals`, `/for/health-tech-companies`, `/for/rural-health` | A page for each type of customer: when to call, three starter projects, common questions. Text is in `components/customersData.ts` |
 | `/assessment` | The two-week assessment: what we look at, what you get, an example finding, who it suits |
 | `/services` | Service lines, engagement models, how we handle data |
-| `/products` | scribecheck, FHIR interoperability toolkit, ThoughtLog |
-| `/work` | Case studies and public comments (each shown once it has entries), open-source code |
 | `/resources` | Guides, white papers, blog posts and podcast episodes. Returns 404 and is left out of the menus until `components/resourcesData.ts` has an item |
 | `/resources/ai-inventory-template` | Guide and free Excel template for Massachusetts health insurers. The file is in `public/templates/` |
 | `/resources/cms-0057-f-deadlines` | Guide to the CMS prior authorization rule by plan type, with a free Excel checklist |
@@ -77,8 +74,6 @@ app/
   page.tsx              Home page
   industries/page.tsx   Industries
   services/page.tsx     Services
-  products/page.tsx     Products
-  work/page.tsx         Our work
   resources/page.tsx    Resources
   about/page.tsx        About
   contact/page.tsx      Contact
@@ -93,8 +88,6 @@ components/
   company.ts            Legal entity, email, LinkedIn, GitHub, booking link, legal-page dates
   siteData.ts           Menu, how we work, industries, engagement models, data handling, founder, principles, FAQ
   servicesData.ts       Services (with published flag)
-  productsData.ts       Products and their status
-  workData.ts           Case studies and public comments
   resourcesData.ts      White papers, blog posts, podcast episodes
   ui.tsx                Shared building blocks: buttons, links, section headers, split sections, call-to-action band
   LegalDocument.tsx     Shared layout for the privacy policy and terms
@@ -109,10 +102,10 @@ public/                 Static assets
 ## Editing content
 
 - **Services:** edit `components/servicesData.ts`. The home page and `/services` read from this file. Edge AI and AI cost optimisation are written but have `published: false`, so they appear nowhere; publish a service only once it has a demo to link to (search for `TODO(demo)`). When you publish one, also update the descriptions in `app/layout.tsx` and `app/services/page.tsx`, which name the published services.
-- **Products:** edit `components/productsData.ts`. State each product's real status.
+- **Tools we've built:** scribecheck and the FHIR toolkit are named only as examples in `components/servicesData.ts` and `components/siteData.ts`. State each one's real status.
 - **Industries, how we work, engagement models, data handling, founder, FAQ:** edit `components/siteData.ts`.
-- **Case studies and public comments:** add entries to `components/workData.ts`. Each section on `/work` appears once its list has an entry. Publish a case study only with the client's written permission.
-- **Resources:** add guides, questions, white papers, blog posts or podcast episodes to `components/resourcesData.ts`. The first entry switches on `/resources` and its menu item; each section appears once it has entries. A guide also needs its own page under `app/resources/`, built from the pieces in `components/guide.tsx`; the sitemap picks it up from the list. A question page works the same way, using `QuestionLayout`. Both layouts add the disclaimer, so don't repeat it in the page. Link every number and legal statement to its source, and recheck the sources when you edit. The author shown is the founder in `components/siteData.ts`. Put PDFs in `public/white-papers/` and templates in `public/templates/`.
+- **Case studies:** there is no page for these now. `/work` and `/products` redirect to the home page. Publish a case study only with the client's written permission.
+- **Resources:** add guides, questions, white papers, blog posts or podcast episodes to `components/resourcesData.ts`. The first entry switches on `/resources` and its menu item; each section appears once it has entries. A guide also needs its own page under `app/resources/`, built from the pieces in `components/guide.tsx`; the sitemap picks it up from the list. A question page works the same way, using `QuestionLayout`. Both layouts add the disclaimer, so don't repeat it in the page. Link every number and legal statement to its source, and recheck the sources when you edit. The pages show no author or date. Put PDFs in `public/white-papers/` and templates in `public/templates/`.
 - **Site metadata:** set in `app/layout.tsx`. Each page also exports its own `metadata`. Keep titles under about 60 characters and descriptions under about 155, with the search term first, so search results show them whole. `app/layout.tsx` also outputs schema.org structured data built from `company.ts` and the founder in `siteData.ts`.
 - **Search engines:** when you add a page, add its path to `app/sitemap.ts`.
 - **Company details and links:** the legal entity, contact email, LinkedIn URL, governing law and the Calendly booking link live in `components/company.ts`. The footer, legal pages and booking buttons read from it. The footer shows LinkedIn only; add other networks there when real pages exist.
