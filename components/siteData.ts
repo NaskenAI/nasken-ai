@@ -4,6 +4,7 @@
 // Rules: describe what we do and how. No clients, results, metrics,
 // certifications or partner status that are not documented.
 
+import { company } from "@/components/company";
 import { hasResources } from "@/components/resourcesData";
 
 export type NavItem = { href: string; label: string };
@@ -92,16 +93,38 @@ export const ruralHealth: {
   title: string;
   intro: string;
   work: { title: string; items: RuralWork[] };
+  audience: { title: string; items: string[] };
+  help: {
+    title: string;
+    items: { title: string; text: string; link: { label: string; href: string } }[];
+  };
+  programFit: {
+    title: string;
+    intro: string;
+    head: [string, string, string];
+    rows: { work: string; use: string; states: string }[];
+    note: string;
+    source: { label: string; href: string };
+  };
   commitmentTitle: string;
   // Titles come from resourcesData.ts; a guide that isn't there is left out.
   guides: { title: string; hrefs: string[] };
-  statePrograms: { title: string; text: string };
+  // Program facts come from the linked sources. Recheck them, and update the
+  // date in `checked`, when you edit.
+  glance: {
+    title: string;
+    points: string[];
+    text: string;
+    sources: { label: string; href: string }[];
+    checked: string;
+  };
+  questions: { title: string; items: { q: string; a: string }[] };
   cta: { title: string; text: string };
 } = {
   meta: {
     title: "Rural health — Nasken AI",
     description:
-      "What Nasken is building for rural hospitals and clinics: remote patient monitoring, AI scribe note checks and interoperability, plus our commitments and free guides.",
+      "What Nasken is building for rural hospitals and clinics, how we help small teams, and how our work fits the CMS Rural Health Transformation Program.",
   },
   eyebrow: "Rural health",
   title: "Technology that works for rural hospitals and clinics",
@@ -113,12 +136,12 @@ export const ruralHealth: {
       {
         title: "Remote patient monitoring",
         statuses: ["In development"],
-        text: "Software that lets care teams follow patients' home readings, such as blood pressure and glucose, between visits, so they can see who may need a check-in. Not yet in use with patients.",
+        text: "Software that lets care teams follow patients' home readings, such as blood pressure and glucose, between visits, so they can see who may need a check-in.",
       },
       {
         title: "scribecheck",
         statuses: ["Open source", "Pre-alpha"],
-        text: "Checks AI-written clinical notes against the consultation transcript and flags omissions, changed facts and unsupported statements. Free to use. Tested on development data so far.",
+        text: "Checks AI-written clinical notes against the consultation transcript and flags omissions, changed facts and unsupported statements. Free to use.",
         links: [
           { label: "View on GitHub", href: "https://github.com/NaskenAI/scribecheck" },
           {
@@ -130,10 +153,76 @@ export const ruralHealth: {
       {
         title: "Interoperability",
         statuses: ["In development"],
-        text: "Tools we're building to convert legacy clinical data, such as spreadsheets and CSV exports, into FHIR, so records can move between hospitals, clinics and partners. Not yet public.",
+        text: "Tools we're building to convert legacy clinical data, such as spreadsheets and CSV exports, into FHIR, so records can move between hospitals, clinics and partners.",
         links: [{ label: "Discuss a pilot", href: "/contact" }],
       },
     ],
+  },
+  audience: {
+    title: "Who we work with",
+    items: [
+      "Critical access hospitals",
+      "Rural hospitals",
+      "Rural health clinics",
+      "Community health centers serving rural areas",
+      "State agencies and lead contractors running rural health programs",
+    ],
+  },
+  help: {
+    title: "How we can help",
+    items: [
+      {
+        title: "Get patient data moving",
+        text: "Connect systems and convert legacy spreadsheet and CSV data to FHIR, so records move between hospitals, clinics and partners. Every conversion comes with a data-quality report.",
+        link: { label: "Data engineering and integration", href: "/services#data-engineering" },
+      },
+      {
+        title: "Cut documentation and re-keying",
+        text: "Take re-keying and manual checking out of clinical paperwork, and check AI scribe notes against the consultation transcript before they're signed. A person reviews anything consequential.",
+        link: { label: "Workflow and document automation", href: "/services#document-automation" },
+      },
+      {
+        title: "Adopt AI safely",
+        text: "List the AI tools in use and the data they touch, rate each one for risk and value, and write a policy your staff can follow.",
+        link: { label: "AI readiness and governance", href: "/services#ai-governance" },
+      },
+      {
+        title: "Plan funded technology projects",
+        text: "Our two-week assessment, at a fixed fee, gives you a ranked findings report and a roadmap for scoping grant-funded technology work, with success measures agreed before anything is built.",
+        link: { label: "Book a 30-minute call", href: company.booking },
+      },
+    ],
+  },
+  programFit: {
+    title: "How our work fits the program",
+    intro:
+      "The Rural Health Transformation Program lets states fund technology for rural care. Here is where our work relates to the uses of funds set in law.",
+    head: ["Our work", "Related use of program funds", "What states are funding"],
+    rows: [
+      {
+        work: "Remote patient monitoring",
+        use: "Consumer-facing technology for preventing and managing chronic disease",
+        states:
+          "Many states' first-year plans include remote patient monitoring for chronic disease, including Massachusetts.",
+      },
+      {
+        work: "scribecheck",
+        use: "Training and technical assistance to adopt technology-enabled care, including AI",
+        states:
+          "Several states are funding AI scribe and documentation tools for rural providers, such as Vermont, Oregon and Wisconsin.",
+      },
+      {
+        work: "Interoperability",
+        use: "Technical assistance, software and hardware for major information technology upgrades",
+        states:
+          "Most states' technology plans include health information exchange or data sharing. Massachusetts' plan includes an initiative on technology interoperability and connectivity.",
+      },
+    ],
+    note: "Each state decides which uses it funds and how it buys. This table shows where our work relates to the program. It does not mean a project is approved or funded.",
+    source: {
+      label: "CMS summary of states' technology activities, September 2026",
+      href: "https://www.medicaid.gov/resources-for-states/rural-health/rhtp-resources/RHTP_Focus_Areas_06_Technology.pdf",
+    },
   },
   commitmentTitle: "Our commitment",
   guides: {
@@ -145,9 +234,56 @@ export const ruralHealth: {
       "/resources/ai-scribe-patient-consent-massachusetts",
     ],
   },
-  statePrograms: {
-    title: "State rural health programs",
-    text: "States now have federally funded Rural Health Transformation Program plans. Massachusetts' plan includes improving rural providers' technology, interoperability and connectivity. We're pursuing work under these plans, starting in Massachusetts, and we're open to working as a subcontractor on larger teams.",
+  glance: {
+    title: "The Rural Health Transformation Program at a glance",
+    points: [
+      "$50 billion from CMS over five federal fiscal years, 2026 to 2030: $10 billion a year.",
+      "Only states apply to CMS. Rural hospitals, clinics and vendors take part through their state's program, for example through its grant rounds, subawards and contracts.",
+      "Each state funds at least three of ten uses set in law. Three are about technology: patient-facing tools for chronic disease, help adopting technology-enabled care such as remote monitoring and AI, and IT software, hardware and cybersecurity.",
+      "CMS announced second-year awards to all 50 states in November 2026.",
+      "Massachusetts' plan has seven initiatives. One, Enhancing Technology Interoperability and Connectivity, upgrades rural providers' technology.",
+    ],
+    text: "We're pursuing work under these plans, starting in Massachusetts, and we're open to working as a subcontractor on larger teams.",
+    sources: [
+      {
+        label: "CMS: Rural Health Transformation Program",
+        href: "https://www.medicaid.gov/resources-for-states/rural-health",
+      },
+      {
+        label: "Massachusetts rural health transformation",
+        href: "https://www.mass.gov/info-details/rural-health-transformation-in-massachusetts",
+      },
+    ],
+    checked: "Checked December 28, 2026.",
+  },
+  questions: {
+    title: "Questions rural teams ask",
+    items: [
+      {
+        q: "Can our hospital apply to the program directly?",
+        a: "No. Only states apply to CMS. Hospitals and clinics take part through their state's program, for example by applying to its grant rounds or responding to its requests for proposals. Watch your state health or Medicaid agency's rural health transformation page.",
+      },
+      {
+        q: "Which technology can the program pay for?",
+        a: "That depends on your state's plan. The uses set in law include patient-facing tools for chronic disease, help adopting technology-enabled care such as remote monitoring and AI, and IT software, hardware and cybersecurity.",
+      },
+      {
+        q: "Do you only work in Massachusetts?",
+        a: "Massachusetts is where we're starting. If you're in another state, get in touch.",
+      },
+      {
+        q: "Can you join a larger team?",
+        a: "Yes. We're open to working as a subcontractor on teams bidding for or delivering state rural health work.",
+      },
+      {
+        q: "What does it cost?",
+        a: "We scope and price work for small rural teams and budgets. The two-week assessment is a fixed fee agreed before work starts.",
+      },
+      {
+        q: "Who does the work, and where is patient data kept?",
+        a: "For grant-funded work, we can staff the project in the US and keep patient data in the US. We work inside your own cloud account, and sign a business associate agreement when patient data is involved.",
+      },
+    ],
   },
   cta: {
     title: "Work with us on rural health",
