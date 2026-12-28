@@ -32,6 +32,27 @@ export const metadata: Metadata = {
   },
 };
 
+function Sources({
+  items,
+  checked,
+}: {
+  items: { label: string; href: string }[];
+  checked: string;
+}) {
+  return (
+    <p className="text-sm text-ink-500 leading-relaxed">
+      Sources:{" "}
+      {items.map((s, i) => (
+        <Fragment key={s.href}>
+          {i > 0 && "; "}
+          <TextLink href={s.href}>{s.label}</TextLink>
+        </Fragment>
+      ))}
+      . {checked}
+    </p>
+  );
+}
+
 export default function RuralHealthPage() {
   const resources = [...guides, ...questions];
   const ruralGuides = ruralHealth.guides.hrefs.flatMap(
@@ -46,10 +67,11 @@ export default function RuralHealthPage() {
         eyebrow={ruralHealth.eyebrow}
         title={ruralHealth.title}
         description={ruralHealth.intro}
+        links={ruralHealth.jumpLinks}
       />
 
       {/* What we're working on */}
-      <section className="py-16 md:py-20">
+      <section id="work" className="scroll-mt-24 py-16 md:py-20">
         <Container className="space-y-10">
           <SectionHeader title={ruralHealth.work.title} />
           <div className="grid md:grid-cols-3 gap-5">
@@ -98,7 +120,7 @@ export default function RuralHealthPage() {
       </section>
 
       {/* How we can help */}
-      <section className="py-16 md:py-20">
+      <section id="help" className="scroll-mt-24 py-16 md:py-20">
         <Container className="space-y-10">
           <SectionHeader title={ruralHealth.help.title} />
           <div className="grid md:grid-cols-2 gap-5">
@@ -186,28 +208,77 @@ export default function RuralHealthPage() {
       )}
 
       {/* The program at a glance */}
-      <section className="py-16 md:py-20">
+      <section id="program" className="scroll-mt-24 py-16 md:py-20">
         <Container className="space-y-6">
           <SectionHeader title={ruralHealth.glance.title} />
           <div className="max-w-3xl space-y-5">
-            <BulletList items={ruralHealth.glance.points} />
+            {ruralHealth.glance.groups.map((g) => (
+              <div key={g.title} className="space-y-2.5">
+                <h3 className="text-[19px] font-bold text-ink">{g.title}</h3>
+                <BulletList items={g.points} />
+              </div>
+            ))}
             <p className="text-base text-ink-700 leading-relaxed">{ruralHealth.glance.text}</p>
-            <p className="text-sm text-ink-500 leading-relaxed">
-              Sources:{" "}
-              {ruralHealth.glance.sources.map((s, i) => (
-                <Fragment key={s.href}>
-                  {i > 0 && "; "}
-                  <TextLink href={s.href}>{s.label}</TextLink>
-                </Fragment>
-              ))}
-              . {ruralHealth.glance.checked}
-            </p>
+            <div>
+              <h3 className="text-[19px] font-bold text-ink">{ruralHealth.glance.statePlans.title}</h3>
+              <ul>
+                {ruralHealth.glance.statePlans.links.map((l) => (
+                  <li key={l.href}>
+                    <ArrowLink href={l.href}>{l.label}</ArrowLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Sources items={ruralHealth.glance.sources} checked={ruralHealth.glance.checked} />
+          </div>
+        </Container>
+      </section>
+
+      {/* Other federal funding */}
+      <section id="funding" className="scroll-mt-24 bg-ink-50 py-16 md:py-20">
+        <Container className="space-y-8">
+          <SectionHeader title={ruralHealth.funding.title} intro={ruralHealth.funding.intro} />
+          <div className="grid md:grid-cols-2 gap-5">
+            {ruralHealth.funding.items.map((f) => (
+              <div
+                key={f.title}
+                className="flex flex-col gap-3 rounded-xl border border-ink-100 bg-white p-7"
+              >
+                <h3 className="text-[21px] font-bold text-ink">{f.title}</h3>
+                <p className="text-base text-ink-700 leading-relaxed">{f.text}</p>
+                <div className="mt-auto">
+                  <ArrowLink href={f.link.href}>{f.link.label}</ArrowLink>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="space-y-2">
+            <p className="text-base text-ink-700 leading-relaxed">{ruralHealth.funding.text}</p>
+            <p className="text-sm text-ink-500">{ruralHealth.funding.checked}</p>
+          </div>
+        </Container>
+      </section>
+
+      {/* Medicare rules for remote patient monitoring */}
+      <section className="py-16 md:py-20">
+        <Container className="space-y-6">
+          <SectionHeader
+            title={ruralHealth.monitoringRules.title}
+            intro={ruralHealth.monitoringRules.intro}
+          />
+          <div className="max-w-3xl space-y-5">
+            <BulletList items={ruralHealth.monitoringRules.points} />
+            <p className="text-sm text-ink-500 leading-relaxed">{ruralHealth.monitoringRules.note}</p>
+            <Sources
+              items={ruralHealth.monitoringRules.sources}
+              checked={ruralHealth.monitoringRules.checked}
+            />
           </div>
         </Container>
       </section>
 
       {/* Questions */}
-      <section className="bg-ink-50 py-16 md:py-20">
+      <section id="questions" className="scroll-mt-24 bg-ink-50 py-16 md:py-20">
         <Container className="space-y-8">
           <SectionHeader title={ruralHealth.questions.title} />
           <dl className="grid md:grid-cols-2 gap-x-12 gap-y-7">

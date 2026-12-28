@@ -92,6 +92,8 @@ export const ruralHealth: {
   eyebrow: string;
   title: string;
   intro: string;
+  // Links in the header to sections of the page.
+  jumpLinks: { label: string; href: string }[];
   work: { title: string; items: RuralWork[] };
   audience: { title: string; items: string[] };
   help: {
@@ -113,8 +115,24 @@ export const ruralHealth: {
   // date in `checked`, when you edit.
   glance: {
     title: string;
-    points: string[];
+    groups: { title: string; points: string[] }[];
     text: string;
+    statePlans: { title: string; links: { label: string; href: string }[] };
+    sources: { label: string; href: string }[];
+    checked: string;
+  };
+  funding: {
+    title: string;
+    intro: string;
+    items: { title: string; text: string; link: { label: string; href: string } }[];
+    text: string;
+    checked: string;
+  };
+  monitoringRules: {
+    title: string;
+    intro: string;
+    points: string[];
+    note: string;
     sources: { label: string; href: string }[];
     checked: string;
   };
@@ -130,6 +148,13 @@ export const ruralHealth: {
   title: "Technology that works for rural hospitals and clinics",
   intro:
     "Rural hospitals and clinics need the same AI and data work as large health systems, usually with much smaller teams and budgets. Here is what we're building for them and how we work with them.",
+  jumpLinks: [
+    { label: "What we're building", href: "#work" },
+    { label: "How we help", href: "#help" },
+    { label: "The program", href: "#program" },
+    { label: "Other funding", href: "#funding" },
+    { label: "Questions", href: "#questions" },
+  ],
   work: {
     title: "What we're working on",
     items: [
@@ -236,18 +261,103 @@ export const ruralHealth: {
   },
   glance: {
     title: "The Rural Health Transformation Program at a glance",
-    points: [
-      "$50 billion from CMS over five federal fiscal years, 2026 to 2030: $10 billion a year.",
-      "Only states apply to CMS. Rural hospitals, clinics and vendors take part through their state's program, for example through its grant rounds, subawards and contracts.",
-      "Each state funds at least three of ten uses set in law. Three are about technology: patient-facing tools for chronic disease, help adopting technology-enabled care such as remote monitoring and AI, and IT software, hardware and cybersecurity.",
-      "CMS announced second-year awards to all 50 states in November 2026.",
-      "Each state runs its own program, with its own initiatives, grant rounds and procurements.",
+    groups: [
+      {
+        title: "How it works",
+        points: [
+          "$50 billion from CMS over five federal fiscal years, 2026 to 2030: $10 billion a year.",
+          "Every state gets at least $100 million a year. CMS shares out the rest based on factors including each state's plan and policy actions.",
+          "Only states apply to CMS. Rural hospitals, clinics and vendors take part through their state's program, for example through its grant rounds, subawards and contracts.",
+          "Each state runs its own program, with its own initiatives, grant rounds and procurements.",
+          "CMS announced second-year awards to all 50 states in November 2026.",
+        ],
+      },
+      {
+        title: "Rules that shape technology projects",
+        points: [
+          "Each state funds at least three of ten uses set in law. Three are about technology: patient-facing tools for chronic disease, help adopting technology-enabled care such as remote monitoring and AI, and IT software, hardware and cybersecurity.",
+          "Each year's award must be spent by the end of the next federal fiscal year. First-year funds must be spent by September 30, 2027.",
+          "Replacing an existing certified EHR is capped at 5% of a state's award. Upgrades, new modules, interfaces and training on an existing system aren't held to that cap.",
+        ],
+      },
     ],
     text: "Whichever state you're in, get in touch to discuss technology work under its plan. We can lead the work or join a larger team as a subcontractor.",
+    statePlans: {
+      title: "Find your state's plan",
+      links: [
+        {
+          label: "CMS: summaries of all 50 state plans (PDF)",
+          href: "https://www.cms.gov/files/document/rht-program-state-provided-abstracts.pdf",
+        },
+        {
+          label: "Rural Health Information Hub: state programs and applications",
+          href: "https://www.ruralhealthinfo.org/resources/lists/rht-applications",
+        },
+      ],
+    },
     sources: [
       {
         label: "CMS: Rural Health Transformation Program",
         href: "https://www.medicaid.gov/resources-for-states/rural-health",
+      },
+      {
+        label: "CMS: Year 2 awards",
+        href: "https://www.cms.gov/newsroom/fact-sheets/rural-health-transformation-program-year-2-awards",
+      },
+      {
+        label: "CMS: post-award FAQ, September 2026 (PDF)",
+        href: "https://www.medicaid.gov/resources-for-states/rural-health/rhtp-resources/RHTP-Post-Award-FAQ-09-2026.pdf",
+      },
+      {
+        label: "HIMSS: Rural Health Transformation Program FAQ",
+        href: "https://www.himss.org/resources/faq-cms-rural-health-transformation-program/",
+      },
+    ],
+    checked: "Checked December 28, 2026.",
+  },
+  funding: {
+    title: "Other federal funding for rural health technology",
+    intro:
+      "The Rural Health Transformation Program isn't the only source. Two long-running federal programs also pay for rural health technology.",
+    items: [
+      {
+        title: "FCC Rural Health Care Program: Healthcare Connect Fund",
+        text: "A flat 65% discount on eligible broadband and telecommunications services for eligible rural health care providers, applying alone or as a consortium. The filing window for July 2027 to June 2028 runs from December 1, 2026 to April 1, 2027.",
+        link: {
+          label: "USAC: Rural Health Care Program",
+          href: "https://www.usac.org/rural-health-care/",
+        },
+      },
+      {
+        title: "USDA Distance Learning and Telemedicine Grants",
+        text: "Grants for telemedicine equipment, hardware, network components and software in rural communities of 20,000 or fewer residents. About $27 million was available in the 2026 round, which closed June 30, 2026. Check USDA for the next round.",
+        link: {
+          label: "USDA: Distance Learning and Telemedicine Grants",
+          href: "https://www.rd.usda.gov/programs-services/telecommunications-programs/distance-learning-telemedicine-grants",
+        },
+      },
+    ],
+    text: "If you're applying, we can help scope the technology side of the project.",
+    checked: "Checked December 28, 2026.",
+  },
+  monitoringRules: {
+    title: "Remote patient monitoring: Medicare rules for rural clinics",
+    intro:
+      "If you're planning remote monitoring, these Medicare rules shape how the program runs.",
+    points: [
+      "Rural health clinics and federally qualified health centers can bill Medicare separately for remote patient monitoring, with the patient's consent and an established patient relationship.",
+      "From January 1, 2027, remote monitoring has to begin with a separately billable initiating visit, in which the clinician discusses monitoring with the patient.",
+      "A rule requiring monitoring to be done by clinical staff the practice employs has been delayed until January 1, 2029. Until then, practices can keep working with outside monitoring vendors.",
+    ],
+    note: "This is a summary, not billing advice. Check current rules with your Medicare administrative contractor before you bill.",
+    sources: [
+      {
+        label: "HHS: Billing Medicare as a safety net provider",
+        href: "https://telehealth.hhs.gov/providers/billing-and-reimbursement/billing-medicare-as-a-safety-net-provider",
+      },
+      {
+        label: "CMS: 2027 Physician Fee Schedule final rule",
+        href: "https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule",
       },
     ],
     checked: "Checked December 28, 2026.",
@@ -262,6 +372,18 @@ export const ruralHealth: {
       {
         q: "Which technology can the program pay for?",
         a: "That depends on your state's plan. The uses set in law include patient-facing tools for chronic disease, help adopting technology-enabled care such as remote monitoring and AI, and IT software, hardware and cybersecurity.",
+      },
+      {
+        q: "Can program funds pay for a new EHR?",
+        a: "Replacing an existing certified EHR is capped at 5% of a state's award. Upgrades, new modules, interfaces and training on an existing system aren't held to that cap. Your state decides what it funds.",
+      },
+      {
+        q: "How long do states have to spend the money?",
+        a: "Each year's award must be spent by the end of the next federal fiscal year. For first-year funds, that's September 30, 2027, so funded projects often run on tight timelines.",
+      },
+      {
+        q: "Can a company from another state work on our project?",
+        a: "Yes. The federal program doesn't limit funded work to companies based in your state. Your state's own procurement rules still apply.",
       },
       {
         q: "Which states do you work in?",
