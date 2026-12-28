@@ -23,7 +23,8 @@ export default function Hero() {
           <p className="max-w-xl text-lg md:text-[19px] text-ink-200 leading-relaxed">
             We help providers, health tech companies and health insurers
             assess, build and govern AI: FHIR data engineering, clinical and
-            claims document automation, and AI governance. Based in Boston.
+            claims document automation, and AI governance. Based in Boston. We
+            work with clients anywhere in the US.
           </p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href={company.booking} variant="accent">

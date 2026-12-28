@@ -73,7 +73,7 @@ export default function BostonPage() {
       <PageHeader
         eyebrow="Boston, Massachusetts"
         title="Healthcare AI consulting in Boston and across Massachusetts"
-        description="Nasken is a Boston-based AI and data engineering firm that works only in healthcare. We help Massachusetts providers, health tech companies and health insurers choose, build and govern AI."
+        description="Nasken is a Boston-based AI and data engineering firm that works only in healthcare. We help Massachusetts providers, health tech companies and health insurers choose, build and govern AI. We also work with clients anywhere in the US."
       />
 
       {/* Rules */}

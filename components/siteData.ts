@@ -73,8 +73,8 @@ export const ruralCommitments = [
   },
   {
     title: "State rural health programs",
-    short: "Work under state Rural Health Transformation Program plans, starting in Massachusetts",
-    text: "We're pursuing work under state Rural Health Transformation Program plans, starting in Massachusetts, where the plan funds better technology and connectivity for rural providers.",
+    short: "Open to work under any state's Rural Health Transformation Program plan",
+    text: "We're open to work under any state's Rural Health Transformation Program plan, whether we lead the work or join a larger team.",
   },
 ];
 
@@ -203,7 +203,7 @@ export const ruralHealth: {
         work: "Remote patient monitoring",
         use: "Consumer-facing technology for preventing and managing chronic disease",
         states:
-          "Many states' first-year plans include remote patient monitoring for chronic disease, including Massachusetts.",
+          "Many states' first-year plans include remote patient monitoring for chronic disease.",
       },
       {
         work: "scribecheck",
@@ -215,7 +215,7 @@ export const ruralHealth: {
         work: "Interoperability",
         use: "Technical assistance, software and hardware for major information technology upgrades",
         states:
-          "Most states' technology plans include health information exchange or data sharing. Massachusetts' plan includes an initiative on technology interoperability and connectivity.",
+          "Most states' technology plans include health information exchange or data sharing.",
       },
     ],
     note: "Each state decides which uses it funds and how it buys. This table shows where our work relates to the program. It does not mean a project is approved or funded.",
@@ -231,7 +231,7 @@ export const ruralHealth: {
       "/resources/ai-scribe-note-check",
       "/resources/clinic-ai-policy",
       "/resources/chatgpt-patient-information",
-      "/resources/ai-scribe-patient-consent-massachusetts",
+      "/resources/choose-healthcare-ai-consultant",
     ],
   },
   glance: {
@@ -241,17 +241,13 @@ export const ruralHealth: {
       "Only states apply to CMS. Rural hospitals, clinics and vendors take part through their state's program, for example through its grant rounds, subawards and contracts.",
       "Each state funds at least three of ten uses set in law. Three are about technology: patient-facing tools for chronic disease, help adopting technology-enabled care such as remote monitoring and AI, and IT software, hardware and cybersecurity.",
       "CMS announced second-year awards to all 50 states in November 2026.",
-      "Massachusetts' plan has seven initiatives. One, Enhancing Technology Interoperability and Connectivity, upgrades rural providers' technology.",
+      "Each state runs its own program, with its own initiatives, grant rounds and procurements.",
     ],
-    text: "We're pursuing work under these plans, starting in Massachusetts, and we're open to working as a subcontractor on larger teams.",
+    text: "Whichever state you're in, get in touch to discuss technology work under its plan. We can lead the work or join a larger team as a subcontractor.",
     sources: [
       {
         label: "CMS: Rural Health Transformation Program",
         href: "https://www.medicaid.gov/resources-for-states/rural-health",
-      },
-      {
-        label: "Massachusetts rural health transformation",
-        href: "https://www.mass.gov/info-details/rural-health-transformation-in-massachusetts",
       },
     ],
     checked: "Checked December 28, 2026.",
@@ -268,8 +264,8 @@ export const ruralHealth: {
         a: "That depends on your state's plan. The uses set in law include patient-facing tools for chronic disease, help adopting technology-enabled care such as remote monitoring and AI, and IT software, hardware and cybersecurity.",
       },
       {
-        q: "Do you only work in Massachusetts?",
-        a: "Massachusetts is where we're starting. If you're in another state, get in touch.",
+        q: "Which states do you work in?",
+        a: "Any US state. We can work with rural hospitals, clinics, state agencies and lead contractors wherever they are.",
       },
       {
         q: "Can you join a larger team?",
