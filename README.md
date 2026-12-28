@@ -52,7 +52,7 @@ The form collects name, email, company (optional) and message, nothing else. The
 | `/industries` | Healthcare providers, health tech companies, health insurers, and rural hospitals and clinics (with our rural commitments) |
 | `/resources/ai-vendor-questions` | Guide to choosing an AI tool, with a free Excel scorecard |
 | `/resources/ai-pilot-plan` | Guide to planning an AI pilot, with a free Excel planner. The example figures on the page match the ones in the file |
-| `/for/health-insurers`, `/for/clinics-and-hospitals`, `/for/health-tech-companies`, `/for/rural-health` | A page for each type of customer: when to call, three starter projects, common questions. Text is in `components/customersData.ts` |
+| `/for/health-insurers`, `/for/clinics-and-hospitals`, `/for/health-tech-companies` | A page for each type of customer: when to call, three starter projects, common questions. Text is in `components/customersData.ts` |
 | `/assessment` | The two-week assessment: what we look at, what you get, an example finding, who it suits |
 | `/services` | Service lines, engagement models, how we handle data |
 | `/rural-health` | What we're building for rural hospitals and clinics and its status, our commitments, free guides, state rural health programs |

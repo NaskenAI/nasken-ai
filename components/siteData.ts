@@ -72,7 +72,8 @@ export type Industry = {
   help: { label: string; href: string }[];
   relatedWork: string;
   firstStep: string;
-  // The page written for this type of customer; see customersData.ts.
+  // The page written for this type of customer: see customersData.ts, or
+  // ruralHealth above for rural.
   page: { href: string; label: string };
   // false keeps the industry off the home page's "Who we work with" cards.
   onHome?: boolean;
@@ -532,7 +533,7 @@ export const industries: Industry[] = [
     ],
     relatedWork: "scribecheck, open source and free to use",
     firstStep: "The two-week assessment",
-    page: { href: "/for/rural-health", label: "Help for rural hospitals and clinics" },
+    page: { href: "/rural-health", label: "Help for rural hospitals and clinics" },
     onHome: false,
     commitments: ruralCommitments.map((c) => c.short),
   },

@@ -120,8 +120,8 @@ export const customers: Customer[] = [
         a: "No. We help you prepare and keep good records. Your legal and compliance teams decide whether you meet the rules.",
       },
       {
-        q: "Do you only work in Massachusetts?",
-        a: "No. We are based in Boston and know the Massachusetts rules best, but we can work with health plans in other states too.",
+        q: "Which states do you work in?",
+        a: "Any US state. We're based in Boston and can work with health plans anywhere in the US.",
       },
     ],
     reading: [
@@ -270,71 +270,5 @@ export const customers: Customer[] = [
       tools.scribe,
       { ...tools.vendor, text: "See the 21 questions your buyers may ask you." },
     ],
-  },
-  {
-    slug: "rural-health",
-    metaTitle: "AI and Data Help for Rural Hospitals — Nasken AI",
-    metaDescription:
-      "AI and data help scoped for small rural hospitals and clinics: choosing one useful project, sharing data with partners, and cutting paperwork.",
-    name: "rural hospitals and clinics",
-    title: "AI and data help for rural hospitals and clinics",
-    intro:
-      "Small teams run the same systems as large hospitals. We help you pick one problem worth solving, and price the work to fit your size.",
-    signs: [
-      "One or two people look after all of your IT.",
-      "Patient records don't reach the partner hospital or clinic in time.",
-      "Clinicians and front-desk staff lose hours to paperwork.",
-      "You have funding with a deadline, and need a project you can finish and report on.",
-    ],
-    projects: [
-      {
-        title: "Pick one project worth doing",
-        text: "We look at your systems, data and staff time, and rank a short list of projects by what they would save and what they would take.",
-        youGet: [
-          "A ranked list in plain words",
-          "What each project needs from your team",
-          "Measures you can report to a funder",
-        ],
-        link: { href: "/assessment", label: "About the assessment" },
-      },
-      {
-        title: "Share records with a partner",
-        text: "We connect your system with a partner hospital, clinic or lab, or move data from a system you are leaving.",
-        youGet: [
-          "Records that arrive without re-typing",
-          "A report on data that is missing or wrong",
-          "Notes simple enough for a small IT team",
-        ],
-      },
-      {
-        title: "Cut one kind of paperwork",
-        text: "We take one form, fax or document type and let AI fill in the details, with a member of staff checking its work.",
-        youGet: [
-          "A small working pilot",
-          "Time saved, measured with your staff",
-          "Simple rules for using it safely",
-        ],
-      },
-    ],
-    faqs: [
-      {
-        q: "What does it cost?",
-        a: "We scope and price the work for small teams, and agree the price before we start. Tell us your budget and we will say honestly what it can cover.",
-      },
-      {
-        q: "Can state rural health funding pay for it?",
-        a: "It may, depending on your state's plan and the terms of the money. We can work under state Rural Health Transformation Program plans. Check with your state program first.",
-      },
-      {
-        q: "What can we use for free?",
-        a: "All of our guides and templates. You don't have to talk to us to use them.",
-      },
-    ],
-    reading: [
-      { href: "/about#rural-healthcare", label: "Our commitment to rural healthcare" },
-      { href: "/resources/clinic-ai-policy", label: "What should a clinic's AI policy say?" },
-      { href: "/resources/ai-scribe-note-check", label: "How to check AI scribe notes for errors" },
-    ],
-    tools: [tools.policy, tools.vendor, tools.pilot, tools.scribe],
   },
 ];
