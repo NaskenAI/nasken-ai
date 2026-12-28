@@ -13,7 +13,7 @@ import {
 } from "@/components/ui";
 
 const description =
-  "Nasken Inc. is an AI and data engineering firm based in Boston, Massachusetts, working with healthcare providers, health tech companies and health insurers.";
+  "Nasken Inc. is an AI and data engineering firm based in Boston, Massachusetts, working with healthcare providers, health tech companies and health insurers anywhere in the US.";
 
 export const metadata: Metadata = {
   title: "About Nasken: Healthcare AI Engineering in Boston",
@@ -35,7 +35,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About"
         title="About Nasken"
-        description="Nasken Inc. is an AI and data engineering firm based in Boston, Massachusetts. We work with healthcare providers, health tech companies and health insurers."
+        description="Nasken Inc. is an AI and data engineering firm based in Boston, Massachusetts. We work with healthcare providers, health tech companies and health insurers anywhere in the US."
       />
 
       {/* Founder */}
