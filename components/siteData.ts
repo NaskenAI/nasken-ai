@@ -12,6 +12,7 @@ export type NavItem = { href: string; label: string };
 export const navItems: NavItem[] = [
   { href: "/industries", label: "Industries" },
   { href: "/services", label: "Services" },
+  { href: "/rural-health", label: "Rural health" },
   ...(hasResources ? [{ href: "/resources", label: "Resources" }] : []),
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -55,7 +56,7 @@ export type Industry = {
   commitments?: string[];
 };
 
-// Rural healthcare commitments, shown on /about and (short form) on
+// Rural healthcare commitments, shown on /rural-health and (short form) on
 // /industries. Each one was confirmed by Sandesh in December 2026; keep them
 // true. No discount is published: pricing is agreed per engagement.
 export const ruralCommitments = [
@@ -75,6 +76,84 @@ export const ruralCommitments = [
     text: "We're pursuing work under state Rural Health Transformation Program plans, starting in Massachusetts, where the plan funds better technology and connectivity for rural providers.",
   },
 ];
+
+// Copy for /rural-health. Keep each status as it really is: say so here when a
+// tool is released or first used with patients, not before.
+export type RuralWork = {
+  title: string;
+  statuses: string[];
+  text: string;
+  links?: { label: string; href: string }[];
+};
+
+export const ruralHealth: {
+  meta: { title: string; description: string };
+  eyebrow: string;
+  title: string;
+  intro: string;
+  work: { title: string; items: RuralWork[] };
+  commitmentTitle: string;
+  // Titles come from resourcesData.ts; a guide that isn't there is left out.
+  guides: { title: string; hrefs: string[] };
+  statePrograms: { title: string; text: string };
+  cta: { title: string; text: string };
+} = {
+  meta: {
+    title: "Rural health — Nasken AI",
+    description:
+      "What Nasken is building for rural hospitals and clinics: remote patient monitoring, AI scribe note checks and interoperability, plus our commitments and free guides.",
+  },
+  eyebrow: "Rural health",
+  title: "Technology that works for rural hospitals and clinics",
+  intro:
+    "Rural hospitals and clinics need the same AI and data work as large health systems, usually with much smaller teams and budgets. Here is what we're building for them and how we work with them.",
+  work: {
+    title: "What we're working on",
+    items: [
+      {
+        title: "Remote patient monitoring",
+        statuses: ["In development"],
+        text: "Software that lets care teams follow patients' home readings, such as blood pressure and glucose, between visits, so they can see who may need a check-in. Not yet in use with patients.",
+      },
+      {
+        title: "scribecheck",
+        statuses: ["Open source", "Pre-alpha"],
+        text: "Checks AI-written clinical notes against the consultation transcript and flags omissions, changed facts and unsupported statements. Free to use. Tested on development data so far.",
+        links: [
+          { label: "View on GitHub", href: "https://github.com/NaskenAI/scribecheck" },
+          {
+            label: "How to check AI scribe notes for errors",
+            href: "/resources/ai-scribe-note-check",
+          },
+        ],
+      },
+      {
+        title: "Interoperability",
+        statuses: ["In development"],
+        text: "Tools we're building to convert legacy clinical data, such as spreadsheets and CSV exports, into FHIR, so records can move between hospitals, clinics and partners. Not yet public.",
+        links: [{ label: "Discuss a pilot", href: "/contact" }],
+      },
+    ],
+  },
+  commitmentTitle: "Our commitment",
+  guides: {
+    title: "Free guides for small teams",
+    hrefs: [
+      "/resources/ai-scribe-note-check",
+      "/resources/clinic-ai-policy",
+      "/resources/chatgpt-patient-information",
+      "/resources/ai-scribe-patient-consent-massachusetts",
+    ],
+  },
+  statePrograms: {
+    title: "State rural health programs",
+    text: "States now have federally funded Rural Health Transformation Program plans. Massachusetts' plan includes improving rural providers' technology, interoperability and connectivity. We're pursuing work under these plans, starting in Massachusetts, and we're open to working as a subcontractor on larger teams.",
+  },
+  cta: {
+    title: "Work with us on rural health",
+    text: "Tell us about your hospital, clinic or program. We reply within 1–2 business days.",
+  },
+};
 
 export const industries: Industry[] = [
   {
