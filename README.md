@@ -55,6 +55,7 @@ The form collects name, email, company (optional) and message, nothing else. The
 | `/for/health-insurers`, `/for/clinics-and-hospitals`, `/for/health-tech-companies`, `/for/rural-health` | A page for each type of customer: when to call, three starter projects, common questions. Text is in `components/customersData.ts` |
 | `/assessment` | The two-week assessment: what we look at, what you get, an example finding, who it suits |
 | `/services` | Service lines, engagement models, how we handle data |
+| `/rural-health` | What we're building for rural hospitals and clinics and its status, our commitments, free guides, state rural health programs |
 | `/resources` | Guides, white papers, blog posts and podcast episodes. Returns 404 and is left out of the menus until `components/resourcesData.ts` has an item |
 | `/resources/ai-inventory-template` | Guide and free Excel template for Massachusetts health insurers. The file is in `public/templates/` |
 | `/resources/cms-0057-f-deadlines` | Guide to the CMS prior authorization rule by plan type, with a free Excel checklist |
@@ -74,6 +75,7 @@ app/
   page.tsx              Home page
   industries/page.tsx   Industries
   services/page.tsx     Services
+  rural-health/page.tsx Rural health
   resources/page.tsx    Resources
   about/page.tsx        About
   contact/page.tsx      Contact

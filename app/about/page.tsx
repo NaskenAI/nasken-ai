@@ -3,7 +3,7 @@ import { shareImage } from "@/components/seo";
 import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
-import { founder, principles, ruralCommitments } from "@/components/siteData";
+import { founder, principles } from "@/components/siteData";
 import {
   ArrowLink,
   Container,
@@ -13,7 +13,7 @@ import {
 } from "@/components/ui";
 
 const description =
-  "Nasken Inc. is an AI and data engineering firm based in Boston, Massachusetts, working with healthcare providers, health tech companies and health insurers.";
+  "Nasken Inc. is an AI and data engineering firm based in Boston, Massachusetts, working with healthcare providers, health tech companies and health insurers anywhere in the US.";
 
 export const metadata: Metadata = {
   title: "About Nasken: Healthcare AI Engineering in Boston",
@@ -35,7 +35,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About"
         title="About Nasken"
-        description="Nasken Inc. is an AI and data engineering firm based in Boston, Massachusetts. We work with healthcare providers, health tech companies and health insurers."
+        description="Nasken Inc. is an AI and data engineering firm based in Boston, Massachusetts. We work with healthcare providers, health tech companies and health insurers anywhere in the US."
       />
 
       {/* Founder */}
@@ -67,24 +67,13 @@ export default function AboutPage() {
 
       {/* Rural healthcare */}
       <section id="rural-healthcare" className="scroll-mt-24 bg-ink-50 py-16 md:py-20">
-        <Container className="space-y-10">
+        <Container>
           <SectionHeader
             eyebrow="Rural healthcare"
             title="Our commitment to rural healthcare"
             intro="Rural hospitals and clinics need the same AI and data work as large health systems, usually with much smaller teams and budgets. We want what we build to work for them too."
-            link={{ href: "/industries#rural", label: "How we help rural providers" }}
+            link={{ href: "/rural-health", label: "See our rural health work" }}
           />
-          <div className="grid md:grid-cols-3 gap-5">
-            {ruralCommitments.map((c) => (
-              <div
-                key={c.title}
-                className="flex flex-col gap-2 rounded-xl border border-ink-100 bg-white p-6"
-              >
-                <h3 className="text-[19px] font-bold text-ink">{c.title}</h3>
-                <p className="text-[15px] text-ink-500 leading-relaxed">{c.text}</p>
-              </div>
-            ))}
-          </div>
         </Container>
       </section>
 

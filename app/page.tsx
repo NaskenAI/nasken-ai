@@ -103,7 +103,7 @@ export default function HomePage() {
               that fits small teams, free guides and tools, and work under state rural
               health programs.
             </p>
-            <ArrowLink href="/industries#rural">Our commitment to rural healthcare</ArrowLink>
+            <ArrowLink href="/rural-health">Our commitment to rural healthcare</ArrowLink>
           </div>
         </Container>
       </section>

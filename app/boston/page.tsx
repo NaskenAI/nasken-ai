@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
+import ServicesSection from "@/components/ServicesSection";
 import { shareImage } from "@/components/seo";
-import { services } from "@/components/servicesData";
 import { ArrowLink, Container, CtaBand, SectionHeader } from "@/components/ui";
 
 const title = "Healthcare AI Consulting in Massachusetts — Nasken AI";
@@ -73,7 +73,7 @@ export default function BostonPage() {
       <PageHeader
         eyebrow="Boston, Massachusetts"
         title="Healthcare AI consulting in Boston and across Massachusetts"
-        description="Nasken is a Boston-based AI and data engineering firm that works only in healthcare. We help Massachusetts providers, health tech companies and health insurers choose, build and govern AI."
+        description="Nasken is a Boston-based AI and data engineering firm that works only in healthcare. We help Massachusetts providers, health tech companies and health insurers choose, build and govern AI. We also work with clients anywhere in the US."
       />
 
       {/* Rules */}
@@ -103,45 +103,17 @@ export default function BostonPage() {
               </div>
             ))}
           </div>
+          <ArrowLink href="/new-england">Elsewhere in New England</ArrowLink>
         </Container>
       </section>
 
-      {/* Services */}
-      <section className="bg-ink-50 py-16 md:py-20">
-        <Container className="space-y-10">
-          <SectionHeader
-            eyebrow="Services"
-            title="What our Boston healthcare AI consultants do"
-            intro="Most work starts with a two-week, fixed-fee assessment that ends in a ranked findings report and a roadmap."
-            link={{ href: "/services", label: "All service details" }}
-          />
-          <div className="grid md:grid-cols-3 gap-5">
-            {services.map((s) => (
-              <div
-                key={s.slug}
-                className="flex flex-col gap-3 rounded-xl border border-ink-100 bg-white p-7"
-              >
-                <h3 className="text-xl font-bold text-ink">{s.title}</h3>
-                <p className="text-base text-ink-700 leading-relaxed">{s.summary}</p>
-                <p className="text-sm text-ink-700">
-                  <strong>Who it is for:</strong> {s.whoFor}
-                </p>
-                <div className="mt-auto">
-                  <ArrowLink href={"/services#" + s.slug}>{s.title}</ArrowLink>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 rounded-xl border border-teal-100 bg-teal-50 px-7 py-5">
-            <p className="max-w-3xl text-base text-ink-700 leading-relaxed">
-              <strong className="text-ink">Rural Massachusetts:</strong> we scope and
-              price work to fit small hospital and clinic teams, and our guides and
-              open-source tools are free to use.
-            </p>
-            <ArrowLink href="/industries#rural">Our commitment to rural healthcare</ArrowLink>
-          </div>
-        </Container>
-      </section>
+      <ServicesSection
+        title="What our Boston healthcare AI consultants do"
+        rural={{
+          lead: "Rural Massachusetts:",
+          text: "we scope and price work to fit small hospital and clinic teams, and our guides and open-source tools are free to use.",
+        }}
+      />
 
       <CtaBand
         title="Tell us the outcome you need."

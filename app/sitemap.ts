@@ -8,9 +8,11 @@ const base = "https://www.nasken.ai";
 const paths = [
   "",
   "/services",
+  "/rural-health",
   "/industries",
   "/about",
   "/boston",
+  "/new-england",
   ...customers.map((c) => `/for/${c.slug}`),
   "/assessment",
   "/contact",

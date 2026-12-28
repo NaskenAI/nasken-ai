@@ -1,5 +1,5 @@
 import { Download } from "lucide-react";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
 import { guides, questions } from "@/components/resourcesData";
@@ -25,6 +25,28 @@ export function TextLink({ href, children }: { href: string; children: ReactNode
     >
       {children}
     </SmartLink>
+  );
+}
+
+// A small line listing the sources for a section and when they were checked.
+export function Sources({
+  items,
+  checked,
+}: {
+  items: { label: string; href: string }[];
+  checked: string;
+}) {
+  return (
+    <p className="text-sm text-ink-500 leading-relaxed">
+      Sources:{" "}
+      {items.map((s, i) => (
+        <Fragment key={s.href}>
+          {i > 0 && "; "}
+          <TextLink href={s.href}>{s.label}</TextLink>
+        </Fragment>
+      ))}
+      . {checked}
+    </p>
   );
 }
 
