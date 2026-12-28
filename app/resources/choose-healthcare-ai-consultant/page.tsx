@@ -122,10 +122,12 @@ export default function ChooseConsultantPage() {
       <div className="space-y-4">
         <H2>How does Nasken answer these questions?</H2>
         <p>
-          Our founder leads the work. Most projects start with a two-week assessment, at a
-          fixed price agreed before we begin. We work inside your own cloud account, so your
-          code and data stay with you, and we sign a business associate agreement when the
-          work needs patient information. Ask us the rest on a call.
+          Our founder is your main contact. Before you sign, we tell you who will do the
+          work, who employs them and where they are. We usually start with{" "}
+          <TextLink href="/assessment">a two-week assessment</TextLink>, at a fixed price
+          agreed before we begin. We work inside your own cloud account, so your code and data
+          stay with you, and we sign a business associate agreement when the work needs
+          patient information. Ask us the rest on a call.
         </p>
       </div>
     </QuestionLayout>

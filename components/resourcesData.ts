@@ -60,6 +60,22 @@ export type PodcastEpisode = {
 // The order here is the order on the page.
 export const guides: Guide[] = [
   {
+    title: "21 questions to ask a healthcare AI vendor",
+    topic: "All healthcare · Choosing a tool",
+    summary:
+      "What to ask before you buy, which answers to be careful of, and a free Excel scorecard that compares up to three tools.",
+    date: "2026-12-25",
+    href: "/resources/ai-vendor-questions",
+  },
+  {
+    title: "How to plan an AI pilot in healthcare",
+    topic: "All healthcare · Testing AI",
+    summary:
+      "Pick a small job, set goals, work out honest savings, then expand or stop. With a free Excel planner.",
+    date: "2026-12-25",
+    href: "/resources/ai-pilot-plan",
+  },
+  {
     title: "CMS-0057-F deadlines by plan type",
     topic: "Health insurance · Prior authorization",
     summary:
@@ -118,7 +134,7 @@ export const questions: Question[] = [
   {
     title: "What should a clinic's AI policy say?",
     reader: "Clinics and hospitals",
-    summary: "Eight short sections, with example wording you can copy.",
+    summary: "Eight short sections, with a free Word template to fill in.",
     date: "2026-12-25",
     href: "/resources/clinic-ai-policy",
   },

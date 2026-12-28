@@ -101,6 +101,7 @@ export default function ServicesPage() {
                 </div>
               ))}
             </dl>
+            <ArrowLink href="/assessment">About the two-week assessment</ArrowLink>
           </div>
           <div className="lg:col-span-5 rounded-xl border border-ink-100 bg-white p-7 space-y-4">
             <h2 className="text-2xl font-extrabold text-ink">How we handle your data</h2>
