@@ -246,8 +246,12 @@ export default function RuralHealthPage() {
               >
                 <h3 className="text-[21px] font-bold text-ink">{f.title}</h3>
                 <p className="text-base text-ink-700 leading-relaxed">{f.text}</p>
-                <div className="mt-auto">
-                  <ArrowLink href={f.link.href}>{f.link.label}</ArrowLink>
+                <div className="mt-auto flex flex-col items-start">
+                  {f.links.map((l) => (
+                    <ArrowLink key={l.href} href={l.href}>
+                      {l.label}
+                    </ArrowLink>
+                  ))}
                 </div>
               </div>
             ))}
