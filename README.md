@@ -51,6 +51,7 @@ The form collects name, email, company (optional) and message, nothing else. The
 | `/` | Hero, how we work, services, who we work with, common questions, founder, call to action |
 | `/industries` | Healthcare providers, health tech companies, health insurers, and rural hospitals and clinics (with our rural commitments) |
 | `/services` | Service lines, engagement models, how we handle data |
+| `/rural-health` | What we're building for rural hospitals and clinics and its status, our commitments, free guides, state rural health programs |
 | `/resources` | Guides, white papers, blog posts and podcast episodes. Returns 404 and is left out of the menus until `components/resourcesData.ts` has an item |
 | `/resources/ai-inventory-template` | Guide and free Excel template for Massachusetts health insurers. The file is in `public/templates/` |
 | `/resources/cms-0057-f-deadlines` | Guide to the CMS prior authorization rule by plan type, with a free Excel checklist |
@@ -70,6 +71,7 @@ app/
   page.tsx              Home page
   industries/page.tsx   Industries
   services/page.tsx     Services
+  rural-health/page.tsx Rural health
   resources/page.tsx    Resources
   about/page.tsx        About
   contact/page.tsx      Contact

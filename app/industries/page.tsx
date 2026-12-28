@@ -73,7 +73,7 @@ export default function IndustriesPage() {
             <div className="space-y-2.5">
               <h3 className="text-sm font-bold tracking-[0.06em] text-ink">OUR COMMITMENT</h3>
               <BulletList items={i.commitments} />
-              <ArrowLink href="/about#rural-healthcare">More on our commitment</ArrowLink>
+              <ArrowLink href="/rural-health">More on our commitment</ArrowLink>
             </div>
           )}
         </SplitSection>

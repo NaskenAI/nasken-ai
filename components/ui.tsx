@@ -115,13 +115,14 @@ export function Eyebrow({
   );
 }
 
+// The eyebrow is optional, for sections whose heading says enough on its own.
 export function SectionHeader({
   eyebrow,
   title,
   intro,
   link,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   intro?: string;
   link?: { href: string; label: string };
@@ -129,7 +130,7 @@ export function SectionHeader({
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
       <div className="max-w-3xl space-y-3">
-        <Eyebrow>{eyebrow}</Eyebrow>
+        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
         <h2 className="font-display text-3xl md:text-4xl font-extrabold tracking-tight text-ink text-balance">
           {title}
         </h2>
