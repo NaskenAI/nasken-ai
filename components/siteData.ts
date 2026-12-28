@@ -124,7 +124,7 @@ export const ruralHealth: {
   funding: {
     title: string;
     intro: string;
-    items: { title: string; text: string; link: { label: string; href: string } }[];
+    items: { title: string; text: string; links: { label: string; href: string }[] }[];
     text: string;
     checked: string;
   };
@@ -276,8 +276,8 @@ export const ruralHealth: {
         title: "Rules that shape technology projects",
         points: [
           "Each state funds at least three of ten uses set in law. Three are about technology: patient-facing tools for chronic disease, help adopting technology-enabled care such as remote monitoring and AI, and IT software, hardware and cybersecurity.",
-          "Each year's award must be spent by the end of the next federal fiscal year. First-year funds must be spent by September 30, 2027.",
-          "Replacing an existing certified EHR is capped at 5% of a state's award. Upgrades, new modules, interfaces and training on an existing system aren't held to that cap.",
+          "States must commit each year's award within that year's budget period and spend it by the end of the next federal fiscal year. For first-year funds, the spending deadline is September 30, 2027.",
+          "Replacing an EHR is capped at 5% of a state's award where a HITECH-certified system was already in place on September 1, 2025. Upgrades, new modules, interfaces and added functions for an existing system aren't held to that cap.",
         ],
       },
     ],
@@ -312,6 +312,11 @@ export const ruralHealth: {
         label: "HIMSS: Rural Health Transformation Program FAQ",
         href: "https://www.himss.org/resources/faq-cms-rural-health-transformation-program/",
       },
+      {
+        label:
+          "CMS notice of funding opportunity CMS-RHT-26-001 (PDF, copy hosted by Indiana)",
+        href: "https://secure.in.gov/grow-rural-health/files/Appendix-1-CMS-NOFO.pdf",
+      },
     ],
     checked: "Checked December 28, 2026.",
   },
@@ -323,18 +328,26 @@ export const ruralHealth: {
       {
         title: "FCC Rural Health Care Program: Healthcare Connect Fund",
         text: "A flat 65% discount on eligible broadband and telecommunications services for eligible rural health care providers, applying alone or as a consortium. The filing window for July 2027 to June 2028 runs from December 1, 2026 to April 1, 2027.",
-        link: {
-          label: "USAC: Rural Health Care Program",
-          href: "https://www.usac.org/rural-health-care/",
-        },
+        links: [
+          {
+            label: "USAC: Rural Health Care Program",
+            href: "https://www.usac.org/rural-health-care/",
+          },
+          {
+            label: "FCC: summary of the Rural Health Care Program",
+            href: "https://www.fcc.gov/node/25955",
+          },
+        ],
       },
       {
         title: "USDA Distance Learning and Telemedicine Grants",
-        text: "Grants for telemedicine equipment, hardware, network components and software in rural communities of 20,000 or fewer residents. About $27 million was available in the 2026 round, which closed June 30, 2026. Check USDA for the next round.",
-        link: {
-          label: "USDA: Distance Learning and Telemedicine Grants",
-          href: "https://www.rd.usda.gov/programs-services/telecommunications-programs/distance-learning-telemedicine-grants",
-        },
+        text: "Grants for telemedicine equipment, hardware, network components and software in rural communities of 20,000 or fewer residents. About $27 million was available in the 2026 round, which closed June 30, 2026. USDA isn't taking applications at the moment; check its page for any future round.",
+        links: [
+          {
+            label: "USDA: Distance Learning and Telemedicine Grants",
+            href: "https://www.rd.usda.gov/programs-services/telecommunications-programs/distance-learning-telemedicine-grants",
+          },
+        ],
       },
     ],
     text: "If you're applying, we can help scope the technology side of the project.",
@@ -346,10 +359,10 @@ export const ruralHealth: {
       "If you're planning remote monitoring, these Medicare rules shape how the program runs.",
     points: [
       "Rural health clinics and federally qualified health centers can bill Medicare separately for remote patient monitoring, with the patient's consent and an established patient relationship.",
-      "From January 1, 2027, remote monitoring has to begin with a separately billable initiating visit, in which the clinician discusses monitoring with the patient.",
+      "From January 1, 2027, remote monitoring has to begin with a separately billable initiating visit, and the clinician has to discuss monitoring with the patient at that visit.",
       "A rule requiring monitoring to be done by clinical staff the practice employs has been delayed until January 1, 2029. Until then, practices can keep working with outside monitoring vendors.",
     ],
-    note: "This is a summary, not billing advice. Check current rules with your Medicare administrative contractor before you bill.",
+    note: "Rural health clinics and health centers are paid under their own Medicare rules. This is a summary, not billing advice, so confirm with your Medicare administrative contractor how these rules apply to you before you bill.",
     sources: [
       {
         label: "HHS: Billing Medicare as a safety net provider",
@@ -358,6 +371,14 @@ export const ruralHealth: {
       {
         label: "CMS: 2027 Physician Fee Schedule final rule",
         href: "https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule",
+      },
+      {
+        label: "Federal Register: CY 2027 Physician Fee Schedule final rule",
+        href: "https://www.federalregister.gov/documents/2026/11/09/2026-22743/medicare-and-medicaid-programs-cy-2027-payment-policies-under-the-physician-fee-schedule-and-other",
+      },
+      {
+        label: "Forvis Mazars: what the 2027 rule means for rural health clinics",
+        href: "https://www.forvismazars.us/forsights/2026/12/what-the-2027-medicare-pfs-final-rule-means-for-rhcs",
       },
     ],
     checked: "Checked December 28, 2026.",
@@ -375,15 +396,15 @@ export const ruralHealth: {
       },
       {
         q: "Can program funds pay for a new EHR?",
-        a: "Replacing an existing certified EHR is capped at 5% of a state's award. Upgrades, new modules, interfaces and training on an existing system aren't held to that cap. Your state decides what it funds.",
+        a: "Replacing an EHR is capped at 5% of a state's award where a HITECH-certified system was already in place on September 1, 2025. Upgrades, new modules, interfaces and added functions for an existing system aren't held to that cap. Your state decides what it funds.",
       },
       {
         q: "How long do states have to spend the money?",
-        a: "Each year's award must be spent by the end of the next federal fiscal year. For first-year funds, that's September 30, 2027, so funded projects often run on tight timelines.",
+        a: "States must commit each year's award within that year's budget period and spend it by the end of the next federal fiscal year. For first-year funds, that's September 30, 2027, so funded projects often run on tight timelines.",
       },
       {
         q: "Can a company from another state work on our project?",
-        a: "Yes. The federal program doesn't limit funded work to companies based in your state. Your state's own procurement rules still apply.",
+        a: "That's up to your state. Each state chooses who does funded work through its own grants, subawards and procurement rules, so check your state's rules first. We can work with you from anywhere in the US.",
       },
       {
         q: "Which states do you work in?",
