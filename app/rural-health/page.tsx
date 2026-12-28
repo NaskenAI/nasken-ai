@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Fragment } from "react";
 import { shareImage } from "@/components/seo";
 import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
-import { GuideTable, TextLink } from "@/components/guide";
+import { GuideTable, Sources, TextLink } from "@/components/guide";
 import { guides, questions } from "@/components/resourcesData";
 import { ruralCommitments, ruralHealth } from "@/components/siteData";
 import {
@@ -31,27 +30,6 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
-
-function Sources({
-  items,
-  checked,
-}: {
-  items: { label: string; href: string }[];
-  checked: string;
-}) {
-  return (
-    <p className="text-sm text-ink-500 leading-relaxed">
-      Sources:{" "}
-      {items.map((s, i) => (
-        <Fragment key={s.href}>
-          {i > 0 && "; "}
-          <TextLink href={s.href}>{s.label}</TextLink>
-        </Fragment>
-      ))}
-      . {checked}
-    </p>
-  );
-}
 
 export default function RuralHealthPage() {
   const resources = [...guides, ...questions];

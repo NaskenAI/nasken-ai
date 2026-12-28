@@ -33,6 +33,9 @@ export default function Footer() {
             <Link href="/boston" className={linkClass}>
               Healthcare AI in Boston
             </Link>
+            <Link href="/new-england" className={linkClass}>
+              Healthcare AI in New England
+            </Link>
             <SmartLink href={company.github} className={linkClass}>
               GitHub
             </SmartLink>

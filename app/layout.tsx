@@ -20,10 +20,10 @@ const jakartaSans = localFont({
 // Names only the published services. Update if a service is published.
 // Kept under about 155 characters so search results show it whole.
 const siteDescription =
-  "Nasken builds and governs AI for healthcare providers, health tech companies and health insurers: AI governance, document automation, FHIR data engineering.";
+  "AI governance, document automation and FHIR data engineering for healthcare providers, health tech companies and health insurers anywhere in the US.";
 
 // Kept under about 60 characters so search results show it whole.
-const siteTitle = "Healthcare AI Consultants in Boston | Nasken AI";
+const siteTitle = "Healthcare AI Consulting and Engineering | Nasken AI";
 
 // Structured data (schema.org) so search engines know who runs the site.
 // Built from company.ts and siteData.ts; no street address is published.

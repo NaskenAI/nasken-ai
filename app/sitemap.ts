@@ -11,6 +11,7 @@ const paths = [
   "/industries",
   "/about",
   "/boston",
+  "/new-england",
   "/contact",
   "/privacy",
   "/terms",
