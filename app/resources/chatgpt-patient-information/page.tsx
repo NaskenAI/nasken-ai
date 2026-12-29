@@ -58,6 +58,7 @@ export default function ChatGptPage() {
           <li>ChatGPT for Healthcare</li>
           <li>ChatGPT Enterprise with Regulated Workspace</li>
           <li>ChatGPT for Clinicians</li>
+          <li>ChatGPT FedRAMP</li>
           <li>its API for software developers, with certain settings</li>
         </ul>
         <p>

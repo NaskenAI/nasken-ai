@@ -93,7 +93,7 @@ export const ruralCommitments = [
   {
     title: "Free guides and tools",
     short: "Guides and open-source tools for small teams, free to use",
-    text: "What we build for small rural teams, including guides and open-source tools, is free to use.",
+    text: "Our guides and open-source tools are free to use.",
   },
   {
     title: "State rural health programs",

@@ -127,7 +127,9 @@ export default function ChooseConsultantPage() {
           <TextLink href="/assessment">a two-week assessment</TextLink>, at a fixed price
           agreed before we begin. We work inside your own cloud account, so your code and data
           stay with you, and we sign a business associate agreement when the work needs
-          patient information. Ask us the rest on a call.
+          patient information. {"We're"} members of the AWS, Microsoft and OpenAI partner
+          programs. If we would earn anything from a product we recommend, we tell you before
+          you decide. Ask us the rest on a call.
         </p>
       </div>
     </QuestionLayout>

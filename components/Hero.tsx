@@ -5,7 +5,7 @@ import { ButtonLink, Container } from "@/components/ui";
 const heroPoints = [
   "Fixed-fee two-week assessment",
   "Built in your own cloud",
-  "NDA before we talk, BAA for patient data",
+  "NDA before you share details, BAA for patient data",
 ];
 
 export default function Hero() {
