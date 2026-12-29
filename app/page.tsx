@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import TechStrip from "@/components/TechStrip";
 import { company } from "@/components/company";
 import { questions } from "@/components/resourcesData";
 import { services } from "@/components/servicesData";
@@ -17,6 +18,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <TechStrip />
 
       {/* How we work */}
       <section id="how-we-work" className="scroll-mt-24 py-16 md:py-20">
