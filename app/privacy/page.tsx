@@ -122,7 +122,7 @@ export default function PrivacyPage() {
           </li>
         </ul>
         <p>
-          Messages that reach our inbox are read only by {company.legalName}.
+          Messages that reach our inbox are read only by {company.legalName}{" "}
           Our service providers store and process information in the United
           States and may also process it in other countries where they operate.
         </p>
@@ -158,7 +158,7 @@ export default function PrivacyPage() {
         <h2 id="security">Security</h2>
         <p>
           The website is served only over HTTPS, and access to our inbox and
-          service accounts is limited to {company.legalName}. No method of
+          service accounts is limited to {company.legalName} No method of
           sending or storing information is completely secure, so we cannot
           guarantee absolute security.
         </p>

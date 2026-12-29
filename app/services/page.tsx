@@ -17,7 +17,7 @@ import {
 
 // Names only the published services. Update if a service is published.
 const description =
-  "AI and data engineering for healthcare and health insurance: AI readiness and governance, workflow and document automation, and data engineering and FHIR integration.";
+  "Three services for healthcare and health insurance: AI readiness and governance, workflow and document automation, and FHIR data engineering.";
 
 export const metadata: Metadata = {
   title: "Healthcare AI Governance, Automation and FHIR — Nasken AI",

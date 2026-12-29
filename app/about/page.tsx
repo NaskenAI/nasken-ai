@@ -13,7 +13,7 @@ import {
 } from "@/components/ui";
 
 const description =
-  "Nasken Inc. is an AI and data engineering firm based in Boston, Massachusetts, working with healthcare providers, health tech companies and health insurers anywhere in the US.";
+  "Nasken is a Boston-based AI and data engineering firm working with healthcare providers, health tech companies and health insurers anywhere in the US.";
 
 export const metadata: Metadata = {
   title: "About Nasken: Healthcare AI Engineering in Boston",

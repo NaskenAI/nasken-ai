@@ -191,13 +191,13 @@ export default function ContactForm() {
               href="/privacy"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-teal-700 hover:underline"
+              className="text-teal-700 underline underline-offset-2"
             >
               Privacy Policy
             </a>
             .
           </p>
-          <p aria-live="polite" className="mt-1 text-ink-400">
+          <p aria-live="polite" className="mt-1 text-ink-500">
             {missing.length > 0 &&
               `To send, add ${missing.slice(0, -1).join(", ")}${
                 missing.length > 1 ? " and " : ""
