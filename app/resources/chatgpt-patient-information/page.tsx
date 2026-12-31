@@ -116,6 +116,8 @@ export default function ChatGptPage() {
           day.”
         </p>
       </div>
+
+      <p>Disclosure: Nasken is a member of the OpenAI Partner Network.</p>
     </QuestionLayout>
   );
 }

@@ -89,8 +89,8 @@ const sources = [
     href: "https://content.naic.org/sites/default/files/legal-adoption-map-ai-model-bulletin.pdf",
   },
   {
-    label: "Connecticut's AI certification (Eversheds Sutherland summary)",
-    href: "https://www.eversheds-sutherland.com/en/united-states/insights/connecticut-insurance-department-adopts-naic-model-bulletin-on-ai",
+    label: "Connecticut Insurance Department: Bulletin MC-25 (PDF)",
+    href: "https://portal.ct.gov/cid/-/media/CID/1_Bulletins/Bulletin-MC-25.pdf",
   },
   {
     label: "Connecticut Office of Health Strategy: Connie",

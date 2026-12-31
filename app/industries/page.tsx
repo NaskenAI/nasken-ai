@@ -13,7 +13,7 @@ import {
 } from "@/components/ui";
 
 const description =
-  "We work only in healthcare: providers, health tech companies and health insurers, with a particular commitment to rural hospitals and clinics.";
+  "Healthcare is our focus: providers, health tech companies and health insurers, with a particular commitment to rural hospitals and clinics.";
 
 export const metadata: Metadata = {
   title: "Healthcare AI for Providers, Health Tech, Insurers — Nasken AI",
