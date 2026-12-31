@@ -690,23 +690,39 @@ export const techStrip: { label: string; items: string[] }[] = [
   },
 ];
 
-export const principles = [
+// Shown on /about.
+export const companyFacts = [
+  { title: `Founded ${company.founded}`, text: "Delaware corporation" },
+  { title: "Boston, MA", text: `Registered in ${company.registeredIn}` },
+  { title: "SAM.gov active", text: "COMMBUYS registered vendor" },
+  { title: "Any US state", text: "We work with clients in any US state." },
   {
-    title: "The outcome is agreed first",
-    text: "Before any build starts, we agree what success looks like and how it will be measured.",
+    title: "BAA before patient data",
+    text: "Client data stays in the client's own US cloud account.",
+  },
+];
+
+// Each value links to the practice that shows it.
+export const aboutValues = [
+  {
+    title: "Say what's true",
+    text: "We label our tools by their real status, such as planned or pre-alpha.",
+    link: { href: "/rural-health#work", label: "See the labels on our tools" },
   },
   {
-    title: "Work you can inspect",
-    text: "We publish our tools on GitHub, so you can judge our engineering before you hire us.",
-    link: { label: "Our GitHub", href: "https://github.com/NaskenAI" },
+    title: "Primary sources",
+    text: "Our guides link to the rule, law or study behind each claim.",
+    link: { href: "/resources", label: "Read the guides" },
   },
   {
-    title: "Your data stays with you",
-    text: "We work inside your own cloud account, under an NDA, and under a BAA when patient data is involved.",
+    title: "Prove it small first",
+    text: "Work starts with a two-week assessment before any larger commitment.",
+    link: { href: "/assessment", label: "About the assessment" },
   },
   {
-    title: "Plain reports",
-    text: "Findings come ranked by impact, written so your board can read them.",
+    title: "The client owns the code and data",
+    text: "We work in your cloud account, so both are yours from the start.",
+    link: { href: "/security", label: "Security and data" },
   },
 ];
 
