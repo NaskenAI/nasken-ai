@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { customers } from "@/components/customersData";
-import { guides, hasResources, questions } from "@/components/resourcesData";
+import { articles } from "@/components/siteData";
 
 // Served at /sitemap.xml. Add a path here when a new page is published.
 const base = "https://www.nasken.ai";
@@ -18,8 +18,8 @@ const paths = [
   "/contact",
   "/privacy",
   "/terms",
-  // /resources returns 404 until it has content, so list it only then.
-  ...(hasResources ? ["/resources", ...[...guides, ...questions].map((r) => r.href)] : []),
+  "/resources",
+  ...articles.map((r) => r.href),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

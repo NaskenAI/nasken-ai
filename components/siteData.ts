@@ -5,16 +5,14 @@
 // certifications or partner status that are not documented.
 
 import { company } from "@/components/company";
-import { hasResources } from "@/components/resourcesData";
 
 export type NavItem = { href: string; label: string };
 
-// "Resources" appears only once resourcesData.ts has at least one item.
 export const navItems: NavItem[] = [
   { href: "/industries", label: "Industries" },
   { href: "/services", label: "Services" },
   { href: "/rural-health", label: "Rural health" },
-  ...(hasResources ? [{ href: "/resources", label: "Resources" }] : []),
+  { href: "/resources", label: "Resources" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -133,7 +131,7 @@ export const ruralHealth: {
     source: { label: string; href: string };
   };
   commitmentTitle: string;
-  // Titles come from resourcesData.ts; a guide that isn't there is left out.
+  // Titles come from `resources` below; a guide that isn't there is left out.
   guides: { title: string; hrefs: string[] };
   // Program facts come from the linked sources. Recheck them, and update the
   // date in `checked`, when you edit.

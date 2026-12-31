@@ -3,8 +3,7 @@ import { shareImage } from "@/components/seo";
 import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
 import { GuideTable, Sources, TextLink } from "@/components/guide";
-import { guides, questions } from "@/components/resourcesData";
-import { ruralCommitments, ruralHealth } from "@/components/siteData";
+import { articles, ruralCommitments, ruralHealth } from "@/components/siteData";
 import {
   ArrowLink,
   BulletList,
@@ -32,9 +31,8 @@ export const metadata: Metadata = {
 };
 
 export default function RuralHealthPage() {
-  const resources = [...guides, ...questions];
   const ruralGuides = ruralHealth.guides.hrefs.flatMap(
-    (href) => resources.find((r) => r.href === href) ?? [],
+    (href) => articles.find((r) => r.href === href) ?? [],
   );
 
   const { head, rows, source } = ruralHealth.programFit;

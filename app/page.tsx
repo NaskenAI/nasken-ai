@@ -1,9 +1,8 @@
 import Hero from "@/components/Hero";
 import TechStrip from "@/components/TechStrip";
 import { company } from "@/components/company";
-import { questions } from "@/components/resourcesData";
 import { services } from "@/components/servicesData";
-import { founder, howWeWork, industries, teamStatement } from "@/components/siteData";
+import { articles, founder, howWeWork, industries, teamStatement } from "@/components/siteData";
 import {
   ArrowLink,
   BulletList,
@@ -13,6 +12,14 @@ import {
   Eyebrow,
   SectionHeader,
 } from "@/components/ui";
+
+// Shown under "Common questions".
+const questions = [
+  "/resources/choose-healthcare-ai-consultant",
+  "/resources/chatgpt-patient-information",
+  "/resources/ai-scribe-patient-consent-massachusetts",
+  "/resources/ai-coverage-denials",
+].flatMap((href) => articles.find((r) => r.href === href) ?? []);
 
 export default function HomePage() {
   return (
@@ -121,13 +128,13 @@ export default function HomePage() {
               link={{ href: "/resources", label: "All guides and questions" }}
             />
             <div className="grid gap-5 md:grid-cols-2">
-              {questions.slice(0, 4).map((q) => (
+              {questions.map((q) => (
                 <div
                   key={q.href}
                   className="flex flex-col gap-2 rounded-xl border border-ink-100 bg-white p-6"
                 >
                   <h3 className="text-[19px] font-bold leading-snug text-ink">{q.title}</h3>
-                  <p className="text-[15px] leading-relaxed text-ink-500">{q.summary}</p>
+                  <p className="text-[15px] leading-relaxed text-ink-500">{q.description}</p>
                   <div className="mt-auto">
                     <ArrowLink href={q.href}>
                       Read the answer<span className="sr-only">: {q.title}</span>
