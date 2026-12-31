@@ -61,6 +61,7 @@ export default function AboutPage() {
               ))}
             </ul>
             <ArrowLink href={founder.linkedin}>LinkedIn profile</ArrowLink>
+            <ArrowLink href="/services#work-delivered">{"Work we've delivered"}</ArrowLink>
           </div>
         </Container>
       </section>

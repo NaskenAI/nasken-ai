@@ -71,6 +71,7 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+          <ArrowLink href="/services#work-delivered">{"Work we've delivered"}</ArrowLink>
         </Container>
       </section>
 

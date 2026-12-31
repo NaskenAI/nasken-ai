@@ -184,8 +184,8 @@ export const ruralHealth: {
     items: [
       {
         title: "Remote patient monitoring",
-        statuses: ["In development"],
-        text: "Software that lets care teams follow patients' home readings, such as blood pressure and glucose, between visits, so they can see who may need a check-in.",
+        statuses: ["Planned"],
+        text: "Planned software to let care teams follow patients' home readings, such as blood pressure and glucose, between visits, so they can see who may need a check-in.",
       },
       {
         title: "scribecheck",

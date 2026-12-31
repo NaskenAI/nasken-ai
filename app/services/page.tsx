@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { shareImage } from "@/components/seo";
 import PageHeader from "@/components/PageHeader";
+import WorkDelivered from "@/components/WorkDelivered";
 import { company } from "@/components/company";
 import { services } from "@/components/servicesData";
 import { engagementModels, teamStatement } from "@/components/siteData";
@@ -114,6 +115,8 @@ export default function ServicesPage() {
           </div>
         </Container>
       </section>
+
+      <WorkDelivered />
 
       <CtaBand
         title="Not sure which service fits?"
