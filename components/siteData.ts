@@ -258,7 +258,7 @@ export const ruralHealth: {
         work: "scribecheck",
         use: "Training and technical assistance to adopt technology-enabled care, including AI",
         states:
-          "Several states are funding AI scribe and documentation tools for rural providers, such as Vermont, Oregon and Wisconsin.",
+          "Several states' first-year plans include AI scribe and documentation tools for rural providers, such as Vermont, Oregon and Wisconsin.",
       },
       {
         work: "Interoperability",
@@ -730,3 +730,263 @@ export const faqs = [
     a: "Only when the work needs it, under a business associate agreement.",
   },
 ];
+
+// Everything listed on /resources. Real, published items only.
+//
+// `published` never changes. Update `lastReviewed` only after rechecking the
+// item and its sources. A guide also needs its own page under app/resources/,
+// built from the pieces in components/guide.tsx.
+export type ResourceType = "guide" | "template" | "tool";
+export type ResourceAudience =
+  | "clinics"
+  | "insurers"
+  | "health-tech"
+  | "rural"
+  | "state-agencies";
+
+export type Resource = {
+  type: ResourceType;
+  title: string;
+  description: string;
+  href: string;
+  audiences: ResourceAudience[];
+  // ISO dates, e.g. "2027-01-15".
+  published: string;
+  lastReviewed: string;
+  author: string;
+  featured: boolean;
+  // Shown beside the type, e.g. "Pre-alpha".
+  status?: string;
+};
+
+export const typeLabels: Record<ResourceType, { one: string; many: string }> = {
+  guide: { one: "Guide", many: "Guides" },
+  template: { one: "Template", many: "Templates" },
+  tool: { one: "Tool", many: "Tools" },
+};
+
+export const audienceLabels: Record<ResourceAudience, string> = {
+  clinics: "Clinics and hospitals",
+  insurers: "Health insurers",
+  "health-tech": "Health tech",
+  rural: "Rural",
+  "state-agencies": "State agencies",
+};
+
+export const resources: Resource[] = [
+  {
+    type: "guide",
+    title: "CMS-0057-F deadlines by plan type",
+    description:
+      "When the federal prior authorization rule applies to each type of plan, and what the four APIs must do.",
+    href: "/resources/cms-0057-f-deadlines",
+    audiences: ["insurers", "state-agencies"],
+    published: "2026-12-25",
+    lastReviewed: "2026-12-25",
+    author: founder.name,
+    featured: true,
+  },
+  {
+    type: "guide",
+    title: "How to check AI scribe notes for errors",
+    description:
+      "Which errors to look for, how to review a sample of notes and how many to check.",
+    href: "/resources/ai-scribe-note-check",
+    audiences: ["clinics", "health-tech", "rural"],
+    published: "2026-12-25",
+    lastReviewed: "2026-12-31",
+    author: founder.name,
+    featured: false,
+  },
+  {
+    type: "guide",
+    title: "21 questions to ask a healthcare AI vendor",
+    description:
+      "What to ask before you buy, what a good answer looks like and which answers to be careful of.",
+    href: "/resources/ai-vendor-questions",
+    audiences: ["clinics", "insurers", "health-tech"],
+    published: "2026-12-25",
+    lastReviewed: "2026-12-25",
+    author: founder.name,
+    featured: false,
+  },
+  {
+    type: "guide",
+    title: "AI inventory template for Massachusetts health insurers",
+    description:
+      "What the Division of Insurance can ask about your AI, and what to record for each use.",
+    href: "/resources/ai-inventory-template",
+    audiences: ["insurers"],
+    published: "2026-12-25",
+    lastReviewed: "2026-12-25",
+    author: founder.name,
+    featured: false,
+  },
+  {
+    type: "guide",
+    title: "Can a health insurer use AI to deny care?",
+    description:
+      "What Massachusetts and Medicare say about who makes the decision.",
+    href: "/resources/ai-coverage-denials",
+    audiences: ["insurers"],
+    published: "2026-12-25",
+    lastReviewed: "2026-12-25",
+    author: founder.name,
+    featured: false,
+  },
+  {
+    type: "guide",
+    title: "Do patients have to agree to an AI scribe in Massachusetts?",
+    description:
+      "What the state recording law says, and words staff can use.",
+    href: "/resources/ai-scribe-patient-consent-massachusetts",
+    audiences: ["clinics"],
+    published: "2026-12-25",
+    lastReviewed: "2026-12-25",
+    author: founder.name,
+    featured: false,
+  },
+  {
+    type: "tool",
+    title: "scribecheck",
+    description:
+      "Checks AI-written clinical notes against the consultation transcript and flags omissions, changed facts and unsupported statements. Open source.",
+    href: "https://github.com/NaskenAI/scribecheck",
+    audiences: ["clinics", "health-tech", "rural"],
+    published: "2026-11-08",
+    lastReviewed: "2026-12-31",
+    author: founder.name,
+    featured: false,
+    status: "Pre-alpha",
+  },
+  {
+    type: "guide",
+    title: "Can clinic staff use ChatGPT with patient information?",
+    description:
+      "Which accounts are allowed, and what to do if it has already happened.",
+    href: "/resources/chatgpt-patient-information",
+    audiences: ["clinics", "rural"],
+    published: "2026-12-25",
+    lastReviewed: "2026-12-28",
+    author: founder.name,
+    featured: false,
+  },
+  {
+    type: "guide",
+    title: "How do I choose a healthcare AI consultant?",
+    description:
+      "Eight questions to ask before you hire one, and the warning signs.",
+    href: "/resources/choose-healthcare-ai-consultant",
+    audiences: ["clinics", "insurers", "health-tech", "rural"],
+    published: "2026-12-25",
+    lastReviewed: "2026-12-25",
+    author: founder.name,
+    featured: false,
+  },
+  {
+    type: "guide",
+    title: "What should a clinic's AI policy say?",
+    description:
+      "Eight short sections, with example wording for each.",
+    href: "/resources/clinic-ai-policy",
+    audiences: ["clinics", "rural"],
+    published: "2026-12-25",
+    lastReviewed: "2026-12-25",
+    author: founder.name,
+    featured: false,
+  },
+  {
+    type: "guide",
+    title: "How to plan an AI pilot in healthcare",
+    description:
+      "Pick a small job, set goals, work out honest savings, then expand or stop.",
+    href: "/resources/ai-pilot-plan",
+    audiences: ["clinics", "insurers", "health-tech"],
+    published: "2026-12-25",
+    lastReviewed: "2026-12-25",
+    author: founder.name,
+    featured: false,
+  },
+  {
+    type: "template",
+    title: "CMS-0057-F readiness checklist",
+    description:
+      "Pick your plan type to see your dates and which of the 25 items apply.",
+    href: "/templates/cms-0057-f-readiness-checklist.xlsx",
+    audiences: ["insurers", "state-agencies"],
+    published: "2026-12-25",
+    lastReviewed: "2026-12-25",
+    author: founder.name,
+    featured: false,
+  },
+  {
+    type: "template",
+    title: "AI vendor scorecard",
+    description:
+      "All 21 questions, with a side-by-side comparison of up to three tools.",
+    href: "/templates/ai-vendor-scorecard.xlsx",
+    audiences: ["clinics", "insurers", "health-tech"],
+    published: "2026-12-25",
+    lastReviewed: "2026-12-25",
+    author: founder.name,
+    featured: false,
+  },
+  {
+    type: "template",
+    title: "AI pilot planner",
+    description:
+      "Goals, savings, a weekly log and a go or stop suggestion.",
+    href: "/templates/ai-pilot-planner.xlsx",
+    audiences: ["clinics", "insurers", "health-tech"],
+    published: "2026-12-25",
+    lastReviewed: "2026-12-25",
+    author: founder.name,
+    featured: false,
+  },
+  {
+    type: "template",
+    title: "Scribe note review sheet",
+    description:
+      "Record errors note by note, and the sheet works out the rates.",
+    href: "/templates/ai-scribe-note-review-sheet.xlsx",
+    audiences: ["clinics", "health-tech", "rural"],
+    published: "2026-12-25",
+    lastReviewed: "2026-12-25",
+    author: founder.name,
+    featured: false,
+  },
+  {
+    type: "template",
+    title: "AI inventory template",
+    description:
+      "One list of the AI you use and its risks, mapped to Massachusetts Bulletin 2024-10.",
+    href: "/templates/ai-inventory-template-massachusetts-health-insurers.xlsx",
+    audiences: ["insurers"],
+    published: "2026-12-25",
+    lastReviewed: "2026-12-25",
+    author: founder.name,
+    featured: false,
+  },
+  {
+    type: "template",
+    title: "Clinic AI policy",
+    description:
+      "A two-page Word policy to fill in.",
+    href: "/templates/ai-policy-template-for-clinics.docx",
+    audiences: ["clinics", "rural"],
+    published: "2026-12-25",
+    lastReviewed: "2026-12-25",
+    author: founder.name,
+    featured: false,
+  },
+];
+
+export const articles = resources.filter((r) => r.href.startsWith("/resources/"));
+
+export const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });

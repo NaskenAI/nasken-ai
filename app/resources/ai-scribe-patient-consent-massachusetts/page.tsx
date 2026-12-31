@@ -36,7 +36,7 @@ export default function ScribeConsentPage() {
       <div className="space-y-4">
         <H2>What does the law say?</H2>
         <p>
-          <TextLink href={lawHref}>Chapter 272, section 99</TextLink> makes it a crime to
+          In Massachusetts, <TextLink href={lawHref}>chapter 272, section 99</TextLink> makes it a crime to
           secretly record a conversation unless everyone in it has given permission first. The
           penalty can be a fine of up to $10,000, up to five years in state prison, or both. An
           AI scribe listens through a device, so treat it like any other recording.
@@ -49,7 +49,7 @@ export default function ScribeConsentPage() {
           The {"state's"}{" "}
           <TextLink href={instructionHref}>standard instruction to juries</TextLink> says a
           recording {"isn't"} secret if everyone actually knows about it, even if nobody said
-          “I agree”. So the law turns on whether they knew.
+          “I agree”. So in Massachusetts, the question is whether they knew.
         </p>
         <p>
           We still suggest asking for a clear yes. It removes doubt about who knew, and

@@ -20,7 +20,7 @@ const description =
 const url = "https://www.nasken.ai/resources/cms-0057-f-deadlines";
 const templateHref = "/templates/cms-0057-f-readiness-checklist.xlsx";
 
-// Checked against these sources on December 31, 2026. Recheck them before
+// Federal sources checked on December 31, 2026, mass.gov pages on December 25. Recheck them before
 // changing any date, and check whether CMS-0062-P has been finalized.
 const factSheetHref =
   "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f";
@@ -175,8 +175,7 @@ export default function CmsDeadlinesPage() {
             <TextLink href={stateScopeHref}>
               insured products issued or renewed in Massachusetts
             </TextLink>
-            . It <TextLink href={stateRulesHref}>ends prior authorization</TextLink> for
-            some routine and essential care, and requires an answer within 24 hours when a
+            . It <TextLink href={stateRulesHref}>ends prior authorization</TextLink> for some routine and essential care, and requires an answer within 24 hours when a
             delay could seriously affect a {"patient's"} health. Insurers must also post
             their requirements publicly.
           </p>

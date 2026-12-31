@@ -20,7 +20,7 @@ const description =
 const url = "https://www.nasken.ai/resources/ai-scribe-note-check";
 const templateHref = "/templates/ai-scribe-note-review-sheet.xlsx";
 
-// Checked against these sources on December 25, 2026.
+// Checked against these sources on December 31, 2026.
 const pilotHref = "https://medinform.jmir.org/2026/1/e86474";
 const omissionHref = "https://arxiv.org/abs/2608.31016";
 const recordingLawHref =
@@ -169,10 +169,14 @@ export default function ScribeNoteCheckPage() {
             <TextLink href={omissionHref}>tested AI models as checkers</TextLink> and found
             that they spot added or altered facts well, but do little better than a coin
             flip at noticing what is missing. Listing the facts first helped, yet the best
-            method still caught only about a third of the notes with something left out.
+            method still caught only a little over a third of the notes with something left out.
           </p>
           <p>
-            So use software as a second look if you like, but have a person do this review.
+            So use software as a second look if you like, but have a person do this review. Our
+            own open-source tool,{" "}
+            <TextLink href="https://github.com/NaskenAI/scribecheck">scribecheck</TextLink>,
+            compares a note with the transcript. It is pre-alpha and meant for testing scribes,
+            not for signing off notes in live care.
           </p>
         </div>
 

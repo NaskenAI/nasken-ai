@@ -29,6 +29,125 @@ export const metadata = articleMetadata({
   date: "2026-12-25",
 });
 
+// The same questions, in the same order, as the scorecard. If you change one,
+// change both.
+const areas = [
+  {
+    area: "What it does",
+    questions: [
+      [
+        "What exactly does the tool do, and what should it not be used for?",
+        "A plain answer, including limits. Be careful if it \"does everything\".",
+      ],
+      [
+        "Who already uses it for the same job as ours, and can we talk to them?",
+        "A named customer like you who will take a call.",
+      ],
+      [
+        "Is it regulated as a medical device? If so, can we see the paperwork?",
+        "A clear yes with the FDA record, or a clear no with the reason.",
+      ],
+    ],
+  },
+  {
+    area: "How well it works",
+    questions: [
+      [
+        "How often is it wrong, and how was that measured?",
+        "Error rates, how many cases, and whose data. Not only \"98% accurate\".",
+      ],
+      [
+        "Was it tested on people and settings like ours?",
+        "Results by age, sex, race, language and type of clinic or plan.",
+      ],
+      [
+        "Can we test it on our own cases before we commit?",
+        "A trial with your own cases, with the pass mark agreed first.",
+      ],
+      [
+        "What happens when it is not sure?",
+        "It says so, and sends the case to a person.",
+      ],
+    ],
+  },
+  {
+    area: "Patient information",
+    questions: [
+      [
+        "Will you sign a business associate agreement that covers this exact product and plan?",
+        "Yes, and they send it before you share anything.",
+      ],
+      [
+        "Where is our data stored, who can see it, and from which countries?",
+        "Named locations and roles, in writing.",
+      ],
+      [
+        "Do you use our data to train AI, yours or anyone else's?",
+        "No, or only if you agree in writing.",
+      ],
+      [
+        "How long do you keep our data, and how do you delete it when we leave?",
+        "A set time, and written proof of deletion.",
+      ],
+      [
+        "Have you had a security breach in the last three years, and what changed?",
+        "A straight answer. Ask for their latest outside security review too.",
+      ],
+    ],
+  },
+  {
+    area: "Fit with our work",
+    questions: [
+      [
+        "Does it connect to the systems we already use, and who does that work?",
+        "A working connection, shown live, and who pays for it.",
+      ],
+      [
+        "What will staff do differently, and how long does training take?",
+        "A day-in-the-life example for each role.",
+      ],
+      [
+        "How do staff correct a mistake and report a problem?",
+        "Easy to correct, and reports go to a real person.",
+      ],
+    ],
+  },
+  {
+    area: "Control and safety",
+    questions: [
+      [
+        "How do we see what the AI did in each case, and who approved it?",
+        "A record for each case that you can export.",
+      ],
+      [
+        "Will you tell us before the AI model or its settings change?",
+        "Yes, in the contract, with time to retest.",
+      ],
+      [
+        "What do we do if it stops working for a day?",
+        "A simple backup plan.",
+      ],
+    ],
+  },
+  {
+    area: "Price and contract",
+    questions: [
+      [
+        "What is the full cost for the first year, including setup, training and connections?",
+        "One number in writing, with what could make it go up.",
+      ],
+      [
+        "Can we stop after a short trial, and get our data back?",
+        "A trial or an early exit, and data in a usable format.",
+      ],
+      [
+        "Who is responsible if the tool causes harm or leaks data?",
+        "Terms your lawyer has read and accepts.",
+      ],
+    ],
+  },
+];
+
 const careful = [
   [
     "“It is 98% accurate.”",
@@ -95,7 +214,17 @@ export default function VendorQuestionsPage() {
               Include setup, training and connecting it to your systems.
             </li>
           </ol>
-          <p>The other 15 are in the scorecard, with what a good answer looks like.</p>
+        </div>
+
+        <div className="space-y-4">
+          <H2>All 21 questions</H2>
+          <p>These are the questions in the scorecard, with what a good answer looks like.</p>
+          {areas.map((a) => (
+            <div key={a.area} className="space-y-3 pt-2">
+              <h3 className="text-xl font-bold text-ink">{a.area}</h3>
+              <GuideTable head={["Question", "A good answer"]} rows={a.questions} />
+            </div>
+          ))}
         </div>
 
         <div className="space-y-4">

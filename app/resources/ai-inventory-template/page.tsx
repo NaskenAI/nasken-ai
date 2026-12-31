@@ -27,7 +27,7 @@ const bulletinHref =
 const supplementHref =
   "https://content.naic.org/sites/default/files/inline-files/ai-risk-evaluation-supplement-v7.0-clean-for-adoption.pdf";
 const adoptionHref =
-  "https://www.stblaw.com/insurance-regulatory-update-naic-2026-fall-national-meeting/";
+  "https://content.naic.org/article/state-insurance-regulators-advance-priorities-market-oversight-consumer-protection";
 const pilotHref =
   "https://content.naic.org/sites/default/files/national_meeting/materials-big-data-ai-wg081326.pdf";
 

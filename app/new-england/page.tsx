@@ -93,8 +93,8 @@ const sources = [
     href: "https://portal.ct.gov/cid/-/media/CID/1_Bulletins/Bulletin-MC-25.pdf",
   },
   {
-    label: "Connecticut Office of Health Strategy: Connie",
-    href: "https://portal.ct.gov/OHS/HIT-Work-Groups/Health-Information-Alliance",
+    label: "Connecticut Office of Health Strategy: Connie begins operations, May 2021",
+    href: "https://portal.ct.gov/OHS/Press-Room/Press-Releases/2021-Press-Releases/Connie-Commencement-Launch",
   },
   { label: "HealthInfoNet", href: "https://hinfonet.org/" },
   {
