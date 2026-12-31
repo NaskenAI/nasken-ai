@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { shareImage } from "@/components/seo";
 import PageHeader from "@/components/PageHeader";
-import { company } from "@/components/company";
 import { industries } from "@/components/siteData";
 import {
   ArrowLink,
@@ -16,14 +15,14 @@ const description =
   "Healthcare is our focus: providers, health tech companies and health insurers, with a particular commitment to rural hospitals and clinics.";
 
 export const metadata: Metadata = {
-  title: "Healthcare AI for Providers, Health Tech, Insurers — Nasken AI",
+  title: "Healthcare AI for Providers, Health Tech, Insurers | Nasken",
   description,
   alternates: { canonical: "https://www.nasken.ai/industries" },
   openGraph: {
-    title: "Healthcare AI for Providers, Health Tech, Insurers — Nasken AI",
+    title: "Healthcare AI for Providers, Health Tech, Insurers | Nasken",
     description,
     url: "https://www.nasken.ai/industries",
-    siteName: "Nasken AI",
+    siteName: "Nasken",
     images: [shareImage],
     type: "website",
   },
@@ -82,9 +81,6 @@ export default function IndustriesPage() {
 
       <CtaBand
         title="Tell us the outcome you need."
-        text="Book a 30-minute call, or send us a message. We reply within 1–2 business days."
-        primary={{ href: company.booking, label: "Book a 30-minute call" }}
-        secondary={{ href: "/contact", label: "Send a message" }}
       />
     </>
   );

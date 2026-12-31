@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { shareImage } from "@/components/seo";
 import PageHeader from "@/components/PageHeader";
-import { company } from "@/components/company";
 import { GuideTable, Sources, TextLink } from "@/components/guide";
 import { articles, ruralCommitments, ruralHealth } from "@/components/siteData";
 import {
@@ -24,7 +23,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: "https://www.nasken.ai/rural-health",
-    siteName: "Nasken AI",
+    siteName: "Nasken",
     images: [shareImage],
     type: "website",
   },
@@ -276,8 +275,6 @@ export default function RuralHealthPage() {
       <CtaBand
         title={ruralHealth.cta.title}
         text={ruralHealth.cta.text}
-        primary={{ href: company.booking, label: "Book a 30-minute call" }}
-        secondary={{ href: "/contact", label: "Send a message" }}
       />
     </>
   );

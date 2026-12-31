@@ -162,7 +162,7 @@ export const ruralHealth: {
   cta: { title: string; text: string };
 } = {
   meta: {
-    title: "Rural health — Nasken AI",
+    title: "Rural health | Nasken",
     description:
       "What Nasken is building for rural hospitals and clinics, how we help small teams, and how our work fits the CMS Rural Health Transformation Program.",
   },
@@ -236,7 +236,7 @@ export const ruralHealth: {
       {
         title: "Plan funded technology projects",
         text: "Our two-week assessment, at a fixed fee, gives you a ranked findings report and a roadmap for scoping grant-funded technology work, with success measures agreed before anything is built.",
-        link: { label: "Book a 30-minute call", href: company.booking },
+        link: { label: "Book a 30-minute scoping call", href: company.booking },
       },
     ],
   },
@@ -711,12 +711,12 @@ export const aboutValues = [
   },
   {
     title: "Primary sources",
-    text: "Our guides link to the rule, law or study behind each claim.",
+    text: "Our guides link to the rules, laws and studies they rely on.",
     link: { href: "/resources", label: "Read the guides" },
   },
   {
     title: "Prove it small first",
-    text: "Work starts with a two-week assessment before any larger commitment.",
+    text: "Work usually starts with a two-week assessment, before any larger commitment.",
     link: { href: "/assessment", label: "About the assessment" },
   },
   {

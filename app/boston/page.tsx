@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
-import { company } from "@/components/company";
 import ServicesSection from "@/components/ServicesSection";
 import { shareImage } from "@/components/seo";
 import { ArrowLink, Container, CtaBand, SectionHeader } from "@/components/ui";
 
-const title = "Healthcare AI Consulting in Boston — Nasken AI";
+const title = "Healthcare AI Consulting in Boston | Nasken";
 
 const description =
   "Boston-based healthcare AI consulting for Massachusetts providers, health tech companies and health insurers: AI governance, document automation and FHIR.";
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: "https://www.nasken.ai/boston",
-    siteName: "Nasken AI",
+    siteName: "Nasken",
     images: [shareImage],
     type: "website",
   },
@@ -117,9 +116,6 @@ export default function BostonPage() {
 
       <CtaBand
         title="Tell us the outcome you need."
-        text="Book a 30-minute call, or send us a message. We reply within 1–2 business days."
-        primary={{ href: company.booking, label: "Book a 30-minute call" }}
-        secondary={{ href: "/contact", label: "Send a message" }}
       />
     </>
   );

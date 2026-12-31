@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
-import { company } from "@/components/company";
 import {
   DownloadButton,
   GuideLayout,
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: "https://www.nasken.ai/resources/ai-inventory-template",
-    siteName: "Nasken AI",
+    siteName: "Nasken",
     images: [shareImage],
     type: "article",
     publishedTime: "2026-12-25",
@@ -288,9 +287,6 @@ export default function AiInventoryTemplatePage() {
 
       <CtaBand
         title="Need help building your inventory?"
-        text="Book a 30-minute call, or send us a message. We reply within 1–2 business days."
-        primary={{ href: company.booking, label: "Book a 30-minute call" }}
-        secondary={{ href: "/contact", label: "Send a message" }}
       />
     </>
   );

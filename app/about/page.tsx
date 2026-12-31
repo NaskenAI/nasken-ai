@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AboutJsonLd } from "@/components/JsonLd";
 import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
 import { pageMetadata } from "@/components/seo";
@@ -14,7 +15,7 @@ import {
 import { ArrowLink, Container, CtaBand, SectionHeader, SmartLink } from "@/components/ui";
 
 export const metadata = pageMetadata({
-  title: "About Nasken: Healthcare AI Engineering in Boston | Nasken",
+  title: "About: Healthcare AI Engineering in Boston | Nasken",
   description:
     "Nasken is a Boston-based AI and data engineering firm working with healthcare providers, health tech companies and health insurers anywhere in the US.",
   path: "/about",
@@ -23,6 +24,7 @@ export const metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <>
+      <AboutJsonLd />
       {/* The mission line becomes the heading once company.ts has it. */}
       <PageHeader
         eyebrow="About"

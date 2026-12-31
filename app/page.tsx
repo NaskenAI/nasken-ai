@@ -1,6 +1,6 @@
 import Hero from "@/components/Hero";
+import { BusinessJsonLd } from "@/components/JsonLd";
 import TechStrip from "@/components/TechStrip";
-import { company } from "@/components/company";
 import { services } from "@/components/servicesData";
 import { articles, founder, howWeWork, industries, teamStatement } from "@/components/siteData";
 import {
@@ -24,6 +24,7 @@ const questions = [
 export default function HomePage() {
   return (
     <>
+      <BusinessJsonLd />
       <Hero />
       <TechStrip />
 
@@ -166,9 +167,6 @@ export default function HomePage() {
 
       <CtaBand
         title="Tell us the outcome you need."
-        text="Book a 30-minute call, or send us a message. We reply within 1–2 business days."
-        primary={{ href: company.booking, label: "Book a 30-minute call" }}
-        secondary={{ href: "/contact", label: "Send a message" }}
       />
     </>
   );

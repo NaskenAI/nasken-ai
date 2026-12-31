@@ -60,7 +60,6 @@ const buttonStyles = {
   dark: "bg-ink text-white hover:bg-ink-800",
   accent: "bg-teal-400 text-ink-950 hover:bg-teal-300",
   outline: "border border-teal-600 text-teal-700 hover:bg-teal-50",
-  outlineOnDark: "border border-white/25 text-white hover:bg-white/10",
 };
 
 export function ButtonLink({
@@ -237,34 +236,30 @@ export function SplitSection({
   );
 }
 
+// One booking button, with a plain email link beneath it.
 export function CtaBand({
   title,
   text = "Pick a time that suits you, or email us. We reply within 1–2 business days.",
-  primary = { href: company.booking, label: bookingLabel },
-  secondary,
 }: {
   title: string;
   text?: string;
-  primary?: { href: string; label: string };
-  secondary?: { href: string; label: string };
 }) {
   return (
-    <section className="bg-ink-900 text-white">
+    <section className="bg-ink-900 text-white print:hidden">
       <Container className="py-20 flex flex-col items-center gap-5 text-center">
         <h2 className="font-display text-3xl md:text-4xl font-extrabold tracking-tight text-balance">
           {title}
         </h2>
         <p className="max-w-2xl text-lg text-ink-200 leading-relaxed">{text}</p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <ButtonLink href={primary.href} variant="accent">
-            {primary.label}
-          </ButtonLink>
-          {secondary && (
-            <ButtonLink href={secondary.href} variant="outlineOnDark">
-              {secondary.label}
-            </ButtonLink>
-          )}
-        </div>
+        <ButtonLink href={company.booking} variant="accent">
+          {bookingLabel}
+        </ButtonLink>
+        <a
+          href={`mailto:${company.email}`}
+          className="inline-flex min-h-11 items-center text-base text-ink-200 underline underline-offset-4 hover:text-white"
+        >
+          {company.email}
+        </a>
       </Container>
     </section>
   );

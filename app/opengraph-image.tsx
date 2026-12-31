@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 // The picture shown when a nasken.ai link is shared (LinkedIn, X, Slack...).
 // Generated at build time, so nothing is loaded from other servers. It applies
 // to every page that doesn't set its own image. Colours match tailwind.config.ts.
-export const alt = "Nasken AI: AI and data engineering for healthcare and health insurance";
+export const alt = "Nasken: AI and data engineering for healthcare and health insurance";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

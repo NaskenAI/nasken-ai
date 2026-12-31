@@ -9,13 +9,13 @@ const description =
   "How Nasken Inc. collects, uses and shares information through nasken.ai, including the contact form.";
 
 export const metadata: Metadata = {
-  title: "Privacy policy — Nasken AI",
+  title: "Privacy policy | Nasken",
   description,
   alternates: {
     canonical: "https://www.nasken.ai/privacy",
   },
   openGraph: {
-    title: "Privacy policy — Nasken AI",
+    title: "Privacy policy | Nasken",
     description,
     url: "https://www.nasken.ai/privacy",
     siteName: "Nasken AI",

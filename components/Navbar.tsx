@@ -64,7 +64,7 @@ export default function Navbar() {
             href={company.booking}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden xl:inline-flex min-h-11 items-center gap-2 rounded-lg bg-ink px-5 text-[15px] font-semibold text-white hover:bg-ink-800 transition-colors"
+            className="hidden xl:inline-flex min-h-11 items-center gap-2 rounded-lg border border-teal-600 px-5 text-[15px] font-semibold text-teal-700 hover:bg-teal-50 transition-colors"
           >
             <CalendarDays size={16} aria-hidden="true" />
             Book a call
@@ -77,7 +77,7 @@ export default function Navbar() {
               href={company.booking}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg bg-ink px-3 text-sm font-semibold text-white"
+              className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg border border-teal-600 px-3 text-sm font-semibold text-teal-700"
             >
               <CalendarDays size={14} aria-hidden="true" />
               Book a call

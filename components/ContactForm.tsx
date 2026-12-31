@@ -146,7 +146,7 @@ export default function ContactForm() {
       </div>
 
       {/* Honeypot — hidden from people, tempting to bots. */}
-      <div className="absolute left-[-9999px] top-0 h-0 w-0 overflow-hidden" aria-hidden="true">
+      <div className="sr-only" aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input
           id="website"
@@ -184,6 +184,7 @@ export default function ContactForm() {
 
       <div className="mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-ink-100">
         <div className="text-xs text-ink-500 leading-relaxed max-w-xs">
+          <p className="mb-1">What happens next: we reply within 1–2 business days.</p>
           <p>
             We handle your details as set out in our{" "}
             {/* New tab, so a half-written message is not lost. */}

@@ -1,7 +1,6 @@
 import { Download } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import PageHeader from "@/components/PageHeader";
-import { company } from "@/components/company";
 import { articles, formatDate, founder } from "@/components/siteData";
 import { ArrowLink, Container, CtaBand, SmallLabel, SmartLink } from "@/components/ui";
 
@@ -95,7 +94,7 @@ function ArticleJsonLd({ path }: { path: string }) {
     mainEntityOfPage: `https://www.nasken.ai${path}`,
     publisher: {
       "@type": "Organization",
-      name: "Nasken AI",
+      name: "Nasken",
       url: "https://www.nasken.ai",
     },
   };
@@ -255,9 +254,6 @@ export function QuestionLayout({
 
       <CtaBand
         title={cta}
-        text="Book a 30-minute call, or send us a message. We reply within 1–2 business days."
-        primary={{ href: company.booking, label: "Book a 30-minute call" }}
-        secondary={{ href: "/contact", label: "Send a message" }}
       />
     </>
   );

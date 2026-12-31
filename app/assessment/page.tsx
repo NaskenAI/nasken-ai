@@ -14,7 +14,7 @@ import {
   SmallLabel,
 } from "@/components/ui";
 
-const title = "Two-Week Healthcare AI Assessment — Nasken AI";
+const title = "Two-Week Healthcare AI Assessment | Nasken";
 
 const description =
   "A fixed-fee, two-week review of your AI plans, data and systems. You get a ranked findings report, a roadmap and a walkthrough call.";
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title,
     description,
     url,
-    siteName: "Nasken AI",
+    siteName: "Nasken",
     images: [shareImage],
     type: "website",
   },
@@ -97,7 +97,7 @@ export default function AssessmentPage() {
             <p className="text-[15px] leading-relaxed text-ink-500">
               The report is yours. Act on it yourselves, with us, or with someone else.
             </p>
-            <ButtonLink href={company.booking}>Book a 30-minute call</ButtonLink>
+            <ButtonLink href={company.booking}>Book a 30-minute scoping call</ButtonLink>
           </aside>
         </Container>
       </section>
@@ -171,9 +171,7 @@ export default function AssessmentPage() {
 
       <CtaBand
         title="Find out where to start."
-        text="Book a 30-minute call. We'll tell you whether an assessment is worth it for you."
-        primary={{ href: company.booking, label: "Book a 30-minute call" }}
-        secondary={{ href: "/contact", label: "Send a message" }}
+        text="Book a 30-minute scoping call. We'll tell you whether an assessment is worth it for you."
       />
     </>
   );

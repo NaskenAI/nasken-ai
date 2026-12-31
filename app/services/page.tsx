@@ -3,7 +3,6 @@ import { shareImage } from "@/components/seo";
 import AgencyQuestions from "@/components/AgencyQuestions";
 import PageHeader from "@/components/PageHeader";
 import WorkDelivered from "@/components/WorkDelivered";
-import { company } from "@/components/company";
 import { services } from "@/components/servicesData";
 import { engagementModels, teamStatement } from "@/components/siteData";
 import {
@@ -22,14 +21,14 @@ const description =
   "Three services for healthcare and health insurance: AI readiness and governance, workflow and document automation, and FHIR data engineering.";
 
 export const metadata: Metadata = {
-  title: "Healthcare AI Governance, Automation and FHIR — Nasken AI",
+  title: "Healthcare AI Governance, Automation and FHIR | Nasken",
   description,
   alternates: { canonical: "https://www.nasken.ai/services" },
   openGraph: {
-    title: "Healthcare AI Governance, Automation and FHIR — Nasken AI",
+    title: "Healthcare AI Governance, Automation and FHIR | Nasken",
     description,
     url: "https://www.nasken.ai/services",
-    siteName: "Nasken AI",
+    siteName: "Nasken",
     images: [shareImage],
     type: "website",
   },
@@ -124,8 +123,6 @@ export default function ServicesPage() {
       <CtaBand
         title="Not sure which service fits?"
         text="Start with the two-week assessment. It tells you where AI will pay off and what to fix first."
-        primary={{ href: company.booking, label: "Book a 30-minute call" }}
-        secondary={{ href: "/contact", label: "Send a message" }}
       />
     </>
   );

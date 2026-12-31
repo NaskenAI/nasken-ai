@@ -1,5 +1,4 @@
 import PageHeader from "@/components/PageHeader";
-import { company } from "@/components/company";
 import {
   DownloadButton,
   GuideLayout,
@@ -283,9 +282,6 @@ export default function VendorQuestionsPage() {
 
       <CtaBand
         title="Choosing an AI tool?"
-        text="Book a 30-minute call, or send us a message. We reply within 1–2 business days."
-        primary={{ href: company.booking, label: "Book a 30-minute call" }}
-        secondary={{ href: "/contact", label: "Send a message" }}
       />
     </>
   );

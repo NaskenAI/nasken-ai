@@ -7,8 +7,13 @@ export const shareImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "Nasken AI: AI and data engineering for healthcare and health insurance",
+  alt: "Nasken: AI and data engineering for healthcare and health insurance",
 };
+
+// Names only the published services. Update if a service is published.
+// Kept under about 155 characters so search results show it whole.
+export const siteDescription =
+  "AI governance, document automation and FHIR data engineering for healthcare providers, health tech companies and health insurers anywhere in the US.";
 
 // Metadata for an ordinary page. `path` starts with a slash.
 export function pageMetadata({
@@ -57,7 +62,7 @@ export function articleMetadata({
       title,
       description,
       url,
-      siteName: "Nasken AI",
+      siteName: "Nasken",
       images: [shareImage],
       type: "article",
       publishedTime: date,

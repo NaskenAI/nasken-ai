@@ -37,7 +37,7 @@ export function generateMetadata({ params }: Props): Metadata {
       title: c.metaTitle,
       description: c.metaDescription,
       url,
-      siteName: "Nasken AI",
+      siteName: "Nasken",
       images: [shareImage],
       type: "website",
     },
@@ -76,7 +76,7 @@ export default function CustomerPage({ params }: Props) {
             <p className="text-[15px] leading-relaxed text-ink-500">
               Tell us the problem. If we are not the right people, we will say so.
             </p>
-            <ButtonLink href={company.booking}>Book a 30-minute call</ButtonLink>
+            <ButtonLink href={company.booking}>Book a 30-minute scoping call</ButtonLink>
             <div className="border-t border-ink-100 pt-4">
               <SmallLabel>Read first</SmallLabel>
               <div className="flex flex-col items-start gap-1 pt-1">
@@ -191,9 +191,6 @@ export default function CustomerPage({ params }: Props) {
 
       <CtaBand
         title="Tell us what is slowing you down."
-        text="Book a 30-minute call, or send us a message. We reply within 1–2 business days."
-        primary={{ href: company.booking, label: "Book a 30-minute call" }}
-        secondary={{ href: "/contact", label: "Send a message" }}
       />
     </>
   );
