@@ -712,6 +712,38 @@ export const principles = [
   },
 ];
 
+// Shown on /services and the /for pages. Two or three true sentences each.
+export const agencyQuestions = [
+  {
+    q: "How do you handle PHI?",
+    a: "We sign a business associate agreement before we handle any. PHI stays in US-region cloud accounts that you own, and everyone with access is named in the statement of work.",
+  },
+  {
+    q: "Who will do the work?",
+    a: teamStatement,
+  },
+  {
+    q: "Who owns the code and data at the end?",
+    a: "You do. We work in your own cloud account, so the code and data are already there when the project ends.",
+  },
+  {
+    q: "How do you price?",
+    a: "The two-week assessment is a fixed fee agreed before work starts. After that, each phase has its own fixed fee, agreed once the scope is clear.",
+  },
+  {
+    q: "How do you meet accessibility requirements?",
+    a: "Software we deliver is built to the Web Content Accessibility Guidelines (WCAG) 2.1, level AA.",
+  },
+  {
+    q: "Which standards do you work with?",
+    a: "FHIR and HL7 v2 for health data, and WCAG 2.1 AA for accessibility.",
+  },
+  {
+    q: "Can you work as a subcontractor?",
+    a: "Yes. We work as a prime contractor, a subcontractor or a teaming partner.",
+  },
+];
+
 export const faqs = [
   {
     q: "What does it cost?",

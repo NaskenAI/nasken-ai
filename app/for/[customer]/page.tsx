@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import AgencyQuestions from "@/components/AgencyQuestions";
 import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
 import { customers } from "@/components/customersData";
@@ -185,6 +186,8 @@ export default function CustomerPage({ params }: Props) {
           </dl>
         </Container>
       </section>
+
+      <AgencyQuestions />
 
       <CtaBand
         title="Tell us what is slowing you down."
