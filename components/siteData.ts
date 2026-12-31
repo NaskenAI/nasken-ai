@@ -679,41 +679,18 @@ export const partnerPrograms = [
   "OpenAI Partner Network",
 ];
 
-// Platforms we have delivered work on, shown in a strip under the home page
-// hero, grouped by kind. Plain text only: no logos or badges. A `note` states
-// a partner-program membership in the program's own name, and only for a
-// program that has accepted Nasken (AWS, Microsoft and OpenAI as of December
-// 2026). Add one for Anthropic only after its program accepts Nasken. Recheck
-// each note against the program's partner portal before editing.
-export type TechItem = { name: string; note?: string };
+// The strip under the home page hero. Plain text only: no logos or badges.
+// Platforms are ones we have delivered work on. Google Cloud and Anthropic
+// stay under `platforms`: they are not partners.
+export const modelProviders = ["OpenAI", "Anthropic"];
 
-export const technologies: {
-  label: string;
-  groups: { label: string; items: TechItem[] }[];
-} = {
-  label: "Technology we work with",
-  groups: [
-    {
-      label: "Cloud platforms",
-      items: [
-        { name: "AWS", note: "AWS Partner Network member" },
-        { name: "Microsoft Azure", note: "Microsoft AI Cloud Partner Program member" },
-        { name: "Google Cloud" },
-      ],
-    },
-    {
-      label: "AI models",
-      items: [
-        { name: "OpenAI", note: "OpenAI Partner Network member" },
-        { name: "Anthropic" },
-      ],
-    },
-    {
-      label: "Health data standards",
-      items: [{ name: "FHIR" }, { name: "HL7 v2" }],
-    },
-  ],
-};
+export const techStrip: { label: string; items: string[] }[] = [
+  { label: "Partner programs", items: partnerPrograms },
+  {
+    label: "Platforms we build on",
+    items: ["AWS", "Microsoft Azure", "Google Cloud", ...modelProviders],
+  },
+];
 
 export const principles = [
   {
