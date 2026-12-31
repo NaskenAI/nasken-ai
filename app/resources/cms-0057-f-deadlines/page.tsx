@@ -20,7 +20,7 @@ const description =
 const url = "https://www.nasken.ai/resources/cms-0057-f-deadlines";
 const templateHref = "/templates/cms-0057-f-readiness-checklist.xlsx";
 
-// Checked against these sources on December 25, 2026. Recheck them before
+// Checked against these sources on December 31, 2026. Recheck them before
 // changing any date, and check whether CMS-0062-P has been finalized.
 const factSheetHref =
   "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f";
@@ -36,9 +36,9 @@ const stateScopeHref =
 const drugRuleHref =
   "https://www.federalregister.gov/documents/2026/04/14/2026-07205/medicare-and-medicaid-programs-patient-protection-and-affordable-care-act-interoperability-standards";
 const clinicianMeasureHref =
-  "https://www.hklaw.com/en/insights/publications/2026/11/cms-issues-cy-2027-medicare-physician-fee-schedule-final-rule";
+  "https://www.federalregister.gov/documents/2026/11/09/2026-22743/medicare-and-medicaid-programs-cy-2027-payment-policies-under-the-physician-fee-schedule-and-other";
 const hospitalMeasureHref =
-  "https://www.hklaw.com/en/insights/publications/2026/08/cms-releases-fiscal-year-2027-ipps-and-ltch-final-rule";
+  "https://www.federalregister.gov/documents/2026/08/04/2026-15833/medicare-program-hospital-inpatient-prospective-payment-systems-for-acute-care-hospitals-ipps-and";
 
 export const metadata: Metadata = {
   title,
@@ -69,7 +69,7 @@ const dates = [
   ],
   [
     "Plans on a federally-facilitated Exchange",
-    "January 1, 2026. The decision times don't apply",
+    "First plan year starting on or after January 1, 2026. The decision times don't apply",
     "First plan year starting on or after January 1, 2027",
   ],
   [
@@ -127,7 +127,7 @@ export default function CmsDeadlinesPage() {
             <span className="whitespace-nowrap">CMS-0057-F</span> deadlines by plan type
           </>
         }
-        description="The federal prior authorization rule has two sets of dates. Decision times and denial reasons started in 2026, and the data-sharing APIs are due from January 1, 2027. Your exact date depends on your type of plan."
+        description="The federal prior authorization rule has two sets of dates. Decision times and denial reasons have compliance dates in 2026, and the data-sharing APIs in 2027. Your exact date depends on your type of plan."
       />
 
       <GuideLayout
@@ -156,8 +156,8 @@ export default function CmsDeadlinesPage() {
           </p>
           <p>
             For Medicaid managed care, look up the rating period in your contract with the
-            state. A plan whose rating period starts on July 1 has until July 1, 2027 for
-            the APIs. The rule also leaves it to the state to ask members for permission to
+            state. For a plan whose rating period starts on July 1, the compliance date for the
+            APIs is July 1, 2027. The rule also leaves it to the state to ask members for permission to
             exchange their data between insurers.
           </p>
         </div>
@@ -187,7 +187,7 @@ export default function CmsDeadlinesPage() {
           <ul className={listClass}>
             <li>
               Urgent requests get a decision within 72 hours, and standard requests within 7
-              calendar days.
+              calendar days. This one {"doesn't"} apply to federally-facilitated Exchange plans.
             </li>
             <li>
               Every denial gives a specific reason, however the request was sent.
@@ -206,7 +206,13 @@ export default function CmsDeadlinesPage() {
           <p>
             The rule leaves out drugs. In April 2026, CMS{" "}
             <TextLink href={drugRuleHref}>proposed</TextLink> similar requirements for them
-            (<span className="whitespace-nowrap">CMS-0062-P</span>). We found no final version as of December 25, 2026.
+            (<span className="whitespace-nowrap">CMS-0062-P</span>). In August 2026, it{" "}
+            <TextLink href={hospitalMeasureHref}>finalized</TextLink> only the updated technical
+            standards from that proposal. Check the{" "}
+            <TextLink href="https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=%22CMS-0062%22">
+              Federal Register
+            </TextLink>{" "}
+            for a final rule on drugs.
           </p>
         </div>
 
@@ -248,10 +254,10 @@ export default function CmsDeadlinesPage() {
           <p>
             The rule {"doesn't"} make you use these APIs. Medicare does have a related
             measure, Electronic Prior Authorization, in its Promoting Interoperability
-            programs. It is an optional bonus in 2027 and required from 2028, both for{" "}
+            programs. It is an optional bonus for the 2027 reporting period and required for 2028 onward, both for{" "}
             <TextLink href={clinicianMeasureHref}>clinicians in MIPS</TextLink> and for{" "}
             <TextLink href={hospitalMeasureHref}>hospitals</TextLink>. Older articles say it
-            is required from 2027; CMS changed that this year.
+            is required for 2027; CMS changed that in its 2026 rules.
           </p>
         </div>
 

@@ -54,7 +54,7 @@ const rules = [
   {
     who: "Medicare Advantage and Medicaid plans",
     title: "Federal rule CMS-0057-F",
-    text: "Medicare Advantage plans need prior authorization and data-sharing APIs in place by January 1, 2027. For Medicaid managed care plans, the date is the first rating period starting on or after that day.",
+    text: "The rule requires prior authorization and data-sharing APIs. The compliance date for Medicare Advantage plans is January 1, 2027. For Medicaid managed care plans, it is the first rating period starting on or after that day.",
     help: "We build and test the FHIR interfaces, and report on the quality of the data behind them.",
     guide: {
       label: "Your dates and a free checklist",

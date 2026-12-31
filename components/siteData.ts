@@ -342,7 +342,7 @@ export const ruralHealth: {
         href: "https://secure.in.gov/grow-rural-health/files/Appendix-1-CMS-NOFO.pdf",
       },
     ],
-    checked: "Checked December 28, 2026.",
+    checked: "Last checked December 28, 2026.",
   },
   funding: {
     title: "Other federal funding for rural health technology",
@@ -351,11 +351,11 @@ export const ruralHealth: {
     items: [
       {
         title: "FCC Rural Health Care Program: Healthcare Connect Fund",
-        text: "A flat 65% discount on eligible broadband and telecommunications services for eligible rural health care providers, applying alone or as a consortium. The filing window for July 2027 to June 2028 runs from December 1, 2026 to April 1, 2027.",
+        text: "A flat 65% discount on eligible broadband and telecommunications services for eligible rural health care providers, applying alone or as a consortium. The filing window for funding year 2027 (July 2027 to June 2028) is December 1, 2026 to April 1, 2027. USAC lists the window for each later year.",
         links: [
           {
-            label: "USAC: Rural Health Care Program",
-            href: "https://www.usac.org/rural-health-care/",
+            label: "USAC: funding year dates and filing windows",
+            href: "https://www.usac.org/rural-health-care/additional-program-guidance/funding-year-overview/",
           },
           {
             label: "FCC: summary of the Rural Health Care Program",
@@ -365,7 +365,7 @@ export const ruralHealth: {
       },
       {
         title: "USDA Distance Learning and Telemedicine Grants",
-        text: "Grants for telemedicine equipment, hardware, network components and software in rural communities of 20,000 or fewer residents. About $27 million was available in the 2026 round, which closed June 30, 2026. USDA isn't taking applications at the moment; check its page for any future round.",
+        text: "Grants for telemedicine equipment, hardware, network components and software in rural communities of 20,000 or fewer residents. About $27 million was available in the 2026 round, which closed on June 30, 2026. Check USDA's page for any later round.",
         links: [
           {
             label: "USDA: Distance Learning and Telemedicine Grants",
@@ -375,7 +375,7 @@ export const ruralHealth: {
       },
     ],
     text: "If you're applying, we can help scope the technology side of the project.",
-    checked: "Checked December 28, 2026.",
+    checked: "Last checked December 31, 2026.",
   },
   monitoringRules: {
     title: "Remote patient monitoring: Medicare rules for rural clinics",
@@ -383,8 +383,8 @@ export const ruralHealth: {
       "If you're planning remote monitoring, these Medicare rules shape how the program runs.",
     points: [
       "Rural health clinics and federally qualified health centers can bill Medicare separately for remote patient monitoring, with the patient's consent and an established patient relationship.",
-      "From January 1, 2027, remote monitoring has to begin with a separately billable initiating visit, and the clinician has to discuss monitoring with the patient at that visit.",
-      "A rule requiring monitoring to be done by clinical staff the practice employs has been delayed until January 1, 2029. Until then, practices can keep working with outside monitoring vendors.",
+      "Under the 2027 rule (effective January 1, 2027), new remote monitoring has to begin with a separately billable initiating visit, and the clinician has to discuss monitoring with the patient at that visit. Patients already being monitored before that date don't need one.",
+      "A rule requiring monitoring to be done by clinical staff the practice employs takes effect on January 1, 2029. Outside monitoring vendors are allowed through December 31, 2028, under Medicare's existing billing and supervision rules.",
     ],
     note: "Rural health clinics and health centers are paid under their own Medicare rules. This is a summary, not billing advice, so confirm with your Medicare administrative contractor how these rules apply to you before you bill.",
     sources: [
@@ -405,7 +405,7 @@ export const ruralHealth: {
         href: "https://www.forvismazars.us/forsights/2026/12/what-the-2027-medicare-pfs-final-rule-means-for-rhcs",
       },
     ],
-    checked: "Checked December 28, 2026.",
+    checked: "Last checked December 31, 2026.",
   },
   questions: {
     title: "Questions rural teams ask",

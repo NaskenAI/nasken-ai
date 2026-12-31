@@ -163,7 +163,7 @@ export default function NewEnglandPage() {
             })}
           </div>
           <div className="max-w-3xl">
-            <Sources items={sources} checked="Checked December 28, 2026." />
+            <Sources items={sources} checked="Last checked December 28, 2026." />
           </div>
         </Container>
       </section>
