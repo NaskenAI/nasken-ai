@@ -502,7 +502,7 @@ export const industries: Industry[] = [
     description: "Health plans and managed care organizations.",
     problems: [
       "Prior authorization requests and claims documents handled by hand",
-      "FHIR APIs required under CMS-0057 from January 2027",
+      "FHIR APIs required under CMS-0057 (compliance date: January 1, 2027)",
       "AI governance that state insurance regulators can review, such as under the NAIC model bulletin",
       "Member and provider data from many sources that doesn't match",
     ],
