@@ -3,7 +3,7 @@ import { shareImage } from "@/components/seo";
 import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
 import { services } from "@/components/servicesData";
-import { engagementModels } from "@/components/siteData";
+import { engagementModels, teamStatement } from "@/components/siteData";
 import {
   ArrowLink,
   BulletList,
@@ -39,7 +39,7 @@ export default function ServicesPage() {
       <PageHeader
         eyebrow="Services"
         title="Three services for healthcare and health insurance"
-        description="Each service starts with a defined first step and a result agreed before work begins. Where we have published work you can inspect, it's linked."
+        description="Each service starts with a defined first step and a result agreed before work begins. Where we have published work you can inspect, it's linked. We work with clients in any US state."
         links={services.map((s) => ({ href: `#${s.slug}`, label: s.title }))}
       />
 
@@ -101,6 +101,7 @@ export default function ServicesPage() {
                 </div>
               ))}
             </dl>
+            <p className="text-[15px] text-ink-700 leading-relaxed">{teamStatement}</p>
             <ArrowLink href="/assessment">About the two-week assessment</ArrowLink>
           </div>
           <div className="lg:col-span-5 rounded-xl border border-ink-100 bg-white p-7 space-y-4">

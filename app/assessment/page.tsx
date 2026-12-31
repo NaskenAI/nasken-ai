@@ -67,7 +67,7 @@ export default function AssessmentPage() {
       <PageHeader
         eyebrow="Where to start"
         title="A two-week healthcare AI assessment"
-        description="We review your AI plans, data and systems, then tell you what to fix and what to build first. We agree a fixed fee before we start."
+        description="We review your AI plans, data and systems, then tell you what to fix and what to build first. We agree a fixed fee before we start. We work with clients in any US state."
       />
 
       <section className="py-16 md:py-20">

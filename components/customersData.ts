@@ -1,7 +1,7 @@
 // Pages for each type of customer, served at /for/<slug>.
 //
 // Rules for this file:
-// - Healthcare organizations and health insurers only.
+// - These pages are for healthcare organizations and health insurers.
 // - Describe work we can do and how it starts. No clients, results or metrics
 //   that are not documented, and no durations beyond those in siteData.ts.
 
@@ -138,7 +138,7 @@ export const customers: Customer[] = [
     name: "clinics and hospitals",
     title: "AI consulting for clinics and hospitals",
     intro:
-      "We help clinics and hospitals decide which AI tools to use, check that they work, and stop staff typing the same information twice.",
+      "We help clinics and hospitals decide which AI tools to use, check that they work, and stop staff typing the same information twice. We work with clients in any US state.",
     signs: [
       "Staff already use AI tools, and nobody has set the rules.",
       "You use an AI scribe, or are about to, and don't know how often its notes are wrong.",
@@ -208,7 +208,7 @@ export const customers: Customer[] = [
     name: "health tech companies",
     title: "FHIR and AI engineers for health tech companies",
     intro:
-      "We help health tech companies connect to health record systems, test AI features before customers see them, and keep building while they hire.",
+      "We help health tech companies connect to health record systems, test AI features before customers see them, and keep building while they hire. We work with clients in any US state.",
     signs: [
       "A customer wants you to connect to their health record system, and nobody on the team has done it.",
       "You are about to launch an AI feature and can't say how often it is wrong.",

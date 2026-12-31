@@ -34,8 +34,8 @@ export default function IndustriesPage() {
     <>
       <PageHeader
         eyebrow="Industries"
-        title="Healthcare, and only healthcare"
-        description="We work with healthcare providers, health tech companies and health insurers, with a particular commitment to rural hospitals and clinics. Each has its own problems, data and rules."
+        title="Focused on healthcare and public health"
+        description="We also take on software and AI projects outside healthcare. We work with healthcare providers, health tech companies and health insurers, with a particular commitment to rural hospitals and clinics. Each has its own problems, data and rules."
         links={industries.map((i) => ({ href: `#${i.slug}`, label: i.title }))}
       />
 

@@ -3,7 +3,7 @@ import TechStrip from "@/components/TechStrip";
 import { company } from "@/components/company";
 import { questions } from "@/components/resourcesData";
 import { services } from "@/components/servicesData";
-import { founder, howWeWork, industries } from "@/components/siteData";
+import { founder, howWeWork, industries, teamStatement } from "@/components/siteData";
 import {
   ArrowLink,
   BulletList,
@@ -148,6 +148,7 @@ export default function HomePage() {
               Led by {founder.name}, with 13+ years of software engineering at
               Bosch, Oracle and Meta.
             </p>
+            <p className="text-base text-ink-700 leading-relaxed">{teamStatement}</p>
           </div>
           <ButtonLink href="/about" variant="outline">
             About Nasken

@@ -33,7 +33,7 @@ export default function ContactPage() {
               Tell us the outcome you need
             </h1>
             <p className="text-lg text-ink-700 leading-relaxed">
-              {"Book a 30-minute call, or send a message and we'll reply within 1–2 business days."}
+              {"Book a 30-minute call, or send a message and we'll reply within 1–2 business days. We work with clients in any US state."}
             </p>
 
             <div className="space-y-3">

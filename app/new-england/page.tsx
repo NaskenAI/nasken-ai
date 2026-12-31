@@ -56,7 +56,7 @@ const states: StateCard[] = [
     state: "Massachusetts",
     insurers:
       "Massachusetts adopted the NAIC model bulletin as Bulletin 2024-10 in December 2024.",
-    link: { label: "Healthcare AI in Massachusetts", href: "/boston" },
+    link: { label: "Healthcare AI in Boston", href: "/boston" },
   },
   {
     state: "New Hampshire",
@@ -117,7 +117,7 @@ export default function NewEnglandPage() {
       <PageHeader
         eyebrow="New England"
         title="Healthcare AI consulting across New England"
-        description="Nasken is a Boston-based AI and data engineering firm that works only in healthcare. We help providers, health tech companies and health insurers across New England choose, build and govern AI. We also work with clients anywhere in the US."
+        description="Nasken is a Boston-based AI and data engineering firm focused on healthcare and public health. We also take on software and AI projects outside healthcare. We help providers, health tech companies and health insurers across New England choose, build and govern AI. We also work with clients anywhere in the US."
       />
 
       {/* State by state */}

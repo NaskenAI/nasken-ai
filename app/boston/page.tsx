@@ -5,7 +5,7 @@ import ServicesSection from "@/components/ServicesSection";
 import { shareImage } from "@/components/seo";
 import { ArrowLink, Container, CtaBand, SectionHeader } from "@/components/ui";
 
-const title = "Healthcare AI Consulting in Massachusetts — Nasken AI";
+const title = "Healthcare AI Consulting in Boston — Nasken AI";
 
 const description =
   "Boston-based healthcare AI consulting for Massachusetts providers, health tech companies and health insurers: AI governance, document automation and FHIR.";
@@ -73,7 +73,7 @@ export default function BostonPage() {
       <PageHeader
         eyebrow="Boston, Massachusetts"
         title="Healthcare AI consulting in Boston and across Massachusetts"
-        description="Nasken is a Boston-based AI and data engineering firm that works only in healthcare. We help Massachusetts providers, health tech companies and health insurers choose, build and govern AI. We also work with clients anywhere in the US."
+        description="Nasken is a Boston-based AI and data engineering firm focused on healthcare and public health. We also take on software and AI projects outside healthcare. We help Massachusetts providers, health tech companies and health insurers choose, build and govern AI. We also work with clients anywhere in the US."
       />
 
       {/* Rules */}
@@ -108,7 +108,7 @@ export default function BostonPage() {
       </section>
 
       <ServicesSection
-        title="What our Boston healthcare AI consultants do"
+        title="What our healthcare AI engineers do"
         rural={{
           lead: "Rural Massachusetts:",
           text: "we scope and price work to fit small hospital and clinic teams, and our guides and open-source tools are free to use.",
