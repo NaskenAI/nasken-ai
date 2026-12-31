@@ -574,18 +574,68 @@ export const dataHandling = [
   },
 ];
 
+// How we describe the team everywhere. Don't state a headcount or name team
+// members.
+export const teamStatement =
+  "Nasken is founder-led, with a team of senior engineers. Everyone who will work on your project is named in the statement of work.";
+
 export const founder = {
-  name: "Sandesh GV",
-  role: "founder",
+  name: "Sandesh Gubbi Virupaksha",
+  // The name on LinkedIn, shown once on /about.
+  shortName: "Sandesh GV",
+  role: "founder and CEO",
+  // Used under every guide.
+  byline: "Sandesh Gubbi Virupaksha, founder, Nasken Inc., IEEE Senior Member",
   linkedin: "https://www.linkedin.com/in/sandeshgv/",
-  facts: [
-    "13+ years of software engineering at Bosch, Oracle and Meta",
-    "IEEE Senior Member",
-    "Member of the HIMSS digital transformation committee",
-  ],
-  // Path to a photo in /public, e.g. "/founder.jpg". Leave empty for none.
+  // Why this work, in the founder's own words. Empty is not shown.
+  why: "",
+  // Path to a photo in /public, e.g. "/founder.jpg". Empty is not shown.
   photo: "",
 };
+
+// Add `href` when there is a public page that proves the credential.
+export const credentials: { text: string; href?: string }[] = [
+  { text: "13+ years of software engineering at Bosch, Oracle and Meta" },
+  { text: "Oracle: designed fraud call detection for Oracle Communications Security Shield" },
+  { text: "Meta: technical lead for Instagram Reminder Ads" },
+  { text: "IEEE Senior Member" },
+  { text: "Member of the HIMSS digital transformation committee" },
+  { text: "Peer reviewer for JMIR" },
+  { text: "Filed comments on federal health regulations (CMS and FDA)" },
+  { text: "MS in Engineering, UMass Amherst" },
+  { text: "Public Leadership Credential, Harvard Kennedy School" },
+  { text: "Co-founder and President, Center for Responsible AI in Education (CRAIE)" },
+];
+
+// Small projects, all live and in daily use. No client names or locations.
+// The optional details are shown only once they are filled in.
+export type Project = {
+  title: string;
+  problem?: string;
+  built?: string;
+  stack?: string;
+  duration?: string;
+};
+
+export const projects: Project[] = [
+  { title: "A website system for a clinic" },
+  { title: "An AI-assisted mail-handling workflow for an office operator" },
+  { title: "An internal attendance app" },
+];
+
+// Newest first. Add an item only with its real date.
+export const milestones = [
+  { date: "December 2026", text: "SAM.gov registration active" },
+  { date: "July 2025", text: "Nasken Inc. incorporated" },
+];
+
+// Programs that have accepted Nasken, under their own names. Anthropic and
+// Google Cloud are platforms we build on, never partners.
+export const partnerPrograms = [
+  "AWS Partner Network",
+  "Microsoft AI Cloud Partner Program",
+  "OpenAI Partner Network",
+];
 
 // Platforms we have delivered work on, shown in a strip under the home page
 // hero, grouped by kind. Plain text only: no logos or badges. A `note` states

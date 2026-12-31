@@ -3,7 +3,7 @@ import { shareImage } from "@/components/seo";
 import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
-import { founder, principles } from "@/components/siteData";
+import { credentials, founder, principles } from "@/components/siteData";
 import {
   ArrowLink,
   Container,
@@ -56,8 +56,8 @@ export default function AboutPage() {
               {founder.name}, {founder.role}
             </h2>
             <ul className="list-disc pl-5 space-y-1.5 text-[17px] text-ink-700 leading-relaxed marker:text-teal-500">
-              {founder.facts.map((f) => (
-                <li key={f}>{f}</li>
+              {credentials.map((c) => (
+                <li key={c.text}>{c.text}</li>
               ))}
             </ul>
             <ArrowLink href={founder.linkedin}>LinkedIn profile</ArrowLink>

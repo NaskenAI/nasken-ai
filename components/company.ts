@@ -12,6 +12,26 @@ export const company = {
   github: "https://github.com/NaskenAI",
   tagline:
     "AI and data engineering for healthcare and health insurance. Boston, Massachusetts.",
+
+  // Facts shown on /about, /government, the capability statement and the
+  // footer. An empty value is not known yet, and is left off every page.
+  // Fill one in only from the official record, such as SAM.gov.
+  founded: "2025",
+  base: "Boston, Massachusetts",
+  registeredIn: "Massachusetts and California",
+  serviceArea: "We work with clients in any US state",
+  contractEmail: "sandeshgv@nasken.ai",
+  phone: "",
+  address: "", // the same address as SAM.gov
+  securityContact: "",
+  mission: "",
+  sam: "Active registration, approved December 28, 2026",
+  uei: "",
+  cage: "",
+  naics: [] as string[],
+  commbuys: "Registered vendor",
+  sbpp: "",
+  contracting: "Prime contractor, subcontractor or teaming partner",
 };
 
 // "Last updated" dates for the legal pages. Update the matching one when a
