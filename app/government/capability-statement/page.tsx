@@ -68,7 +68,7 @@ export default function CapabilityStatementPage() {
           <h1 className="font-display text-4xl font-extrabold tracking-tight text-ink print:text-[22pt]">
             {company.legalName}
           </h1>
-          <p className="max-w-3xl text-lg print:text-[10.5pt]">
+          <p className="max-w-3xl text-lg print:max-w-none print:text-[10pt] print:leading-snug">
             AI and data engineering for healthcare and public health. Based in Boston.{" "}
             {company.serviceArea}.
           </p>

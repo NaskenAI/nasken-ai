@@ -126,14 +126,23 @@ export function GuideTable({
   head,
   rows,
   compact = false,
+  label,
 }: {
   head: string[];
   rows: ReactNode[][];
   compact?: boolean;
+  // Names the table for screen readers. Set it when a page repeats a `head`.
+  label?: string;
 }) {
   const pad = compact ? "px-2.5 py-3 sm:px-5" : "px-5 py-3";
   return (
-    <div className="overflow-x-auto rounded-xl border border-ink-100">
+    // Focusable, so people using a keyboard can scroll it sideways.
+    <div
+      className="overflow-x-auto rounded-xl border border-ink-100"
+      role="region"
+      aria-label={`Table: ${label ?? head.join(", ")}`}
+      tabIndex={0}
+    >
       <table
         className={`w-full text-left text-[15px] ${
           head.length > 2 && !compact ? "min-w-[640px]" : ""

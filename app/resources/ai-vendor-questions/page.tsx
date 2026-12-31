@@ -221,7 +221,7 @@ export default function VendorQuestionsPage() {
           {areas.map((a) => (
             <div key={a.area} className="space-y-3 pt-2">
               <h3 className="text-xl font-bold text-ink">{a.area}</h3>
-              <GuideTable head={["Question", "A good answer"]} rows={a.questions} />
+              <GuideTable head={["Question", "A good answer"]} rows={a.questions} label={a.area} />
             </div>
           ))}
         </div>
