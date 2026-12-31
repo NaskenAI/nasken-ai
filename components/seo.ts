@@ -10,6 +10,32 @@ export const shareImage = {
   alt: "Nasken AI: AI and data engineering for healthcare and health insurance",
 };
 
+// Metadata for an ordinary page. `path` starts with a slash.
+export function pageMetadata({
+  title,
+  description,
+  path,
+}: {
+  title: string;
+  description: string;
+  path: string;
+}): Metadata {
+  const url = `https://www.nasken.ai${path}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "Nasken",
+      images: [shareImage],
+      type: "website",
+    },
+  };
+}
+
 // Metadata for a guide or question page. `path` starts with a slash.
 export function articleMetadata({
   title,

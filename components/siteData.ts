@@ -629,6 +629,38 @@ export const milestones = [
   { date: "July 2025", text: "Nasken Inc. incorporated" },
 ];
 
+// What we do, in one line each, for /government and the capability statement.
+export const competencies = [
+  "AI readiness and governance: an inventory of AI uses, risk ratings, policies and review steps",
+  "Workflow and document automation, with a person reviewing anything consequential",
+  "FHIR and HL7 v2 interfaces, mapping and testing",
+  "Converting legacy spreadsheet and CSV data to FHIR, with a data-quality report",
+  "Testing AI tools, including error rates measured on your own cases",
+  "Software built to WCAG 2.1 AA",
+];
+
+export const differentiators = [
+  "Founder-led, with a team of senior engineers",
+  "Everyone who will work on the project is named in the statement of work",
+  "The client owns the code and data",
+  "Client data stays in US-region cloud accounts that the client owns",
+  "Two-week, fixed-fee assessment before any larger commitment",
+];
+
+// The registrations and codes a contracting officer looks for.
+export const registrations = [
+  { label: "Legal entity", value: `${company.legalName}, ${company.incorporation}` },
+  { label: "Registered in", value: company.registeredIn },
+  { label: "SAM.gov", value: company.sam },
+  { label: "UEI", value: company.uei },
+  { label: "CAGE", value: company.cage },
+  { label: "NAICS", value: company.naics.join(", ") },
+  { label: "COMMBUYS", value: company.commbuys },
+  { label: "SBPP", value: company.sbpp },
+  { label: "Address", value: company.address },
+  { label: "Contract role", value: company.contracting },
+];
+
 // Programs that have accepted Nasken, under their own names. Anthropic and
 // Google Cloud are platforms we build on, never partners.
 export const partnerPrograms = [

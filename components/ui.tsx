@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { company } from "@/components/company";
 
 // Small building blocks shared by the pages. Colours come from the ink and
 // teal scales in tailwind.config.ts.
@@ -18,6 +19,9 @@ export function Container({
     </div>
   );
 }
+
+// The one main call to action across the site.
+export const bookingLabel = "Book a 30-minute scoping call";
 
 const isInternal = (href: string) => href.startsWith("/") || href.startsWith("#");
 
@@ -171,6 +175,22 @@ export function Chip({
   );
 }
 
+// Label and value pairs, such as registrations. Rows with no value are left out.
+export function FactList({ facts }: { facts: { label: string; value: ReactNode }[] }) {
+  return (
+    <dl className="divide-y divide-ink-100 border-y border-ink-100">
+      {facts
+        .filter((f) => f.value)
+        .map((f) => (
+          <div key={f.label} className="grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[12rem_1fr]">
+            <dt className="text-[15px] font-bold text-ink">{f.label}</dt>
+            <dd className="text-base leading-relaxed text-ink-700">{f.value}</dd>
+          </div>
+        ))}
+    </dl>
+  );
+}
+
 export function SmallLabel({ children }: { children: ReactNode }) {
   return (
     <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-ink-500">
@@ -219,13 +239,13 @@ export function SplitSection({
 
 export function CtaBand({
   title,
-  text,
-  primary,
+  text = "Pick a time that suits you, or email us. We reply within 1–2 business days.",
+  primary = { href: company.booking, label: bookingLabel },
   secondary,
 }: {
   title: string;
-  text: string;
-  primary: { href: string; label: string };
+  text?: string;
+  primary?: { href: string; label: string };
   secondary?: { href: string; label: string };
 }) {
   return (

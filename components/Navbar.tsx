@@ -31,7 +31,7 @@ export default function Navbar() {
     pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-ink-100">
+    <header className="sticky top-0 z-50 bg-white border-b border-ink-100 print:hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="flex items-center justify-between gap-6 h-[72px]">
           <Link href="/" className="flex items-center gap-2.5 shrink-0">

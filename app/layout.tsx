@@ -104,7 +104,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <Navbar />
-        <main id="main" className="min-h-screen">
+        <main id="main" className="min-h-screen print:min-h-0">
           {children}
         </main>
         <Footer />

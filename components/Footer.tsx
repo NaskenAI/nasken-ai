@@ -8,7 +8,7 @@ const linkClass =
 
 export default function Footer() {
   return (
-    <footer className="bg-ink-950 text-ink-300">
+    <footer className="bg-ink-950 text-ink-300 print:hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-6">
         <div className="flex flex-wrap items-start justify-between gap-x-12 gap-y-6">
           <div className="max-w-sm space-y-2">
@@ -30,6 +30,9 @@ export default function Footer() {
                 {item.label}
               </Link>
             ))}
+            <Link href="/government" className={linkClass}>
+              Government
+            </Link>
             <Link href="/assessment" className={linkClass}>
               Two-week assessment
             </Link>
@@ -50,9 +53,19 @@ export default function Footer() {
 
         <div className="mt-8 pt-2 border-t border-ink-800 flex flex-wrap items-center justify-between gap-x-6 text-[13px]">
           <p className="py-3">
-            © {new Date().getFullYear()} {company.legalName}
+            © {new Date().getFullYear()}{" "}
+            {[company.legalName, company.address, company.serviceArea].filter(Boolean).join(" · ")}
           </p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap gap-x-6">
+            <Link href="/security" className="inline-flex min-h-11 items-center hover:text-white">
+              Security
+            </Link>
+            <Link href="/accessibility" className="inline-flex min-h-11 items-center hover:text-white">
+              Accessibility
+            </Link>
+            <Link href="/ai-use" className="inline-flex min-h-11 items-center hover:text-white">
+              AI use
+            </Link>
             <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-white">
               Privacy Policy
             </Link>
