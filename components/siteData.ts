@@ -55,7 +55,7 @@ export const startSteps = [
   },
   {
     title: "Know your team",
-    text: "Before you sign, we tell you who will do the work, who employs them and where they are. If you need US-based staff, tell us at the start.",
+    text: "Everyone who will work on your project is named in the statement of work, before work begins.",
   },
   {
     title: "Keep everything",
@@ -444,7 +444,7 @@ export const ruralHealth: {
       },
       {
         q: "Who does the work, and where is patient data kept?",
-        a: "For grant-funded work, we can staff the project in the US and keep patient data in the US. We work inside your own cloud account, and sign a business associate agreement when patient data is involved.",
+        a: "Everyone who will work on your project is named in the statement of work before work begins. Patient data stays in US-region cloud accounts that you own, and we sign a business associate agreement before we handle it. Our security page has the details.",
       },
     ],
   },
@@ -554,23 +554,33 @@ export const engagementModels = [
   },
 ];
 
-// Confirm each of these is true before publishing.
-export const dataHandling = [
+// Shown on /security, the one page that sets out how we handle client data.
+// Other pages link there instead of repeating it. Each entry was confirmed by
+// the owner in December 2026: change it here if it stops being true.
+export const securityPractices = [
   {
-    title: "Built in your cloud.",
-    text: "We work inside your AWS, Azure or Google Cloud account, so data and code stay with you.",
+    title: "Where data is kept",
+    text: "All client data, including protected health information (PHI), stays in US-region cloud accounts that the client owns. We work inside those accounts.",
   },
   {
-    title: "NDA first.",
-    text: "We sign an NDA before the first detailed conversation.",
+    title: "Agreements",
+    text: "We sign a non-disclosure agreement (NDA) before you share details, and a business associate agreement (BAA) before we handle PHI.",
   },
   {
-    title: "BAA for patient data.",
-    text: "When a project involves protected health information, we sign a business associate agreement.",
+    title: "Who has access",
+    text: "Everyone who will have access to client data is named in the statement of work before work begins. Access is limited to what the work needs and removed when it ends.",
   },
   {
-    title: "Least access.",
-    text: "Access is limited to what the work needs and removed when it ends.",
+    title: "Code and data ownership",
+    text: "The client owns the code and data.",
+  },
+  {
+    title: "AI models",
+    text: "Client data is not used to train third-party models.",
+  },
+  {
+    title: "Certifications",
+    text: "We don't hold SOC 2 or other certifications yet.",
   },
 ];
 

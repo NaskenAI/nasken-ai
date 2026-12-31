@@ -135,6 +135,7 @@ export default function CustomerPage({ params }: Props) {
               </li>
             ))}
           </ol>
+          <ArrowLink href="/security">How we handle your data</ArrowLink>
         </Container>
       </section>
 

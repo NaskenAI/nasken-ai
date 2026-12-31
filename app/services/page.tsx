@@ -3,7 +3,7 @@ import { shareImage } from "@/components/seo";
 import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
 import { services } from "@/components/servicesData";
-import { dataHandling, engagementModels } from "@/components/siteData";
+import { engagementModels } from "@/components/siteData";
 import {
   ArrowLink,
   BulletList,
@@ -105,11 +105,11 @@ export default function ServicesPage() {
           </div>
           <div className="lg:col-span-5 rounded-xl border border-ink-100 bg-white p-7 space-y-4">
             <h2 className="text-2xl font-extrabold text-ink">How we handle your data</h2>
-            {dataHandling.map((d) => (
-              <p key={d.title} className="text-[15px] text-ink-500 leading-relaxed">
-                <strong className="text-ink">{d.title}</strong> {d.text}
-              </p>
-            ))}
+            <p className="text-[15px] text-ink-500 leading-relaxed">
+              Where client data is kept, who can reach it, the agreements we sign and who owns
+              the code are all on one page.
+            </p>
+            <ArrowLink href="/security">Security and data</ArrowLink>
           </div>
         </Container>
       </section>

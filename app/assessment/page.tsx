@@ -165,6 +165,7 @@ export default function AssessmentPage() {
               </li>
             ))}
           </ol>
+          <ArrowLink href="/security">How we handle your data</ArrowLink>
         </Container>
       </section>
 
