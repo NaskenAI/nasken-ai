@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { shareImage } from "@/components/seo";
 import PageHeader from "@/components/PageHeader";
-import { company } from "@/components/company";
 import { industries } from "@/components/siteData";
 import {
   ArrowLink,
@@ -13,17 +12,17 @@ import {
 } from "@/components/ui";
 
 const description =
-  "We work only in healthcare: providers, health tech companies and health insurers, with a particular commitment to rural hospitals and clinics.";
+  "Healthcare is our focus: providers, health tech companies and health insurers, with a particular commitment to rural hospitals and clinics.";
 
 export const metadata: Metadata = {
-  title: "Healthcare AI for Providers, Health Tech, Insurers — Nasken AI",
+  title: "Healthcare AI for Providers, Health Tech, Insurers — Nasken",
   description,
   alternates: { canonical: "https://www.nasken.ai/industries" },
   openGraph: {
-    title: "Healthcare AI for Providers, Health Tech, Insurers — Nasken AI",
+    title: "Healthcare AI for Providers, Health Tech, Insurers — Nasken",
     description,
     url: "https://www.nasken.ai/industries",
-    siteName: "Nasken AI",
+    siteName: "Nasken",
     images: [shareImage],
     type: "website",
   },
@@ -34,8 +33,8 @@ export default function IndustriesPage() {
     <>
       <PageHeader
         eyebrow="Industries"
-        title="Healthcare, and only healthcare"
-        description="We work with healthcare providers, health tech companies and health insurers, with a particular commitment to rural hospitals and clinics. Each has its own problems, data and rules."
+        title="Focused on healthcare and public health"
+        description="We also take on software and AI projects outside healthcare. We work with healthcare providers, health tech companies and health insurers, with a particular commitment to rural hospitals and clinics. Each has its own problems, data and rules."
         links={industries.map((i) => ({ href: `#${i.slug}`, label: i.title }))}
       />
 
@@ -82,9 +81,6 @@ export default function IndustriesPage() {
 
       <CtaBand
         title="Tell us the outcome you need."
-        text="Book a 30-minute call, or send us a message. We reply within 1–2 business days."
-        primary={{ href: company.booking, label: "Book a 30-minute call" }}
-        secondary={{ href: "/contact", label: "Send a message" }}
       />
     </>
   );

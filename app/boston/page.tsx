@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
-import { company } from "@/components/company";
 import ServicesSection from "@/components/ServicesSection";
 import { shareImage } from "@/components/seo";
 import { ArrowLink, Container, CtaBand, SectionHeader } from "@/components/ui";
 
-const title = "Healthcare AI Consulting in Massachusetts — Nasken AI";
+const title = "Healthcare AI Consulting in Boston — Nasken";
 
 const description =
   "Boston-based healthcare AI consulting for Massachusetts providers, health tech companies and health insurers: AI governance, document automation and FHIR.";
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: "https://www.nasken.ai/boston",
-    siteName: "Nasken AI",
+    siteName: "Nasken",
     images: [shareImage],
     type: "website",
   },
@@ -54,7 +53,7 @@ const rules = [
   {
     who: "Medicare Advantage and Medicaid plans",
     title: "Federal rule CMS-0057-F",
-    text: "Medicare Advantage plans need prior authorization and data-sharing APIs in place by January 1, 2027. For Medicaid managed care plans, the date is the first rating period starting on or after that day.",
+    text: "The rule requires prior authorization and data-sharing APIs. The compliance date for Medicare Advantage plans is January 1, 2027. For Medicaid managed care plans, it is the first rating period starting on or after that day.",
     help: "We build and test the FHIR interfaces, and report on the quality of the data behind them.",
     guide: {
       label: "Your dates and a free checklist",
@@ -73,7 +72,7 @@ export default function BostonPage() {
       <PageHeader
         eyebrow="Boston, Massachusetts"
         title="Healthcare AI consulting in Boston and across Massachusetts"
-        description="Nasken is a Boston-based AI and data engineering firm that works only in healthcare. We help Massachusetts providers, health tech companies and health insurers choose, build and govern AI. We also work with clients anywhere in the US."
+        description="Nasken is a Boston-based AI and data engineering firm focused on healthcare and public health. We also take on software and AI projects outside healthcare. We help Massachusetts providers, health tech companies and health insurers choose, build and govern AI. We also work with clients anywhere in the US."
       />
 
       {/* Rules */}
@@ -108,7 +107,7 @@ export default function BostonPage() {
       </section>
 
       <ServicesSection
-        title="What our Boston healthcare AI consultants do"
+        title="What we do in Boston and across Massachusetts"
         rural={{
           lead: "Rural Massachusetts:",
           text: "we scope and price work to fit small hospital and clinic teams, and our guides and open-source tools are free to use.",
@@ -117,9 +116,6 @@ export default function BostonPage() {
 
       <CtaBand
         title="Tell us the outcome you need."
-        text="Book a 30-minute call, or send us a message. We reply within 1–2 business days."
-        primary={{ href: company.booking, label: "Book a 30-minute call" }}
-        secondary={{ href: "/contact", label: "Send a message" }}
       />
     </>
   );

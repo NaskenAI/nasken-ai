@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { shareImage } from "@/components/seo";
+import AgencyQuestions from "@/components/AgencyQuestions";
 import PageHeader from "@/components/PageHeader";
-import { company } from "@/components/company";
 import { services } from "@/components/servicesData";
-import { dataHandling, engagementModels } from "@/components/siteData";
+import { engagementModels, teamStatement } from "@/components/siteData";
 import {
   ArrowLink,
   BulletList,
@@ -20,14 +20,14 @@ const description =
   "Three services for healthcare and health insurance: AI readiness and governance, workflow and document automation, and FHIR data engineering.";
 
 export const metadata: Metadata = {
-  title: "Healthcare AI Governance, Automation and FHIR — Nasken AI",
+  title: "Healthcare AI Governance, Automation and FHIR — Nasken",
   description,
   alternates: { canonical: "https://www.nasken.ai/services" },
   openGraph: {
-    title: "Healthcare AI Governance, Automation and FHIR — Nasken AI",
+    title: "Healthcare AI Governance, Automation and FHIR — Nasken",
     description,
     url: "https://www.nasken.ai/services",
-    siteName: "Nasken AI",
+    siteName: "Nasken",
     images: [shareImage],
     type: "website",
   },
@@ -39,7 +39,7 @@ export default function ServicesPage() {
       <PageHeader
         eyebrow="Services"
         title="Three services for healthcare and health insurance"
-        description="Each service starts with a defined first step and a result agreed before work begins. Where we have published work you can inspect, it's linked."
+        description="Each service starts with a defined first step and a result agreed before work begins. Where we have published work you can inspect, it's linked. We work with clients in any US state."
         links={services.map((s) => ({ href: `#${s.slug}`, label: s.title }))}
       />
 
@@ -101,24 +101,25 @@ export default function ServicesPage() {
                 </div>
               ))}
             </dl>
+            <p className="text-[15px] text-ink-700 leading-relaxed">{teamStatement}</p>
             <ArrowLink href="/assessment">About the two-week assessment</ArrowLink>
           </div>
           <div className="lg:col-span-5 rounded-xl border border-ink-100 bg-white p-7 space-y-4">
             <h2 className="text-2xl font-extrabold text-ink">How we handle your data</h2>
-            {dataHandling.map((d) => (
-              <p key={d.title} className="text-[15px] text-ink-500 leading-relaxed">
-                <strong className="text-ink">{d.title}</strong> {d.text}
-              </p>
-            ))}
+            <p className="text-[15px] text-ink-500 leading-relaxed">
+              Where client data is kept, who can reach it, the agreements we sign and who owns
+              the code are all on one page.
+            </p>
+            <ArrowLink href="/security">Security and data</ArrowLink>
           </div>
         </Container>
       </section>
 
+      <AgencyQuestions tint />
+
       <CtaBand
         title="Not sure which service fits?"
         text="Start with the two-week assessment. It tells you where AI will pay off and what to fix first."
-        primary={{ href: company.booking, label: "Book a 30-minute call" }}
-        secondary={{ href: "/contact", label: "Send a message" }}
       />
     </>
   );

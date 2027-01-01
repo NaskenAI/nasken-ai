@@ -9,16 +9,16 @@ const description =
   "The terms that apply to your use of nasken.ai, operated by Nasken Inc.";
 
 export const metadata: Metadata = {
-  title: "Terms of service — Nasken AI",
+  title: "Terms of service — Nasken",
   description,
   alternates: {
     canonical: "https://www.nasken.ai/terms",
   },
   openGraph: {
-    title: "Terms of service — Nasken AI",
+    title: "Terms of service — Nasken",
     description,
     url: "https://www.nasken.ai/terms",
-    siteName: "Nasken AI",
+    siteName: "Nasken",
     images: [shareImage],
     type: "website",
   },

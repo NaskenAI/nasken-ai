@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { shareImage } from "@/components/seo";
 import PageHeader from "@/components/PageHeader";
-import { company } from "@/components/company";
 import { GuideTable, Sources, TextLink } from "@/components/guide";
-import { guides, questions } from "@/components/resourcesData";
-import { ruralCommitments, ruralHealth } from "@/components/siteData";
+import { articles, ruralCommitments, ruralHealth } from "@/components/siteData";
 import {
   ArrowLink,
   BulletList,
@@ -25,16 +23,15 @@ export const metadata: Metadata = {
     title,
     description,
     url: "https://www.nasken.ai/rural-health",
-    siteName: "Nasken AI",
+    siteName: "Nasken",
     images: [shareImage],
     type: "website",
   },
 };
 
 export default function RuralHealthPage() {
-  const resources = [...guides, ...questions];
   const ruralGuides = ruralHealth.guides.hrefs.flatMap(
-    (href) => resources.find((r) => r.href === href) ?? [],
+    (href) => articles.find((r) => r.href === href) ?? [],
   );
 
   const { head, rows, source } = ruralHealth.programFit;
@@ -271,14 +268,13 @@ export default function RuralHealthPage() {
               </div>
             ))}
           </dl>
+          <ArrowLink href="/security">Security and data</ArrowLink>
         </Container>
       </section>
 
       <CtaBand
         title={ruralHealth.cta.title}
         text={ruralHealth.cta.text}
-        primary={{ href: company.booking, label: "Book a 30-minute call" }}
-        secondary={{ href: "/contact", label: "Send a message" }}
       />
     </>
   );

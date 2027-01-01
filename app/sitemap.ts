@@ -1,27 +1,39 @@
 import type { MetadataRoute } from "next";
 import { customers } from "@/components/customersData";
-import { guides, hasResources, questions } from "@/components/resourcesData";
+import { articles } from "@/components/siteData";
 
-// Served at /sitemap.xml. Add a path here when a new page is published.
+// Served at /sitemap.xml. Add a path here when a new page is published, and
+// update the date when a page's content changes.
 const base = "https://www.nasken.ai";
 
-const paths = [
-  "",
-  "/services",
-  "/rural-health",
-  "/industries",
-  "/about",
-  "/boston",
-  "/new-england",
-  ...customers.map((c) => `/for/${c.slug}`),
-  "/assessment",
-  "/contact",
-  "/privacy",
-  "/terms",
-  // /resources returns 404 until it has content, so list it only then.
-  ...(hasResources ? ["/resources", ...[...guides, ...questions].map((r) => r.href)] : []),
+const updated = "2026-12-31";
+
+const pages: [path: string, lastModified: string][] = [
+  ["", updated],
+  ["/services", updated],
+  ["/rural-health", updated],
+  ["/industries", updated],
+  ["/about", updated],
+  ["/government", updated],
+  ["/government/capability-statement", updated],
+  ["/boston", updated],
+  ["/new-england", updated],
+  ...customers.map((c): [string, string] => [`/for/${c.slug}`, updated]),
+  ["/assessment", updated],
+  ["/contact", updated],
+  ["/security", updated],
+  ["/accessibility", updated],
+  ["/ai-use", updated],
+  ["/privacy", "2026-12-28"],
+  ["/terms", "2026-12-04"],
+  ["/resources", updated],
+  // The guides gained bylines on this date, after some were last reviewed.
+  ...articles.map((r): [string, string] => [
+    r.href,
+    r.lastReviewed > updated ? r.lastReviewed : updated,
+  ]),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.map((path) => ({ url: `${base}${path}` }));
+  return pages.map(([path, lastModified]) => ({ url: `${base}${path}`, lastModified }));
 }

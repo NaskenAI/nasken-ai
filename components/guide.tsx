@@ -1,8 +1,7 @@
 import { Download } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import PageHeader from "@/components/PageHeader";
-import { company } from "@/components/company";
-import { guides, questions } from "@/components/resourcesData";
+import { articles, formatDate, founder } from "@/components/siteData";
 import { ArrowLink, Container, CtaBand, SmallLabel, SmartLink } from "@/components/ui";
 
 // Building blocks shared by the guides under app/resources/.
@@ -64,11 +63,23 @@ export function DownloadButton({ href, label }: { href: string; label: string })
   );
 }
 
-const findItem = (path: string) =>
-  [...guides, ...questions].find((r) => r.href === path);
+const findItem = (path: string) => articles.find((r) => r.href === path);
+
+// Who wrote the guide, and when it was published and last reviewed.
+function Byline({ path }: { path: string }) {
+  const item = findItem(path);
+  if (!item) return null;
+  return (
+    <p className="border-b border-ink-100 pb-6 text-[15px] leading-relaxed text-ink-500">
+      By <TextLink href="/about">{founder.byline}</TextLink>
+      <br />
+      Published {formatDate(item.published)} · Last reviewed {formatDate(item.lastReviewed)}
+    </p>
+  );
+}
 
 // Tells search engines what the page is about. The details come from the page's
-// entry in resourcesData.ts. No author or date, because the page shows neither.
+// entry in siteData.ts.
 function ArticleJsonLd({ path }: { path: string }) {
   const item = findItem(path);
   if (!item) return null;
@@ -76,11 +87,14 @@ function ArticleJsonLd({ path }: { path: string }) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: item.title,
-    description: item.summary,
+    description: item.description,
+    datePublished: item.published,
+    dateModified: item.lastReviewed,
+    author: { "@type": "Person", name: founder.name, url: "https://www.nasken.ai/about" },
     mainEntityOfPage: `https://www.nasken.ai${path}`,
     publisher: {
       "@type": "Organization",
-      name: "Nasken AI",
+      name: "Nasken",
       url: "https://www.nasken.ai",
     },
   };
@@ -112,14 +126,24 @@ export function GuideTable({
   head,
   rows,
   compact = false,
+  label,
 }: {
   head: string[];
   rows: ReactNode[][];
   compact?: boolean;
+  // Names the table for screen readers. Set it when a page repeats a `head`.
+  label?: string;
 }) {
   const pad = compact ? "px-2.5 py-3 sm:px-5" : "px-5 py-3";
   return (
-    <div className="overflow-x-auto rounded-xl border border-ink-100">
+    // Focusable, so people using a keyboard can scroll it sideways. `relative`
+    // keeps the links' hidden "opens in a new tab" text inside the scroll area.
+    <div
+      className="relative overflow-x-auto rounded-xl border border-ink-100"
+      role="region"
+      aria-label={`Table: ${label ?? head.join(", ")}`}
+      tabIndex={0}
+    >
       <table
         className={`w-full text-left text-[15px] ${
           head.length > 2 && !compact ? "min-w-[640px]" : ""
@@ -160,7 +184,7 @@ export function GuideLayout({
   children,
   card,
 }: {
-  // The page's own path, as listed in resourcesData.ts.
+  // The page's own path, as listed in siteData.ts.
   path: string;
   children: ReactNode;
   card: {
@@ -178,6 +202,7 @@ export function GuideLayout({
       <ArticleJsonLd path={path} />
       <Container className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
         <article className="min-w-0 space-y-12 text-[17px] leading-relaxed text-ink-700 lg:col-span-8">
+          <Byline path={path} />
           {children}
           <Disclaimer />
         </article>
@@ -203,7 +228,7 @@ export function QuestionLayout({
   cta,
   children,
 }: {
-  // The page's own path, as listed in resourcesData.ts.
+  // The page's own path, as listed in siteData.ts.
   path: string;
   title: string;
   shortAnswer: string;
@@ -219,6 +244,7 @@ export function QuestionLayout({
       <section className="py-14 md:py-16">
         <Container className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
           <article className="min-w-0 space-y-12 text-[17px] leading-relaxed text-ink-700 lg:col-span-8">
+            <Byline path={path} />
             {children}
             <Disclaimer />
           </article>
@@ -238,9 +264,6 @@ export function QuestionLayout({
 
       <CtaBand
         title={cta}
-        text="Book a 30-minute call, or send us a message. We reply within 1–2 business days."
-        primary={{ href: company.booking, label: "Book a 30-minute call" }}
-        secondary={{ href: "/contact", label: "Send a message" }}
       />
     </>
   );

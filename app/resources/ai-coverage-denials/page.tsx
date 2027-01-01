@@ -6,9 +6,9 @@ const path = "/resources/ai-coverage-denials";
 const stateLawHref =
   "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter176O/Section12";
 const cmsFaqHref =
-  "https://www.aamc.org/advocacy-policy/washington-highlights/cms-addresses-use-ai-medicare-advantage-plans";
+  "https://www.cms.gov/files/document/hpms-memo-faq-coverage-criteria-and-utilization-management-cms-4201-f-02-6-2024-pdf.pdf";
 const notFinalizedHref =
-  "https://www.legal500.com/intelligence/united-states/food-drugs-healthcare-life-sciences/cms-issues-cy-2026-medicare-advantage-and-part-d-final-rule";
+  "https://www.federalregister.gov/documents/2025/04/15/2025-06008/medicare-and-medicaid-programs-contract-year-2026-policy-and-technical-changes-to-the-medicare";
 const bulletinHref =
   "https://www.mass.gov/doc/bulletin-2024-10-the-use-of-artificial-intelligence-systems-in-insurance-issued-december-9-2024/download";
 
@@ -25,7 +25,7 @@ export default function CoverageDenialsPage() {
     <QuestionLayout
       path={path}
       title="Can a health insurer use AI to deny care?"
-      shortAnswer="AI can help with the work, but it shouldn't make the final decision to deny. In Massachusetts, a denial on medical grounds has to be made by a person with the right license."
+      shortAnswer="AI can help with the work, but it shouldn't make the final decision to deny. For health plans regulated by Massachusetts, a denial on medical grounds has to be made by a person with the right license."
       cta="Using AI in prior authorization?"
       related={[
         { href: "/resources/ai-inventory-template", label: "Free AI inventory template" },
@@ -42,10 +42,14 @@ export default function CoverageDenialsPage() {
           must explain the medical reason, using facts about that patient.
         </p>
         <p>
+          This {"doesn't"} cover Medicare Advantage, or employer plans that pay claims
+          themselves (self-funded plans). Those mostly follow federal rules.
+        </p>
+        <p>
           The Division of Insurance adds, in{" "}
           <TextLink href={bulletinHref}>Bulletin 2024-10</TextLink>, that insurance law still
-          applies when AI supports a decision. It can ask insurers for records about the AI
-          they use.
+          applies when AI supports a decision. It can ask the insurers it licenses for
+          records about the AI they use.
         </p>
       </div>
 
@@ -54,7 +58,7 @@ export default function CoverageDenialsPage() {
         <p>
           These plans follow federal rules. In February 2024, the Medicare agency{" "}
           <TextLink href={cmsFaqHref}>told plans</TextLink> that AI may assist, but each
-          decision must rest on the individual {"patient's"} history, their {"doctor's"}{" "}
+          medical necessity decision must rest on the individual {"patient's"} history, their {"doctor's"}{" "}
           recommendations and the clinical notes. A prediction based only on other patients{" "}
           {"isn't"} enough.
         </p>

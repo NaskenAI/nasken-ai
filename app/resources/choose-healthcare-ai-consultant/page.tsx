@@ -122,12 +122,13 @@ export default function ChooseConsultantPage() {
       <div className="space-y-4">
         <H2>How does Nasken answer these questions?</H2>
         <p>
-          Our founder is your main contact. Before you sign, we tell you who will do the
-          work, who employs them and where they are. We usually start with{" "}
+          Our founder is your main contact. Everyone who will work on your project is named in
+          the statement of work. We usually start with{" "}
           <TextLink href="/assessment">a two-week assessment</TextLink>, at a fixed price
           agreed before we begin. We work inside your own cloud account, so your code and data
           stay with you, and we sign a business associate agreement when the work needs
-          patient information. {"We're"} members of the AWS, Microsoft and OpenAI partner
+          patient information (see <TextLink href="/security">how we handle data</TextLink>).{" "}
+          {"We're"} members of the AWS, Microsoft and OpenAI partner
           programs. If we would earn anything from a product we recommend, we tell you before
           you decide. Ask us the rest on a call.
         </p>

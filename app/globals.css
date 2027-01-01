@@ -39,6 +39,12 @@ body {
   color: #0b1f2a;
 }
 
+/* The capability statement prints on one US Letter page. */
+@page {
+  size: letter;
+  margin: 0.55in;
+}
+
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {

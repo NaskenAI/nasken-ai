@@ -6,17 +6,17 @@ import { faqs } from "@/components/siteData";
 import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 
 const description =
-  "Contact Nasken AI about AI and data engineering for healthcare and health insurance. Book a call, send a message or email info@nasken.ai.";
+  "Contact Nasken about AI and data engineering for healthcare and health insurance. Book a call, send a message or email info@nasken.ai.";
 
 export const metadata: Metadata = {
-  title: "Contact — Nasken AI",
+  title: "Contact — Nasken",
   description,
   alternates: { canonical: "https://www.nasken.ai/contact" },
   openGraph: {
-    title: "Contact — Nasken AI",
+    title: "Contact — Nasken",
     description,
     url: "https://www.nasken.ai/contact",
-    siteName: "Nasken AI",
+    siteName: "Nasken",
     images: [shareImage],
     type: "website",
   },
@@ -33,13 +33,13 @@ export default function ContactPage() {
               Tell us the outcome you need
             </h1>
             <p className="text-lg text-ink-700 leading-relaxed">
-              {"Book a 30-minute call, or send a message and we'll reply within 1–2 business days."}
+              {"Book a 30-minute scoping call, or send a message and we'll reply within 1–2 business days. We work with clients in any US state."}
             </p>
 
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-ink-100 bg-white p-5">
                 <div>
-                  <p className="text-[17px] font-bold text-ink">Book a 30-minute call</p>
+                  <p className="text-[17px] font-bold text-ink">Book a 30-minute scoping call</p>
                   <p className="text-[15px] text-ink-500">Pick a time that suits you.</p>
                 </div>
                 <ButtonLink href={company.booking} size="sm">
@@ -59,6 +59,8 @@ export default function ContactPage() {
                 </a>
               </div>
             </div>
+
+            <p className="text-[15px] text-ink-700">{company.base}</p>
 
             <p className="text-sm text-ink-500 leading-relaxed">
               {"Please don't send patient information or other protected health information by email or through this form."}

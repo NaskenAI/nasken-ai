@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import ServicesSection from "@/components/ServicesSection";
-import { company } from "@/components/company";
 import { Sources } from "@/components/guide";
 import { shareImage } from "@/components/seo";
 import { ArrowLink, Container, CtaBand, SectionHeader, SmallLabel } from "@/components/ui";
 
-const title = "Healthcare AI Consulting in New England — Nasken AI";
+const title = "Healthcare AI Consulting in New England — Nasken";
 
 const description =
   "AI consulting for healthcare providers, health tech companies and insurers in Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island and Vermont.";
@@ -19,7 +18,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: "https://www.nasken.ai/new-england",
-    siteName: "Nasken AI",
+    siteName: "Nasken",
     images: [shareImage],
     type: "website",
   },
@@ -56,7 +55,7 @@ const states: StateCard[] = [
     state: "Massachusetts",
     insurers:
       "Massachusetts adopted the NAIC model bulletin as Bulletin 2024-10 in December 2024.",
-    link: { label: "Healthcare AI in Massachusetts", href: "/boston" },
+    link: { label: "Healthcare AI in Boston", href: "/boston" },
   },
   {
     state: "New Hampshire",
@@ -89,12 +88,12 @@ const sources = [
     href: "https://content.naic.org/sites/default/files/legal-adoption-map-ai-model-bulletin.pdf",
   },
   {
-    label: "Connecticut's AI certification (Eversheds Sutherland summary)",
-    href: "https://www.eversheds-sutherland.com/en/united-states/insights/connecticut-insurance-department-adopts-naic-model-bulletin-on-ai",
+    label: "Connecticut Insurance Department: Bulletin MC-25 (PDF)",
+    href: "https://portal.ct.gov/cid/-/media/CID/1_Bulletins/Bulletin-MC-25.pdf",
   },
   {
-    label: "Connecticut Office of Health Strategy: Connie",
-    href: "https://portal.ct.gov/OHS/HIT-Work-Groups/Health-Information-Alliance",
+    label: "Connecticut Office of Health Strategy: Connie begins operations, May 2021",
+    href: "https://portal.ct.gov/OHS/Press-Room/Press-Releases/2021-Press-Releases/Connie-Commencement-Launch",
   },
   { label: "HealthInfoNet", href: "https://hinfonet.org/" },
   {
@@ -117,7 +116,7 @@ export default function NewEnglandPage() {
       <PageHeader
         eyebrow="New England"
         title="Healthcare AI consulting across New England"
-        description="Nasken is a Boston-based AI and data engineering firm that works only in healthcare. We help providers, health tech companies and health insurers across New England choose, build and govern AI. We also work with clients anywhere in the US."
+        description="Nasken is a Boston-based AI and data engineering firm focused on healthcare and public health. We also take on software and AI projects outside healthcare. We help providers, health tech companies and health insurers across New England choose, build and govern AI. We also work with clients anywhere in the US."
       />
 
       {/* State by state */}
@@ -163,7 +162,7 @@ export default function NewEnglandPage() {
             })}
           </div>
           <div className="max-w-3xl">
-            <Sources items={sources} checked="Checked December 28, 2026." />
+            <Sources items={sources} checked="Last checked December 28, 2026." />
           </div>
         </Container>
       </section>
@@ -178,9 +177,6 @@ export default function NewEnglandPage() {
 
       <CtaBand
         title="Tell us the outcome you need."
-        text="Book a 30-minute call, or send us a message. We reply within 1–2 business days."
-        primary={{ href: company.booking, label: "Book a 30-minute call" }}
-        secondary={{ href: "/contact", label: "Send a message" }}
       />
     </>
   );

@@ -1,7 +1,7 @@
 // Pages for each type of customer, served at /for/<slug>.
 //
 // Rules for this file:
-// - Healthcare organizations and health insurers only.
+// - These pages are for healthcare organizations and health insurers.
 // - Describe work we can do and how it starts. No clients, results or metrics
 //   that are not documented, and no durations beyond those in siteData.ts.
 
@@ -66,7 +66,7 @@ const tools = {
 export const customers: Customer[] = [
   {
     slug: "health-insurers",
-    metaTitle: "AI Consulting for Health Insurers — Nasken AI",
+    metaTitle: "AI Consulting for Health Insurers — Nasken",
     metaDescription:
       "Help for health plans with prior authorization APIs, AI records for regulators, and manual work in claims and prior authorization. Based in Boston.",
     name: "health insurers",
@@ -132,13 +132,13 @@ export const customers: Customer[] = [
   },
   {
     slug: "clinics-and-hospitals",
-    metaTitle: "AI Consulting for Clinics and Hospitals — Nasken AI",
+    metaTitle: "AI Consulting for Clinics and Hospitals — Nasken",
     metaDescription:
       "Help for clinics and hospitals with AI rules for staff, testing an AI scribe, and moving data between health record systems. Based in Boston.",
     name: "clinics and hospitals",
     title: "AI consulting for clinics and hospitals",
     intro:
-      "We help clinics and hospitals decide which AI tools to use, check that they work, and stop staff typing the same information twice.",
+      "We help clinics and hospitals decide which AI tools to use, check that they work, and stop staff typing the same information twice. We work with clients in any US state.",
     signs: [
       "Staff already use AI tools, and nobody has set the rules.",
       "You use an AI scribe, or are about to, and don't know how often its notes are wrong.",
@@ -193,7 +193,7 @@ export const customers: Customer[] = [
     reading: [
       { href: "/resources/chatgpt-patient-information", label: "Can staff use ChatGPT with patient information?" },
       {
-        href: "/resources/ai-scribe-patient-consent-massachusetts",
+        href: "/resources/ai-scribe-patient-consent-by-state",
         label: "Do patients have to agree to an AI scribe?",
       },
       { href: "/resources/clinic-ai-policy", label: "What should a clinic's AI policy say?" },
@@ -202,13 +202,13 @@ export const customers: Customer[] = [
   },
   {
     slug: "health-tech-companies",
-    metaTitle: "FHIR and AI Engineers for Health Tech — Nasken AI",
+    metaTitle: "FHIR and AI Engineering for Health Tech Companies — Nasken",
     metaDescription:
-      "Senior engineers for health tech companies: health record integrations, AI testing before launch, and help while you hire. Based in Boston.",
+      "Health record integrations, AI testing before launch, and engineering help while you hire, for health tech companies anywhere in the US.",
     name: "health tech companies",
-    title: "FHIR and AI engineers for health tech companies",
+    title: "FHIR and AI engineering for health tech companies",
     intro:
-      "We help health tech companies connect to health record systems, test AI features before customers see them, and keep building while they hire.",
+      "We help health tech companies connect to health record systems, test AI features before customers see them, and keep building while they hire. We work with clients in any US state.",
     signs: [
       "A customer wants you to connect to their health record system, and nobody on the team has done it.",
       "You are about to launch an AI feature and can't say how often it is wrong.",
@@ -235,12 +235,12 @@ export const customers: Customer[] = [
         ],
       },
       {
-        title: "Add senior engineers",
-        text: "Experienced engineers join your team and use your tools and process, for as long as the work needs them.",
+        title: "Get help while you hire",
+        text: "Founder-led work inside your team, tools and process. For larger projects we add vetted engineers, named in the statement of work.",
         youGet: [
-          "People who have built production software",
+          "Work led by our founder",
           "Work in your own repository",
-          "A proper handover when they leave",
+          "A proper handover at the end",
         ],
       },
     ],

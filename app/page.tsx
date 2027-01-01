@@ -1,9 +1,8 @@
 import Hero from "@/components/Hero";
+import { BusinessJsonLd } from "@/components/JsonLd";
 import TechStrip from "@/components/TechStrip";
-import { company } from "@/components/company";
-import { questions } from "@/components/resourcesData";
 import { services } from "@/components/servicesData";
-import { founder, howWeWork, industries } from "@/components/siteData";
+import { articles, howWeWork, industries } from "@/components/siteData";
 import {
   ArrowLink,
   BulletList,
@@ -14,9 +13,18 @@ import {
   SectionHeader,
 } from "@/components/ui";
 
+// Shown under "Common questions".
+const questions = [
+  "/resources/choose-healthcare-ai-consultant",
+  "/resources/chatgpt-patient-information",
+  "/resources/ai-scribe-patient-consent-by-state",
+  "/resources/ai-coverage-denials",
+].flatMap((href) => articles.find((r) => r.href === href) ?? []);
+
 export default function HomePage() {
   return (
     <>
+      <BusinessJsonLd />
       <Hero />
       <TechStrip />
 
@@ -120,13 +128,13 @@ export default function HomePage() {
               link={{ href: "/resources", label: "All guides and questions" }}
             />
             <div className="grid gap-5 md:grid-cols-2">
-              {questions.slice(0, 4).map((q) => (
+              {questions.map((q) => (
                 <div
                   key={q.href}
                   className="flex flex-col gap-2 rounded-xl border border-ink-100 bg-white p-6"
                 >
                   <h3 className="text-[19px] font-bold leading-snug text-ink">{q.title}</h3>
-                  <p className="text-[15px] leading-relaxed text-ink-500">{q.summary}</p>
+                  <p className="text-[15px] leading-relaxed text-ink-500">{q.description}</p>
                   <div className="mt-auto">
                     <ArrowLink href={q.href}>
                       Read the answer<span className="sr-only">: {q.title}</span>
@@ -139,27 +147,8 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* Founder */}
-      <section className="py-14">
-        <Container className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
-          <div className="max-w-3xl space-y-2">
-            <Eyebrow as="h2">{"Who you'll work with"}</Eyebrow>
-            <p className="text-xl md:text-[22px] font-semibold text-ink leading-relaxed">
-              Led by {founder.name}, with 13+ years of software engineering at
-              Bosch, Oracle and Meta.
-            </p>
-          </div>
-          <ButtonLink href="/about" variant="outline">
-            About Nasken
-          </ButtonLink>
-        </Container>
-      </section>
-
       <CtaBand
         title="Tell us the outcome you need."
-        text="Book a 30-minute call, or send us a message. We reply within 1–2 business days."
-        primary={{ href: company.booking, label: "Book a 30-minute call" }}
-        secondary={{ href: "/contact", label: "Send a message" }}
       />
     </>
   );

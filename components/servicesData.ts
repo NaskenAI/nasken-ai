@@ -1,8 +1,8 @@
 // Services shown on the home page and /services.
 //
 // Rules for this file:
-// - Nasken serves healthcare organizations and health insurers only. Do not
-//   add other sectors.
+// - The services shown are for healthcare, public health and health insurers.
+//   Work outside healthcare is mentioned on /industries only.
 // - Describe what we can do and how it works. No clients, results, metrics,
 //   certifications or partner status that are not documented.
 // - Every published service needs a demo or existing work to link to.

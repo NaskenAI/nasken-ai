@@ -28,7 +28,7 @@ export default function Hero() {
           </p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href={company.booking} variant="accent">
-              Book a 30-minute call
+              Book a 30-minute scoping call
             </ButtonLink>
           </div>
           <ul className="flex flex-wrap gap-x-6 gap-y-2.5 text-[15px] text-ink-200">
