@@ -482,16 +482,15 @@ export const industries: Industry[] = [
       "EHR integration over FHIR and HL7",
       "AI features that need testing before launch",
       "Customers' legacy data to convert during onboarding",
-      "Senior engineering capacity without a long hire",
     ],
     help: [
       { label: "Data engineering and integration", href: "/services#data-engineering" },
       { label: "Workflow and document automation", href: "/services#document-automation" },
-      { label: "Embedded engineers", href: "/services#engagement" },
+      { label: "Ways to work with us", href: "/services#engagement" },
     ],
     relatedWork:
       "The FHIR interoperability toolkit (in development) and scribecheck (open source)",
-    firstStep: "A scoped pilot, or embedded engineers",
+    firstStep: "A scoped pilot",
     page: { href: "/for/health-tech-companies", label: "Help for health tech companies" },
   },
   {
@@ -547,8 +546,8 @@ export const engagementModels = [
     text: "A defined result at a price agreed in advance. Pilots run 4–6 weeks on your own data.",
   },
   {
-    title: "Embedded engineers",
-    text: "Senior engineers working inside your team and tools.",
+    title: "Ongoing work with your team",
+    text: "We work inside your team and tools, for as long as the work needs.",
   },
 ];
 
@@ -585,7 +584,7 @@ export const securityPractices = [
 // How we describe the team everywhere. Don't state a headcount or name team
 // members.
 export const teamStatement =
-  "Nasken is founder-led, with a team of senior engineers. Everyone who will work on your project is named in the statement of work.";
+  "Nasken is a founder-led firm. For larger projects we add vetted engineers, named in the statement of work before work starts.";
 
 export const founder = {
   name: "Sandesh Gubbi Virupaksha",
@@ -648,7 +647,7 @@ export const competencies = [
 ];
 
 export const differentiators = [
-  "Founder-led, with a team of senior engineers",
+  "Founder-led, with vetted engineers added for larger projects",
   "Everyone who will work on the project is named in the statement of work",
   "The client owns the code and data",
   "Client data stays in US-region cloud accounts that the client owns",

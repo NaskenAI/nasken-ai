@@ -107,7 +107,7 @@ export default function BostonPage() {
       </section>
 
       <ServicesSection
-        title="What our healthcare AI engineers do"
+        title="What we do in Boston and across Massachusetts"
         rural={{
           lead: "Rural Massachusetts:",
           text: "we scope and price work to fit small hospital and clinic teams, and our guides and open-source tools are free to use.",

@@ -235,12 +235,12 @@ export const customers: Customer[] = [
         ],
       },
       {
-        title: "Add senior engineers",
-        text: "Experienced engineers join your team and use your tools and process, for as long as the work needs them.",
+        title: "Get help while you hire",
+        text: "Founder-led work inside your team, tools and process. For larger projects we add vetted engineers, named in the statement of work.",
         youGet: [
-          "People who have built production software",
+          "Work led by our founder",
           "Work in your own repository",
-          "A proper handover when they leave",
+          "A proper handover at the end",
         ],
       },
     ],
