@@ -15,7 +15,7 @@ import {
 import { ArrowLink, Container, CtaBand, SectionHeader, SmartLink } from "@/components/ui";
 
 export const metadata = pageMetadata({
-  title: "About: Healthcare AI Engineering in Boston | Nasken",
+  title: "About: Healthcare AI Engineering in Boston — Nasken",
   description:
     "Nasken is a Boston-based AI and data engineering firm working with healthcare providers, health tech companies and health insurers anywhere in the US.",
   path: "/about",

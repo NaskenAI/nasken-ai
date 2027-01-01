@@ -13,7 +13,7 @@ export default function Footer() {
         <div className="flex flex-wrap items-start justify-between gap-x-12 gap-y-6">
           <div className="max-w-sm space-y-2">
             <Link href="/" className="text-lg font-bold text-white">
-              Nasken.AI
+              Nasken
             </Link>
             <p className="text-sm leading-relaxed">{company.tagline}</p>
             <a
@@ -54,7 +54,7 @@ export default function Footer() {
         <div className="mt-8 pt-2 border-t border-ink-800 flex flex-wrap items-center justify-between gap-x-6 text-[13px]">
           <p className="py-3">
             © {new Date().getFullYear()}{" "}
-            {[company.legalName, company.address, company.serviceArea].filter(Boolean).join(" · ")}
+            {[company.legalName, company.base, company.serviceArea].join(" · ")}
           </p>
           <div className="flex flex-wrap gap-x-6">
             <Link href="/security" className="inline-flex min-h-11 items-center hover:text-white">

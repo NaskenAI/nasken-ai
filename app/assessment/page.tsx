@@ -14,7 +14,7 @@ import {
   SmallLabel,
 } from "@/components/ui";
 
-const title = "Two-Week Healthcare AI Assessment | Nasken";
+const title = "Two-Week Healthcare AI Assessment — Nasken";
 
 const description =
   "A fixed-fee, two-week review of your AI plans, data and systems. You get a ranked findings report, a roadmap and a walkthrough call.";

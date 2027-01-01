@@ -1,4 +1,3 @@
-import { Download } from "lucide-react";
 import { company } from "@/components/company";
 import { pageMetadata } from "@/components/seo";
 import {
@@ -12,13 +11,10 @@ import {
 } from "@/components/siteData";
 import { ArrowLink, Container } from "@/components/ui";
 
-// Prints on one US Letter page. The PDF is a print of this page: after a
-// change to the facts, run `npm run build && npm run start`, then print the
-// page to PDF and save it over the file below.
-const pdfHref = "/nasken-capability-statement.pdf";
-
+// Prints on one US Letter page. The PDF download is left out until the UEI, CAGE
+// and NAICS codes are in company.ts.
 export const metadata = pageMetadata({
-  title: "Capability Statement | Nasken",
+  title: "Capability Statement — Nasken",
   description:
     "One-page capability statement for Nasken Inc.: core competencies, differentiators, past performance, registrations and contact details.",
   path: "/government/capability-statement",
@@ -48,16 +44,8 @@ function List({ items }: { items: string[] }) {
 export default function CapabilityStatementPage() {
   return (
     <Container className="py-12 print:max-w-none print:p-0">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 print:hidden">
+      <div className="mb-8 print:hidden">
         <ArrowLink href="/government">For government and prime contractors</ArrowLink>
-        <a
-          href={pdfHref}
-          download
-          className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-ink px-6 font-semibold text-white hover:bg-ink-800"
-        >
-          <Download size={18} aria-hidden="true" />
-          Download PDF
-        </a>
       </div>
 
       <article className="space-y-7 rounded-xl border border-ink-100 bg-white p-7 text-[15px] leading-relaxed text-ink-700 md:p-10 print:space-y-4 print:border-0 print:p-0 print:text-[9.5pt] print:leading-snug">

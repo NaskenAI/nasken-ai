@@ -36,8 +36,6 @@ export default async function OpengraphImage() {
       >
         <div style={{ display: "flex", fontSize: 40, fontWeight: 700 }}>
           Nasken
-          <span style={{ color: "#5FC2C1" }}>.</span>
-          AI
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ display: "flex", fontSize: 64, fontWeight: 800, lineHeight: 1.1 }}>

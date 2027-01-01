@@ -36,7 +36,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between gap-6 h-[72px]">
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
             <Logo />
-            <span className="text-xl font-bold text-ink">Nasken.AI</span>
+            <span className="text-xl font-bold text-ink">Nasken</span>
           </Link>
 
           {/* Desktop nav */}

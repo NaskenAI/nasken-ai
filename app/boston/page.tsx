@@ -4,7 +4,7 @@ import ServicesSection from "@/components/ServicesSection";
 import { shareImage } from "@/components/seo";
 import { ArrowLink, Container, CtaBand, SectionHeader } from "@/components/ui";
 
-const title = "Healthcare AI Consulting in Boston | Nasken";
+const title = "Healthcare AI Consulting in Boston — Nasken";
 
 const description =
   "Boston-based healthcare AI consulting for Massachusetts providers, health tech companies and health insurers: AI governance, document automation and FHIR.";

@@ -5,7 +5,7 @@ import { resources, typeLabels } from "@/components/siteData";
 import { Container, CtaBand } from "@/components/ui";
 
 export const metadata = pageMetadata({
-  title: "Healthcare AI Guides, Templates and Tools | Nasken",
+  title: "Healthcare AI Guides, Templates and Tools — Nasken",
   description:
     "Plain guides, templates and tools for healthcare AI, written from CMS, HHS and state sources. Free to use, no sign-up.",
   path: "/resources",

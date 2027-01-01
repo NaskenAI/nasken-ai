@@ -1,11 +1,12 @@
 import PageHeader from "@/components/PageHeader";
 import { company } from "@/components/company";
+import { TextLink } from "@/components/guide";
 import { pageMetadata } from "@/components/seo";
 import { securityPractices } from "@/components/siteData";
 import { ArrowLink, Container, CtaBand } from "@/components/ui";
 
 export const metadata = pageMetadata({
-  title: "Security and Data | Nasken",
+  title: "Security and Data — Nasken",
   description:
     "Where client data is kept, who can reach it, the agreements we sign and the certifications we don't hold yet.",
   path: "/security",
@@ -33,7 +34,11 @@ export default function SecurityPage() {
               <div className="grid gap-x-8 gap-y-1 py-5 md:grid-cols-[16rem_1fr]">
                 <dt className="text-lg font-bold text-ink">Report a security incident</dt>
                 <dd className="text-base leading-relaxed text-ink-700">
-                  {company.securityContact}
+                  Email{" "}
+                  <TextLink href={`mailto:${company.securityContact}`}>
+                    {company.securityContact}
+                  </TextLink>
+                  .
                 </dd>
               </div>
             )}

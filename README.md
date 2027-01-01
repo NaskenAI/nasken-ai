@@ -64,7 +64,7 @@ The form collects name, email, company (optional) and message, nothing else. The
 | `/boston` | Healthcare AI consulting in Boston and Massachusetts, with the state and federal rules that apply |
 | `/about` | Company facts, partner programs, founder, how we staff and run work, milestones |
 | `/government` | Registrations, projects, credentials and contact details for government buyers and prime contractors |
-| `/government/capability-statement` | One-page capability statement that prints on US Letter, with a PDF in `public/` |
+| `/government/capability-statement` | One-page capability statement that prints on US Letter. No PDF until the registration codes are in |
 | `/security` | How client data is handled. Other pages link here instead of repeating it |
 | `/accessibility`, `/ai-use` | Accessibility target and how to report a problem; how we use AI |
 | `/contact` | Booking link, email, contact form, FAQ |
@@ -113,7 +113,7 @@ public/                 Static assets
 - **Industries, how we work, engagement models, data handling, founder, FAQ:** edit `components/siteData.ts`.
 - **Case studies:** there is no page for these now. `/work` and `/products` redirect to the home page. Publish a case study only with the client's written permission.
 - **Resources:** add an item to `resources` in `components/siteData.ts`. A guide also needs its own page under `app/resources/`, built from `GuideLayout` or `QuestionLayout` in `components/guide.tsx`, which add the byline, dates and disclaimer. Never change `published`; update `lastReviewed` only after rechecking the sources. Link every number and legal statement to its source. Put templates in `public/templates/`.
-- **Company facts:** `components/company.ts` and `components/siteData.ts` hold the registrations, codes, address, founder credentials, projects and milestones. An empty value is left off every page, so fill in the UEI, CAGE, NAICS codes and address there when they are known. Then print `/government/capability-statement` to PDF again and save it as `public/nasken-capability-statement.pdf`.
+- **Company facts:** `components/company.ts` and `components/siteData.ts` hold the registrations, codes, founder credentials, projects and milestones. An empty value is left off every page, so fill in the UEI, CAGE and NAICS codes there when they are known. Then print `/government/capability-statement` to PDF, save it in `public/` and link it from that page. Don't publish a street address.
 - **Site metadata:** set in `app/layout.tsx`. Each page also exports its own `metadata`. Keep titles under about 60 characters and descriptions under about 155, with the search term first, so search results show them whole. `components/JsonLd.tsx` outputs schema.org structured data on the home page and `/about`.
 - **Search engines:** when you add a page, add its path and date to `app/sitemap.ts`.
 - **Company details and links:** the legal entity, contact email, LinkedIn URL, governing law and the Calendly booking link live in `components/company.ts`. The footer, legal pages and booking buttons read from it. The footer shows LinkedIn only; add other networks there when real pages exist.

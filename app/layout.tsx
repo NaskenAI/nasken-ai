@@ -16,7 +16,7 @@ const jakartaSans = localFont({
 });
 
 // Kept under about 60 characters so search results show it whole.
-const siteTitle = "Healthcare AI Consulting and Engineering | Nasken";
+const siteTitle = "Healthcare AI Consulting and Engineering — Nasken";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.nasken.ai"),

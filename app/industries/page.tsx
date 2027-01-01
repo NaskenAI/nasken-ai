@@ -15,11 +15,11 @@ const description =
   "Healthcare is our focus: providers, health tech companies and health insurers, with a particular commitment to rural hospitals and clinics.";
 
 export const metadata: Metadata = {
-  title: "Healthcare AI for Providers, Health Tech, Insurers | Nasken",
+  title: "Healthcare AI for Providers, Health Tech, Insurers — Nasken",
   description,
   alternates: { canonical: "https://www.nasken.ai/industries" },
   openGraph: {
-    title: "Healthcare AI for Providers, Health Tech, Insurers | Nasken",
+    title: "Healthcare AI for Providers, Health Tech, Insurers — Nasken",
     description,
     url: "https://www.nasken.ai/industries",
     siteName: "Nasken",

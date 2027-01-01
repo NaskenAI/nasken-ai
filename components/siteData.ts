@@ -162,7 +162,7 @@ export const ruralHealth: {
   cta: { title: string; text: string };
 } = {
   meta: {
-    title: "Rural health | Nasken",
+    title: "Rural health — Nasken",
     description:
       "What Nasken is building for rural hospitals and clinics, how we help small teams, and how our work fits the CMS Rural Health Transformation Program.",
   },
@@ -630,7 +630,8 @@ export const projects: Project[] = [
   { title: "An internal attendance app" },
 ];
 
-// Newest first. Add an item only with its real date.
+// Newest first. Add an item only with its real date. Don't add the dates we
+// joined a partner program or COMMBUYS: the owner keeps those unpublished.
 export const milestones = [
   { date: "December 2026", text: "SAM.gov registration active" },
   { date: "July 2025", text: "Nasken Inc. incorporated" },
@@ -664,7 +665,7 @@ export const registrations = [
   { label: "NAICS", value: company.naics.join(", ") },
   { label: "COMMBUYS", value: company.commbuys },
   { label: "SBPP", value: company.sbpp },
-  { label: "Address", value: company.address },
+  { label: "Based in", value: company.base },
   { label: "Contract role", value: company.contracting },
 ];
 

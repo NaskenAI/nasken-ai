@@ -66,7 +66,7 @@ const tools = {
 export const customers: Customer[] = [
   {
     slug: "health-insurers",
-    metaTitle: "AI Consulting for Health Insurers | Nasken",
+    metaTitle: "AI Consulting for Health Insurers — Nasken",
     metaDescription:
       "Help for health plans with prior authorization APIs, AI records for regulators, and manual work in claims and prior authorization. Based in Boston.",
     name: "health insurers",
@@ -132,7 +132,7 @@ export const customers: Customer[] = [
   },
   {
     slug: "clinics-and-hospitals",
-    metaTitle: "AI Consulting for Clinics and Hospitals | Nasken",
+    metaTitle: "AI Consulting for Clinics and Hospitals — Nasken",
     metaDescription:
       "Help for clinics and hospitals with AI rules for staff, testing an AI scribe, and moving data between health record systems. Based in Boston.",
     name: "clinics and hospitals",
@@ -202,11 +202,11 @@ export const customers: Customer[] = [
   },
   {
     slug: "health-tech-companies",
-    metaTitle: "FHIR and AI Engineers for Health Tech | Nasken",
+    metaTitle: "FHIR and AI Engineering for Health Tech Companies — Nasken",
     metaDescription:
-      "Senior engineers for health tech companies: health record integrations, AI testing before launch, and help while you hire. Based in Boston.",
+      "Health record integrations, AI testing before launch, and engineering help while you hire, for health tech companies anywhere in the US.",
     name: "health tech companies",
-    title: "FHIR and AI engineers for health tech companies",
+    title: "FHIR and AI engineering for health tech companies",
     intro:
       "We help health tech companies connect to health record systems, test AI features before customers see them, and keep building while they hire. We work with clients in any US state.",
     signs: [

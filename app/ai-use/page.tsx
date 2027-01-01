@@ -6,7 +6,7 @@ import { modelProviders } from "@/components/siteData";
 import { Container } from "@/components/ui";
 
 export const metadata = pageMetadata({
-  title: "How We Use AI | Nasken",
+  title: "How We Use AI — Nasken",
   description:
     "The AI model providers we build on, who reviews AI output, what happens to client data, and how logging and retention are set.",
   path: "/ai-use",

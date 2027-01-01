@@ -17,19 +17,20 @@ export const company = {
   // footer. An empty value is not known yet, and is left off every page.
   // Fill one in only from the official record, such as SAM.gov.
   founded: "2025",
-  base: "Boston, Massachusetts",
+  base: "Boston, Massachusetts", // the only address shown: no street address on the site
   registeredIn: "Massachusetts and California",
   serviceArea: "We work with clients in any US state",
   contractEmail: "sandeshgv@nasken.ai",
   phone: "",
-  address: "", // the same address as SAM.gov
-  securityContact: "",
+  securityContact: "info@nasken.ai",
   mission: "",
   sam: "Active registration, approved December 28, 2026",
   uei: "",
   cage: "",
   naics: [] as string[],
   commbuys: "Registered vendor",
+  // Once confirmed, use exactly: "Massachusetts Small Business Purchasing
+  // Program (SBPP) participant". Never "certified".
   sbpp: "",
   contracting: "Prime contractor, subcontractor or teaming partner",
 };

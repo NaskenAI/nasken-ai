@@ -9,11 +9,11 @@ const description =
   "Contact Nasken about AI and data engineering for healthcare and health insurance. Book a call, send a message or email info@nasken.ai.";
 
 export const metadata: Metadata = {
-  title: "Contact | Nasken",
+  title: "Contact — Nasken",
   description,
   alternates: { canonical: "https://www.nasken.ai/contact" },
   openGraph: {
-    title: "Contact | Nasken",
+    title: "Contact — Nasken",
     description,
     url: "https://www.nasken.ai/contact",
     siteName: "Nasken",
@@ -59,6 +59,8 @@ export default function ContactPage() {
                 </a>
               </div>
             </div>
+
+            <p className="text-[15px] text-ink-700">{company.base}</p>
 
             <p className="text-sm text-ink-500 leading-relaxed">
               {"Please don't send patient information or other protected health information by email or through this form."}

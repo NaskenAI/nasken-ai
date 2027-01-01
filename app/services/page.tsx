@@ -21,11 +21,11 @@ const description =
   "Three services for healthcare and health insurance: AI readiness and governance, workflow and document automation, and FHIR data engineering.";
 
 export const metadata: Metadata = {
-  title: "Healthcare AI Governance, Automation and FHIR | Nasken",
+  title: "Healthcare AI Governance, Automation and FHIR — Nasken",
   description,
   alternates: { canonical: "https://www.nasken.ai/services" },
   openGraph: {
-    title: "Healthcare AI Governance, Automation and FHIR | Nasken",
+    title: "Healthcare AI Governance, Automation and FHIR — Nasken",
     description,
     url: "https://www.nasken.ai/services",
     siteName: "Nasken",

@@ -5,7 +5,7 @@ import { Sources } from "@/components/guide";
 import { shareImage } from "@/components/seo";
 import { ArrowLink, Container, CtaBand, SectionHeader, SmallLabel } from "@/components/ui";
 
-const title = "Healthcare AI Consulting in New England | Nasken";
+const title = "Healthcare AI Consulting in New England — Nasken";
 
 const description =
   "AI consulting for healthcare providers, health tech companies and insurers in Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island and Vermont.";

@@ -22,7 +22,7 @@ import {
 } from "@/components/ui";
 
 export const metadata = pageMetadata({
-  title: "For Government and Prime Contractors | Nasken",
+  title: "For Government and Prime Contractors — Nasken",
   description:
     "Nasken Inc. registrations, core work, projects and contact details for government buyers and prime contractors. Active in SAM.gov.",
   path: "/government",

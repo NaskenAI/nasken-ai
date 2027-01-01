@@ -5,7 +5,7 @@ import { pageMetadata } from "@/components/seo";
 import { Container } from "@/components/ui";
 
 export const metadata = pageMetadata({
-  title: "Accessibility | Nasken",
+  title: "Accessibility — Nasken",
   description:
     "The accessibility standard this website targets, the standard we build client software to, and how to report a problem.",
   path: "/accessibility",
