@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { shareImage } from "@/components/seo";
 import AgencyQuestions from "@/components/AgencyQuestions";
 import PageHeader from "@/components/PageHeader";
-import WorkDelivered from "@/components/WorkDelivered";
 import { services } from "@/components/servicesData";
 import { engagementModels, teamStatement } from "@/components/siteData";
 import {
@@ -115,8 +114,6 @@ export default function ServicesPage() {
           </div>
         </Container>
       </section>
-
-      <WorkDelivered />
 
       <AgencyQuestions tint />
 

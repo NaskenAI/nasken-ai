@@ -193,7 +193,7 @@ export const customers: Customer[] = [
     reading: [
       { href: "/resources/chatgpt-patient-information", label: "Can staff use ChatGPT with patient information?" },
       {
-        href: "/resources/ai-scribe-patient-consent-massachusetts",
+        href: "/resources/ai-scribe-patient-consent-by-state",
         label: "Do patients have to agree to an AI scribe?",
       },
       { href: "/resources/clinic-ai-policy", label: "What should a clinic's AI policy say?" },

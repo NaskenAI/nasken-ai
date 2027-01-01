@@ -174,22 +174,6 @@ export function Chip({
   );
 }
 
-// Label and value pairs, such as registrations. Rows with no value are left out.
-export function FactList({ facts }: { facts: { label: string; value: ReactNode }[] }) {
-  return (
-    <dl className="divide-y divide-ink-100 border-y border-ink-100">
-      {facts
-        .filter((f) => f.value)
-        .map((f) => (
-          <div key={f.label} className="grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[12rem_1fr]">
-            <dt className="text-[15px] font-bold text-ink">{f.label}</dt>
-            <dd className="text-base leading-relaxed text-ink-700">{f.value}</dd>
-          </div>
-        ))}
-    </dl>
-  );
-}
-
 export function SmallLabel({ children }: { children: ReactNode }) {
   return (
     <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-ink-500">

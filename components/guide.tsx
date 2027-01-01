@@ -136,9 +136,10 @@ export function GuideTable({
 }) {
   const pad = compact ? "px-2.5 py-3 sm:px-5" : "px-5 py-3";
   return (
-    // Focusable, so people using a keyboard can scroll it sideways.
+    // Focusable, so people using a keyboard can scroll it sideways. `relative`
+    // keeps the links' hidden "opens in a new tab" text inside the scroll area.
     <div
-      className="overflow-x-auto rounded-xl border border-ink-100"
+      className="relative overflow-x-auto rounded-xl border border-ink-100"
       role="region"
       aria-label={`Table: ${label ?? head.join(", ")}`}
       tabIndex={0}

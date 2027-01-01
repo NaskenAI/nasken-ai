@@ -6,12 +6,20 @@
 
 import { company } from "@/components/company";
 
-export type NavItem = { href: string; label: string };
+export type NavLink = { href: string; label: string };
+// An item with `children` opens a menu and is not a link itself.
+export type NavItem = NavLink | { label: string; children: NavLink[] };
 
 export const navItems: NavItem[] = [
   { href: "/industries", label: "Industries" },
   { href: "/services", label: "Services" },
-  { href: "/rural-health", label: "Rural health" },
+  {
+    label: "Who we work with",
+    children: [
+      { href: "/rural-health", label: "Rural health" },
+      { href: "/government", label: "Government" },
+    ],
+  },
   { href: "/resources", label: "Resources" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -603,15 +611,9 @@ export const founder = {
 // Add `href` when there is a public page that proves the credential.
 export const credentials: { text: string; href?: string }[] = [
   { text: "13+ years of software engineering at Bosch, Oracle and Meta" },
-  { text: "Oracle: designed fraud call detection for Oracle Communications Security Shield" },
-  { text: "Meta: technical lead for Instagram Reminder Ads" },
   { text: "IEEE Senior Member" },
   { text: "Member of the HIMSS digital transformation committee" },
-  { text: "Peer reviewer for JMIR" },
-  { text: "Filed comments on federal health regulations (CMS and FDA)" },
   { text: "MS in Engineering, UMass Amherst" },
-  { text: "Public Leadership Credential, Harvard Kennedy School" },
-  { text: "Co-founder and President, Center for Responsible AI in Education (CRAIE)" },
 ];
 
 // Small projects, all live and in daily use. No client names or locations.
@@ -628,13 +630,6 @@ export const projects: Project[] = [
   { title: "A website system for a clinic" },
   { title: "An AI-assisted mail-handling workflow for an office operator" },
   { title: "An internal attendance app" },
-];
-
-// Newest first. Add an item only with its real date. Don't add the dates we
-// joined a partner program or COMMBUYS: the owner keeps those unpublished.
-export const milestones = [
-  { date: "December 2026", text: "SAM.gov registration active" },
-  { date: "July 2025", text: "Nasken Inc. incorporated" },
 ];
 
 // What we do, in one line each, for /government and the capability statement.
@@ -687,18 +682,6 @@ export const techStrip: { label: string; items: string[] }[] = [
   {
     label: "Platforms we build on",
     items: ["AWS", "Microsoft Azure", "Google Cloud", ...modelProviders],
-  },
-];
-
-// Shown on /about.
-export const companyFacts = [
-  { title: `Founded ${company.founded}`, text: "Delaware corporation" },
-  { title: "Boston, MA", text: `Registered in ${company.registeredIn}` },
-  { title: "SAM.gov active", text: "COMMBUYS registered vendor" },
-  { title: "Any US state", text: "We work with clients in any US state." },
-  {
-    title: "BAA before patient data",
-    text: "Client data stays in the client's own US cloud account.",
   },
 ];
 
@@ -877,6 +860,18 @@ export const resources: Resource[] = [
     audiences: ["insurers"],
     published: "2026-12-25",
     lastReviewed: "2026-12-25",
+    author: founder.name,
+    featured: false,
+  },
+  {
+    type: "guide",
+    title: "Do patients have to agree to an AI scribe? Rules for every state",
+    description:
+      "What each state's recording law says, in person and by phone or video, and the new laws on AI note-taking.",
+    href: "/resources/ai-scribe-patient-consent-by-state",
+    audiences: ["clinics", "health-tech", "rural"],
+    published: "2027-01-01",
+    lastReviewed: "2027-01-01",
     author: founder.name,
     featured: false,
   },

@@ -5,10 +5,8 @@ import { company } from "@/components/company";
 import { pageMetadata } from "@/components/seo";
 import {
   aboutValues,
-  companyFacts,
   credentials,
   founder,
-  milestones,
   partnerPrograms,
   teamStatement,
 } from "@/components/siteData";
@@ -32,26 +30,8 @@ export default function AboutPage() {
         description="Nasken is an AI and data engineering firm focused on healthcare and public health. We work with healthcare providers, health tech companies and health insurers."
       />
 
-      {/* Company facts */}
-      <section className="py-16 md:py-20">
-        <Container className="space-y-8">
-          <SectionHeader
-            title="Company facts"
-            link={{ href: "/security", label: "Security and data" }}
-          />
-          <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-            {companyFacts.map((f) => (
-              <li key={f.title} className="space-y-1 border-t-[3px] border-teal-500 pt-4">
-                <p className="text-lg font-bold text-ink">{f.title}</p>
-                <p className="text-base leading-relaxed text-ink-700">{f.text}</p>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
       {/* Partner programs */}
-      <section className="bg-ink-50 py-16 md:py-20">
+      <section className="py-16 md:py-20">
         <Container className="space-y-6">
           <SectionHeader title="Partner programs" intro="Nasken is a member of three programs." />
           <ul className="grid gap-5 md:grid-cols-3">
@@ -68,7 +48,7 @@ export default function AboutPage() {
       </section>
 
       {/* Founder */}
-      <section className="py-16 md:py-20">
+      <section className="bg-ink-50 py-16 md:py-20">
         <Container className="flex flex-wrap items-start gap-12">
           {founder.photo && (
             <Image
@@ -112,18 +92,14 @@ export default function AboutPage() {
       </section>
 
       {/* How we staff work */}
-      <section className="bg-ink-50 py-16 md:py-20">
+      <section className="py-16 md:py-20">
         <Container>
-          <SectionHeader
-            title="How we staff work"
-            intro={teamStatement}
-            link={{ href: "/services#work-delivered", label: "Work we've delivered" }}
-          />
+          <SectionHeader title="How we staff work" intro={teamStatement} />
         </Container>
       </section>
 
       {/* How we work */}
-      <section className="py-16 md:py-20">
+      <section className="bg-ink-50 py-16 md:py-20">
         <Container className="space-y-8">
           <SectionHeader title="How we work" />
           <ul className="grid gap-x-12 gap-y-7 md:grid-cols-2">
@@ -135,30 +111,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-        </Container>
-      </section>
-
-      {/* Milestones */}
-      <section className="bg-ink-50 py-16 md:py-20">
-        <Container className="space-y-6">
-          <SectionHeader title="Milestones" />
-          <ol className="max-w-3xl divide-y divide-ink-200 border-y border-ink-200">
-            {milestones.map((m) => (
-              <li key={m.text} className="grid gap-x-8 py-4 sm:grid-cols-[11rem_1fr]">
-                <span className="font-bold text-ink">{m.date}</span>
-                <span className="text-ink-700">{m.text}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="text-base text-ink-700">
-            Buying through a government contract?{" "}
-            <SmartLink
-              href="/government"
-              className="font-semibold text-teal-700 underline underline-offset-2 hover:text-teal-800"
-            >
-              See our government page
-            </SmartLink>
-          </p>
         </Container>
       </section>
 

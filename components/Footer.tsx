@@ -25,14 +25,11 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 max-w-2xl">
-            {navItems.map((item) => (
+            {navItems.flatMap((item) => ("children" in item ? item.children : item)).map((item) => (
               <Link key={item.href} href={item.href} className={linkClass}>
                 {item.label}
               </Link>
             ))}
-            <Link href="/government" className={linkClass}>
-              Government
-            </Link>
             <Link href="/assessment" className={linkClass}>
               Two-week assessment
             </Link>

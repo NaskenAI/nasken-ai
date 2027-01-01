@@ -31,7 +31,7 @@ export default function ChatGptPage() {
       related={[
         { href: "/resources/clinic-ai-policy", label: "What a clinic's AI policy should say" },
         {
-          href: "/resources/ai-scribe-patient-consent-massachusetts",
+          href: "/resources/ai-scribe-patient-consent-by-state",
           label: "AI scribes and patient agreement",
         },
         { href: "/resources/ai-scribe-note-check", label: "How to check AI scribe notes" },

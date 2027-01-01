@@ -101,7 +101,11 @@ export default function ScribeConsentPage() {
       <div className="space-y-4">
         <H2>What about video visits with patients in other states?</H2>
         <p>
-          Another {"state's"} recording law may apply as well. The simplest approach is to ask
+          Another {"state's"} recording law may apply as well. See{" "}
+          <TextLink href="/resources/ai-scribe-patient-consent-by-state">
+            the rules for every state
+          </TextLink>
+          . The simplest approach is to ask
           every patient, wherever they are.
         </p>
       </div>

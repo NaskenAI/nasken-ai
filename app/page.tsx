@@ -2,7 +2,7 @@ import Hero from "@/components/Hero";
 import { BusinessJsonLd } from "@/components/JsonLd";
 import TechStrip from "@/components/TechStrip";
 import { services } from "@/components/servicesData";
-import { articles, founder, howWeWork, industries, teamStatement } from "@/components/siteData";
+import { articles, howWeWork, industries } from "@/components/siteData";
 import {
   ArrowLink,
   BulletList,
@@ -17,7 +17,7 @@ import {
 const questions = [
   "/resources/choose-healthcare-ai-consultant",
   "/resources/chatgpt-patient-information",
-  "/resources/ai-scribe-patient-consent-massachusetts",
+  "/resources/ai-scribe-patient-consent-by-state",
   "/resources/ai-coverage-denials",
 ].flatMap((href) => articles.find((r) => r.href === href) ?? []);
 
@@ -79,7 +79,6 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <ArrowLink href="/services#work-delivered">{"Work we've delivered"}</ArrowLink>
         </Container>
       </section>
 
@@ -147,23 +146,6 @@ export default function HomePage() {
           </Container>
         </section>
       )}
-
-      {/* Founder */}
-      <section className="py-14">
-        <Container className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
-          <div className="max-w-3xl space-y-2">
-            <Eyebrow as="h2">{"Who you'll work with"}</Eyebrow>
-            <p className="text-xl md:text-[22px] font-semibold text-ink leading-relaxed">
-              Led by {founder.name}, with 13+ years of software engineering at
-              Bosch, Oracle and Meta.
-            </p>
-            <p className="text-base text-ink-700 leading-relaxed">{teamStatement}</p>
-          </div>
-          <ButtonLink href="/about" variant="outline">
-            About Nasken
-          </ButtonLink>
-        </Container>
-      </section>
 
       <CtaBand
         title="Tell us the outcome you need."
