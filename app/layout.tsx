@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
+import Navbar, { type ProjectMenu } from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { buildProjects, projectGroups, projectPath, projectsMenu } from "@/components/projectsData";
 import { shareImage, siteDescription } from "@/components/seo";
 
 // Plus Jakarta Sans, stored in the repo so neither the build nor the browser
@@ -42,6 +43,23 @@ export const metadata: Metadata = {
   },
 };
 
+const projectMenu: ProjectMenu = {
+  ...projectsMenu,
+  groups: projectGroups
+    .map((g) => ({
+      title: g.title,
+      items: buildProjects
+        .filter((p) => p.group === g.id)
+        .map((p) => ({
+          href: projectPath(p.slug),
+          name: p.name,
+          statuses: p.statuses,
+          line: p.menuLine,
+        })),
+    }))
+    .filter((g) => g.items.length > 0),
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -56,7 +74,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Navbar />
+        <Navbar projectMenu={projectMenu} />
         <main id="main" className="min-h-screen print:min-h-0">
           {children}
         </main>

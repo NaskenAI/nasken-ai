@@ -7,6 +7,8 @@
 //   certifications or partner status that are not documented.
 // - Every published service needs a demo or existing work to link to.
 
+import { scribecheck } from "@/components/projectsData";
+
 export type ServiceExample = {
   name: string;
   note: string;
@@ -98,8 +100,8 @@ const allServices: Service[] = [
     typicalEngagement: "A 4–6 week pilot on your own data",
     example: {
       name: "scribecheck",
-      note: "Open source, pre-alpha. Runs offline; tested on development data so far.",
-      href: "https://github.com/NaskenAI/scribecheck",
+      note: `${scribecheck.statusText}. Runs offline; tested on development data so far.`,
+      href: scribecheck.href,
     },
   },
   {

@@ -25,7 +25,7 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 max-w-2xl">
-            {navItems.flatMap((item) => ("children" in item ? item.children : item)).map((item) => (
+            {navItems.flatMap((item) => ("children" in item ? item.children : { href: item.href, label: item.label })).map((item) => (
               <Link key={item.href} href={item.href} className={linkClass}>
                 {item.label}
               </Link>

@@ -15,12 +15,12 @@ const nextConfig = {
       },
       {
         source: "/work",
-        destination: "/",
+        destination: "/projects",
         permanent: true,
       },
       {
         source: "/products",
-        destination: "/",
+        destination: "/projects",
         permanent: true,
       },
     ];

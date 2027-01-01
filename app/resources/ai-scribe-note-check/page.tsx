@@ -8,6 +8,7 @@ import {
   listClass,
   TextLink,
 } from "@/components/guide";
+import { scribecheck } from "@/components/projectsData";
 import { shareImage } from "@/components/seo";
 import { CtaBand } from "@/components/ui";
 
@@ -173,8 +174,8 @@ export default function ScribeNoteCheckPage() {
           <p>
             So use software as a second look if you like, but have a person do this review. Our
             own open-source tool,{" "}
-            <TextLink href="https://github.com/NaskenAI/scribecheck">scribecheck</TextLink>,
-            compares a note with the transcript. It is pre-alpha and meant for testing scribes,
+            <TextLink href={scribecheck.href}>{scribecheck.name}</TextLink>,
+            compares a note with the transcript. It is {scribecheck.statuses[1].toLowerCase()} and meant for testing scribes,
             not for signing off notes in live care.
           </p>
         </div>

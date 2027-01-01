@@ -7,6 +7,8 @@ interface PageHeaderProps {
   description?: string;
   // In-page links shown as pills under the description, e.g. to sections.
   links?: { href: string; label: string }[];
+  // Shown between the description and the links, such as labels and a button.
+  children?: ReactNode;
 }
 
 // Light banner at the top of inner pages.
@@ -15,6 +17,7 @@ export default function PageHeader({
   title,
   description,
   links,
+  children,
 }: PageHeaderProps) {
   return (
     <section className="bg-ink-50 border-b border-ink-100">
@@ -28,6 +31,7 @@ export default function PageHeader({
             {description}
           </p>
         )}
+        {children}
         {links && links.length > 1 && (
           <nav aria-label="On this page" className="flex flex-wrap gap-2.5 pt-2">
             {links.map((l) => (

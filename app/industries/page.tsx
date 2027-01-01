@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { shareImage } from "@/components/seo";
 import PageHeader from "@/components/PageHeader";
+import { TextLink } from "@/components/guide";
 import { industries } from "@/components/siteData";
 import {
   ArrowLink,
@@ -55,7 +56,17 @@ export default function IndustriesPage() {
                   ))}
                 </ul>
               </div>
-              <InfoItem label="Related work">{i.relatedWork}</InfoItem>
+              <InfoItem label="Related work">
+                {i.relatedWork.map((w) =>
+                  w.href ? (
+                    <TextLink key={w.text} href={w.href}>
+                      {w.text}
+                    </TextLink>
+                  ) : (
+                    w.text
+                  ),
+                )}
+              </InfoItem>
               <InfoItem label="Typical first step">{i.firstStep}</InfoItem>
             </>
           }

@@ -5,14 +5,20 @@
 // certifications or partner status that are not documented.
 
 import { company } from "@/components/company";
+import { scribecheck } from "@/components/projectsData";
 
 export type NavLink = { href: string; label: string };
-// An item with `children` opens a menu and is not a link itself.
-export type NavItem = NavLink | { label: string; children: NavLink[] };
+// An item with `children` opens a menu and is not a link itself. `projects`
+// marks the wide menu built from projectsData.ts.
+export type NavItem =
+  | NavLink
+  | { label: string; children: NavLink[] }
+  | { label: string; href: string; projects: true };
 
 export const navItems: NavItem[] = [
   { href: "/industries", label: "Industries" },
   { href: "/services", label: "Services" },
+  { label: "Projects", href: "/projects", projects: true },
   {
     label: "Who we work with",
     children: [
@@ -76,7 +82,8 @@ export type Industry = {
   // The first three also appear on the home page.
   problems: string[];
   help: { label: string; href: string }[];
-  relatedWork: string;
+  // Joined into one line. Parts with an `href` are links.
+  relatedWork: { text: string; href?: string }[];
   firstStep: string;
   // The page written for this type of customer: see customersData.ts, or
   // ruralHealth above for rural.
@@ -194,11 +201,11 @@ export const ruralHealth: {
         text: "Planned software to let care teams follow patients' home readings, such as blood pressure and glucose, between visits, so they can see who may need a check-in.",
       },
       {
-        title: "scribecheck",
-        statuses: ["Open source", "Pre-alpha"],
+        title: scribecheck.name,
+        statuses: scribecheck.statuses,
         text: "Checks AI-written clinical notes against the consultation transcript and flags omissions, changed facts and unsupported statements. Free to use.",
         links: [
-          { label: "View on GitHub", href: "https://github.com/NaskenAI/scribecheck" },
+          { label: "About scribecheck", href: scribecheck.href },
           {
             label: "How to check AI scribe notes for errors",
             href: "/resources/ai-scribe-note-check",
@@ -476,8 +483,10 @@ export const industries: Industry[] = [
       { label: "Workflow and document automation", href: "/services#document-automation" },
       { label: "Data engineering and integration", href: "/services#data-engineering" },
     ],
-    relatedWork:
-      "scribecheck (open source) and the FHIR interoperability toolkit (in development)",
+    relatedWork: [
+      { text: "scribecheck", href: scribecheck.href },
+      { text: " (open source) and the FHIR interoperability toolkit (in development)" },
+    ],
     firstStep: "The two-week assessment",
     page: { href: "/for/clinics-and-hospitals", label: "Help for clinics and hospitals" },
   },
@@ -496,8 +505,11 @@ export const industries: Industry[] = [
       { label: "Workflow and document automation", href: "/services#document-automation" },
       { label: "Ways to work with us", href: "/services#engagement" },
     ],
-    relatedWork:
-      "The FHIR interoperability toolkit (in development) and scribecheck (open source)",
+    relatedWork: [
+      { text: "The FHIR interoperability toolkit (in development) and " },
+      { text: "scribecheck", href: scribecheck.href },
+      { text: " (open source)" },
+    ],
     firstStep: "A scoped pilot",
     page: { href: "/for/health-tech-companies", label: "Help for health tech companies" },
   },
@@ -516,7 +528,7 @@ export const industries: Industry[] = [
       { label: "Workflow and document automation", href: "/services#document-automation" },
       { label: "Data engineering and integration", href: "/services#data-engineering" },
     ],
-    relatedWork: "The FHIR interoperability toolkit (in development)",
+    relatedWork: [{ text: "The FHIR interoperability toolkit (in development)" }],
     firstStep: "The two-week assessment",
     page: { href: "/for/health-insurers", label: "Help for health insurers" },
   },
@@ -536,7 +548,10 @@ export const industries: Industry[] = [
       { label: "Workflow and document automation", href: "/services#document-automation" },
       { label: "Data engineering and integration", href: "/services#data-engineering" },
     ],
-    relatedWork: "scribecheck, open source and free to use",
+    relatedWork: [
+      { text: "scribecheck", href: scribecheck.href },
+      { text: ", open source and free to use" },
+    ],
     firstStep: "The two-week assessment",
     page: { href: "/rural-health", label: "Help for rural hospitals and clinics" },
     onHome: false,
@@ -689,8 +704,8 @@ export const techStrip: { label: string; items: string[] }[] = [
 export const aboutValues = [
   {
     title: "Say what's true",
-    text: "We label our tools by their real status, such as planned or pre-alpha.",
-    link: { href: "/rural-health#work", label: "See the labels on our tools" },
+    text: "We label our tools by their real status, such as early demo or pre-alpha.",
+    link: { href: "/projects", label: "See the labels on our tools" },
   },
   {
     title: "Primary sources",
@@ -892,13 +907,13 @@ export const resources: Resource[] = [
     title: "scribecheck",
     description:
       "Checks AI-written clinical notes against the consultation transcript and flags omissions, changed facts and unsupported statements. Open source.",
-    href: "https://github.com/NaskenAI/scribecheck",
+    href: scribecheck.github,
     audiences: ["clinics", "health-tech", "rural"],
     published: "2026-11-08",
     lastReviewed: "2026-12-31",
     author: founder.name,
     featured: false,
-    status: "Pre-alpha",
+    status: scribecheck.statuses[1],
   },
   {
     type: "guide",

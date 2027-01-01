@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { customers } from "@/components/customersData";
+import { buildProjects, projectPath } from "@/components/projectsData";
 import { articles } from "@/components/siteData";
 
 // Served at /sitemap.xml. Add a path here when a new page is published, and
@@ -7,13 +8,17 @@ import { articles } from "@/components/siteData";
 const base = "https://www.nasken.ai";
 
 const updated = "2026-12-31";
+// The projects pages, and the pages that changed with them.
+const projectsUpdated = "2027-01-01";
 
 const pages: [path: string, lastModified: string][] = [
-  ["", updated],
-  ["/services", updated],
-  ["/rural-health", updated],
-  ["/industries", updated],
-  ["/about", updated],
+  ["", projectsUpdated],
+  ["/services", projectsUpdated],
+  ["/projects", projectsUpdated],
+  ...buildProjects.map((p): [string, string] => [projectPath(p.slug), projectsUpdated]),
+  ["/rural-health", projectsUpdated],
+  ["/industries", projectsUpdated],
+  ["/about", projectsUpdated],
   ["/government", updated],
   ["/government/capability-statement", updated],
   ["/boston", updated],

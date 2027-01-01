@@ -11,7 +11,7 @@ Built with Next.js 14 (App Router), TypeScript, Tailwind CSS and Lucide icons, a
 
 ## Getting started
 
-Requires Node.js 18.17 or later.
+Requires Node.js 18.17 or later. Running the tests needs 20.19 or later, or 22.12 or later.
 
 ```bash
 git clone https://github.com/NaskenAI/nasken-ai.git
@@ -28,6 +28,7 @@ npm run dev                  # http://localhost:3000
 | `npm run start` | Serve the production build |
 | `npm run lint` | Run ESLint |
 | `npx tsc --noEmit` | Type-check |
+| `npm test` | Run the tests for the project demos |
 
 ## Environment variables
 
@@ -48,7 +49,9 @@ The form collects name, email, company (optional) and message, nothing else. The
 
 | Route | Content |
 |---|---|
-| `/` | Hero, how we work, services, who we work with, common questions, founder, call to action |
+| `/` | Hero, how we work, services, what we're building, who we work with, common questions, call to action |
+| `/projects` | Every project we're building, what the status labels mean, how we build |
+| `/projects/scribecheck`, `/projects/evidence-checker`, `/projects/policy-to-rules`, `/projects/payer-data-scorecard`, `/projects/prior-authorization-metrics` | One page per project, from `app/projects/[slug]/page.tsx`. The last three have a working demo on the page |
 | `/industries` | Healthcare providers, health tech companies, health insurers, and rural hospitals and clinics (with our rural commitments) |
 | `/resources/ai-vendor-questions` | Guide to choosing an AI tool, with a free Excel scorecard |
 | `/resources/ai-pilot-plan` | Guide to planning an AI pilot, with a free Excel planner. The example figures on the page match the ones in the file |
@@ -79,6 +82,7 @@ app/
   page.tsx              Home page
   industries/page.tsx   Industries
   services/page.tsx     Services
+  projects/             All projects, and one template for every project page
   rural-health/page.tsx Rural health
   resources/page.tsx    Resources
   about/page.tsx        About
@@ -94,6 +98,10 @@ components/
   company.ts            Legal entity, email, LinkedIn, GitHub, booking link, legal-page dates
   siteData.ts           Menu, industries, security practices, founder, projects, milestones, partner programs, resources, FAQs
   servicesData.ts       Services (with published flag)
+  projectsData.ts       Projects we're building: status, copy and published flag
+  ProjectCard.tsx       Project card and status labels
+  ProjectExample.tsx    The made-up example on each project page
+  demos/                The three demos. Logic and made-up data are plain functions, with tests in demos.test.ts
   ResourceHub.tsx       Filters and cards on /resources
   JsonLd.tsx            Structured data for the home page and /about
   ui.tsx                Shared building blocks: buttons, links, section headers, split sections, call-to-action band
@@ -109,9 +117,13 @@ public/                 Static assets
 ## Editing content
 
 - **Services:** edit `components/servicesData.ts`. The home page and `/services` read from this file. Edge AI and AI cost optimisation are written but have `published: false`, so they appear nowhere; publish a service only once it has a demo to link to (search for `TODO(demo)`). When you publish one, also update the descriptions in `components/seo.ts` and `app/services/page.tsx`, which name the published services.
-- **Tools we've built:** scribecheck and the FHIR toolkit are named only as examples in `components/servicesData.ts` and `components/siteData.ts`. State each one's real status.
+- **Projects:** edit `components/projectsData.ts`. The menu, `/projects`, the project pages, the home page section and the sitemap all read from it. (`projects` in `siteData.ts` is different: that is finished client work.)
+  - **Change a status:** edit `statuses` on the project. For scribecheck, edit the `scribecheck` object at the top of the file (`statuses` and `statusText`), which other pages read too. "Early demo" needs a working demo with passing tests, and "Working prototype" needs code that runs today. Also update "Where it stands" and, if there is now something to try, `canTry`.
+  - **Publish or hide:** set `published`. `false` removes the project from the menu, the hub, the home page, the sitemap and related projects, and its address returns a 404.
+  - **Add one:** add an entry, then an example in `components/ProjectExample.tsx`. A demo goes in `components/demos/` and is listed in the page template. Never name or link to a private repository.
+- **Other tools:** the FHIR toolkit is named in `components/servicesData.ts` and `components/siteData.ts`. State its real status.
 - **Industries, how we work, engagement models, data handling, founder, FAQ:** edit `components/siteData.ts`.
-- **Case studies:** there is no page for these now. `/work` and `/products` redirect to the home page. Publish a case study only with the client's written permission.
+- **Case studies:** there is no page for these now. `/work` and `/products` redirect to `/projects`. Publish a case study only with the client's written permission.
 - **Resources:** add an item to `resources` in `components/siteData.ts`. A guide also needs its own page under `app/resources/`, built from `GuideLayout` or `QuestionLayout` in `components/guide.tsx`, which add the byline, dates and disclaimer. Never change `published`; update `lastReviewed` only after rechecking the sources. Link every number and legal statement to its source. Put templates in `public/templates/`.
 - **Company facts:** `components/company.ts` and `components/siteData.ts` hold the registrations, codes, founder credentials, projects and milestones. An empty value is left off every page, so fill in the UEI, CAGE and NAICS codes there when they are known. Then print `/government/capability-statement` to PDF, save it in `public/` and link it from that page. Don't publish a street address.
 - **Site metadata:** set in `app/layout.tsx`. Each page also exports its own `metadata`. Keep titles under about 60 characters and descriptions under about 155, with the search term first, so search results show them whole. `components/JsonLd.tsx` outputs schema.org structured data on the home page and `/about`.

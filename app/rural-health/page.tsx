@@ -57,7 +57,7 @@ export default function RuralHealthPage() {
               >
                 <div className="flex flex-wrap gap-2">
                   {item.statuses.map((status) => (
-                    <Chip key={status}>{status}</Chip>
+                    <Chip key={status} tone="status">{status}</Chip>
                   ))}
                 </div>
                 <h3 className="text-[21px] font-bold text-ink">{item.title}</h3>

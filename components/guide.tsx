@@ -119,6 +119,12 @@ function Disclaimer() {
   );
 }
 
+// A cell that covers more than one column.
+export type SpanCell = { text: string; span: number };
+
+const isSpan = (cell: unknown): cell is SpanCell =>
+  typeof cell === "object" && cell !== null && "span" in cell;
+
 // The first cell of each row is its heading. Tables with three or more columns
 // scroll sideways on phones instead of stretching the page. Set `compact` when
 // the cells are short, such as numbers, so the whole table fits on a phone.
@@ -129,7 +135,7 @@ export function GuideTable({
   label,
 }: {
   head: string[];
-  rows: ReactNode[][];
+  rows: (ReactNode | SpanCell)[][];
   compact?: boolean;
   // Names the table for screen readers. Set it when a page repeats a `head`.
   label?: string;
@@ -151,24 +157,34 @@ export function GuideTable({
       >
         <thead className="bg-ink-50 text-ink">
           <tr>
-            {head.map((h) => (
-              <th key={h} scope="col" className={`${pad} font-bold`}>
-                {h}
-              </th>
-            ))}
+            {head.map((h) =>
+              h ? (
+                <th key={h} scope="col" className={`${pad} font-bold`}>
+                  {h}
+                </th>
+              ) : (
+                <td key="corner" className={pad} />
+              ),
+            )}
           </tr>
         </thead>
         <tbody>
           {rows.map(([first, ...rest], i) => (
             <tr key={i} className="border-t border-ink-100 align-top">
               <th scope="row" className={`${pad} font-semibold text-ink`}>
-                {first}
+                {first as ReactNode}
               </th>
-              {rest.map((cell, j) => (
-                <td key={j} className={pad}>
-                  {cell}
-                </td>
-              ))}
+              {rest.map((cell, j) =>
+                isSpan(cell) ? (
+                  <td key={j} colSpan={cell.span} className={pad}>
+                    {cell.text}
+                  </td>
+                ) : (
+                  <td key={j} className={pad}>
+                    {cell}
+                  </td>
+                ),
+              )}
             </tr>
           ))}
         </tbody>
