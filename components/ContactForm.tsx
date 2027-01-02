@@ -131,7 +131,7 @@ export default function ContactForm() {
             htmlFor={messageId}
             className="block text-sm text-ink-500 font-semibold mb-2"
           >
-            Message <span className="text-coral-500">*</span>
+            Message <span className="text-teal-700">*</span>
           </label>
           <textarea
             id={messageId}
@@ -162,11 +162,11 @@ export default function ContactForm() {
       {error && (
         <div
           role="alert"
-          className="mt-7 flex items-start gap-3 p-4 rounded-md border border-coral-200 bg-coral-50"
+          className="mt-7 flex items-start gap-3 p-4 rounded-md border border-sand-400 bg-sand-50"
         >
           <AlertCircle
             size={16}
-            className="text-coral-500 mt-0.5 shrink-0"
+            className="text-sand-700 mt-0.5 shrink-0"
             strokeWidth={2}
           />
           <p className="text-sm text-ink-700 leading-relaxed">
@@ -253,7 +253,7 @@ function Field({
         className="block text-sm text-ink-500 font-semibold mb-2"
       >
         {label}{" "}
-        {required && <span className="text-coral-500">*</span>}
+        {required && <span className="text-teal-700">*</span>}
       </label>
       <input
         id={id}

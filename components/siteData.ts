@@ -5,19 +5,27 @@
 // certifications or partner status that are not documented.
 
 import { company } from "@/components/company";
+import { scribecheck } from "@/components/projectsData";
 
 export type NavLink = { href: string; label: string };
-// An item with `children` opens a menu and is not a link itself.
-export type NavItem = NavLink | { label: string; children: NavLink[] };
+// An item with `children` opens a menu and is not a link itself. `projects`
+// marks the wide menu built from projectsData.ts.
+export type NavItem =
+  | NavLink
+  | { label: string; children: NavLink[] }
+  | { label: string; href: string; projects: true };
 
 export const navItems: NavItem[] = [
-  { href: "/industries", label: "Industries" },
   { href: "/services", label: "Services" },
+  { label: "Projects", href: "/projects", projects: true },
   {
     label: "Who we work with",
     children: [
-      { href: "/rural-health", label: "Rural health" },
-      { href: "/government", label: "Government" },
+      { href: "/who-we-work-with", label: "Overview" },
+      { href: "/for/clinics-and-hospitals", label: "Clinics and hospitals" },
+      { href: "/for/health-tech-companies", label: "Health tech companies" },
+      { href: "/for/health-insurers", label: "Health insurers" },
+      { href: "/government", label: "Government and public health" },
     ],
   },
   { href: "/resources", label: "Resources" },
@@ -75,41 +83,37 @@ export type Industry = {
   description: string;
   // The first three also appear on the home page.
   problems: string[];
-  help: { label: string; href: string }[];
-  relatedWork: string;
+  // Joined into one line. Parts with an `href` are links.
+  relatedWork: { text: string; href?: string }[];
   firstStep: string;
   // The page written for this type of customer: see customersData.ts, or
   // ruralHealth above for rural.
   page: { href: string; label: string };
   // false keeps the industry off the home page's "Who we work with" cards.
   onHome?: boolean;
-  // Shown as an "Our commitment" list on /industries.
-  commitments?: string[];
 };
 
-// Rural healthcare commitments, shown on /rural-health and (short form) on
-// /industries. Each one was confirmed by Sandesh in December 2026; keep them
-// true. No discount is published: pricing is agreed per engagement.
+// Rural healthcare commitments, shown on /government. Each one was confirmed by
+// Sandesh in December 2026; keep them true. No discount is published: pricing
+// is agreed per engagement.
 export const ruralCommitments = [
   {
     title: "Pricing for small teams",
-    short: "Pricing scoped to small rural teams and budgets",
     text: "We scope and price work to fit rural hospitals and clinics with small teams and budgets. Ask us when you get in touch.",
   },
   {
     title: "Free guides and tools",
-    short: "Guides and open-source tools for small teams, free to use",
     text: "Our guides and open-source tools are free to use.",
   },
   {
     title: "State rural health programs",
-    short: "Open to work under any state's Rural Health Transformation Program plan",
     text: "We're open to work under any state's Rural Health Transformation Program plan, whether we lead the work or join a larger team.",
   },
 ];
 
-// Copy for /rural-health. Keep each status as it really is: say so here when a
-// tool is released or first used with patients, not before.
+// Copy for the rural health section of /government. Keep each status as it
+// really is: say so here when a tool is released or first used with patients,
+// not before.
 export type RuralWork = {
   title: string;
   statuses: string[];
@@ -118,12 +122,8 @@ export type RuralWork = {
 };
 
 export const ruralHealth: {
-  meta: { title: string; description: string };
-  eyebrow: string;
   title: string;
   intro: string;
-  // Links in the header to sections of the page.
-  jumpLinks: { label: string; href: string }[];
   work: { title: string; items: RuralWork[] };
   audience: { title: string; items: string[] };
   help: {
@@ -167,24 +167,10 @@ export const ruralHealth: {
     checked: string;
   };
   questions: { title: string; items: { q: string; a: string }[] };
-  cta: { title: string; text: string };
 } = {
-  meta: {
-    title: "Rural health — Nasken",
-    description:
-      "What Nasken is building for rural hospitals and clinics, how we help small teams, and how our work fits the CMS Rural Health Transformation Program.",
-  },
-  eyebrow: "Rural health",
   title: "Technology that works for rural hospitals and clinics",
   intro:
     "Rural hospitals and clinics need the same AI and data work as large health systems, usually with much smaller teams and budgets. Here is what we're building for them and how we work with them.",
-  jumpLinks: [
-    { label: "What we're building", href: "#work" },
-    { label: "How we help", href: "#help" },
-    { label: "The program", href: "#program" },
-    { label: "Other funding", href: "#funding" },
-    { label: "Questions", href: "#questions" },
-  ],
   work: {
     title: "What we're working on",
     items: [
@@ -194,11 +180,11 @@ export const ruralHealth: {
         text: "Planned software to let care teams follow patients' home readings, such as blood pressure and glucose, between visits, so they can see who may need a check-in.",
       },
       {
-        title: "scribecheck",
-        statuses: ["Open source", "Pre-alpha"],
+        title: scribecheck.name,
+        statuses: scribecheck.statuses,
         text: "Checks AI-written clinical notes against the consultation transcript and flags omissions, changed facts and unsupported statements. Free to use.",
         links: [
-          { label: "View on GitHub", href: "https://github.com/NaskenAI/scribecheck" },
+          { label: "About scribecheck", href: scribecheck.href },
           {
             label: "How to check AI scribe notes for errors",
             href: "/resources/ai-scribe-note-check",
@@ -454,10 +440,6 @@ export const ruralHealth: {
       },
     ],
   },
-  cta: {
-    title: "Work with us on rural health",
-    text: "Tell us about your hospital, clinic or program. We reply within 1–2 business days.",
-  },
 };
 
 export const industries: Industry[] = [
@@ -471,13 +453,10 @@ export const industries: Industry[] = [
       "AI tools adopted team by team, with no shared review process",
       "Staff time lost to re-keying between systems",
     ],
-    help: [
-      { label: "AI readiness and governance", href: "/services#ai-governance" },
-      { label: "Workflow and document automation", href: "/services#document-automation" },
-      { label: "Data engineering and integration", href: "/services#data-engineering" },
+    relatedWork: [
+      { text: "scribecheck", href: scribecheck.href },
+      { text: " (open source) and the FHIR interoperability toolkit (in development)" },
     ],
-    relatedWork:
-      "scribecheck (open source) and the FHIR interoperability toolkit (in development)",
     firstStep: "The two-week assessment",
     page: { href: "/for/clinics-and-hospitals", label: "Help for clinics and hospitals" },
   },
@@ -491,13 +470,11 @@ export const industries: Industry[] = [
       "AI features that need testing before launch",
       "Customers' legacy data to convert during onboarding",
     ],
-    help: [
-      { label: "Data engineering and integration", href: "/services#data-engineering" },
-      { label: "Workflow and document automation", href: "/services#document-automation" },
-      { label: "Ways to work with us", href: "/services#engagement" },
+    relatedWork: [
+      { text: "The FHIR interoperability toolkit (in development) and " },
+      { text: "scribecheck", href: scribecheck.href },
+      { text: " (open source)" },
     ],
-    relatedWork:
-      "The FHIR interoperability toolkit (in development) and scribecheck (open source)",
     firstStep: "A scoped pilot",
     page: { href: "/for/health-tech-companies", label: "Help for health tech companies" },
   },
@@ -511,36 +488,28 @@ export const industries: Industry[] = [
       "AI governance that state insurance regulators can review, such as under the NAIC model bulletin",
       "Member and provider data from many sources that doesn't match",
     ],
-    help: [
-      { label: "AI readiness and governance", href: "/services#ai-governance" },
-      { label: "Workflow and document automation", href: "/services#document-automation" },
-      { label: "Data engineering and integration", href: "/services#data-engineering" },
-    ],
-    relatedWork: "The FHIR interoperability toolkit (in development)",
+    relatedWork: [{ text: "The FHIR interoperability toolkit (in development)" }],
     firstStep: "The two-week assessment",
     page: { href: "/for/health-insurers", label: "Help for health insurers" },
   },
   {
-    slug: "rural",
-    title: "Rural hospitals and clinics",
+    slug: "government",
+    title: "Government and public health",
     description:
-      "Critical access hospitals, rural hospitals, rural health clinics and community health centers serving rural communities.",
+      "State health programs, rural hospitals and clinics, and the contractors who work with them.",
     problems: [
-      "Small IT teams running the same systems as large hospitals",
+      "Small rural IT teams running the same systems as large hospitals",
       "Patient data that doesn't move easily between hospitals, clinics and partners",
       "Staff time lost to documentation and re-keying",
       "Technology funding that comes with tight timelines and reporting",
     ],
-    help: [
-      { label: "AI readiness and governance", href: "/services#ai-governance" },
-      { label: "Workflow and document automation", href: "/services#document-automation" },
-      { label: "Data engineering and integration", href: "/services#data-engineering" },
+    relatedWork: [
+      { text: "scribecheck", href: scribecheck.href },
+      { text: ", open source and free to use" },
     ],
-    relatedWork: "scribecheck, open source and free to use",
     firstStep: "The two-week assessment",
-    page: { href: "/rural-health", label: "Help for rural hospitals and clinics" },
+    page: { href: "/government", label: "Help for government and rural health" },
     onHome: false,
-    commitments: ruralCommitments.map((c) => c.short),
   },
 ];
 
@@ -596,7 +565,7 @@ export const teamStatement =
 
 export const founder = {
   name: "Sandesh Gubbi Virupaksha",
-  // The name on LinkedIn, shown once on /about.
+  // The name on LinkedIn, and the one shown on /about.
   shortName: "Sandesh GV",
   role: "founder and CEO",
   // Used under every guide.
@@ -689,8 +658,8 @@ export const techStrip: { label: string; items: string[] }[] = [
 export const aboutValues = [
   {
     title: "Say what's true",
-    text: "We label our tools by their real status, such as planned or pre-alpha.",
-    link: { href: "/rural-health#work", label: "See the labels on our tools" },
+    text: "We label our tools by their real status, such as early demo or pre-alpha.",
+    link: { href: "/projects", label: "See the labels on our tools" },
   },
   {
     title: "Primary sources",
@@ -892,13 +861,13 @@ export const resources: Resource[] = [
     title: "scribecheck",
     description:
       "Checks AI-written clinical notes against the consultation transcript and flags omissions, changed facts and unsupported statements. Open source.",
-    href: "https://github.com/NaskenAI/scribecheck",
+    href: scribecheck.github,
     audiences: ["clinics", "health-tech", "rural"],
     published: "2026-11-08",
     lastReviewed: "2026-12-31",
     author: founder.name,
     featured: false,
-    status: "Pre-alpha",
+    status: scribecheck.statuses[1],
   },
   {
     type: "guide",

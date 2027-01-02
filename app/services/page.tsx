@@ -59,7 +59,7 @@ export default function ServicesPage() {
                   <p className="text-[15px] text-ink-500 leading-relaxed">{s.example.note}</p>
                   {s.example.href && (
                     <ArrowLink href={s.example.href}>
-                      {s.example.href.includes("github.com") ? "View on GitHub" : "View the example"}
+                      {s.example.href.startsWith("/projects/") ? "View the project" : "View the example"}
                     </ArrowLink>
                   )}
                 </div>

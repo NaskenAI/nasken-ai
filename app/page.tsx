@@ -1,6 +1,8 @@
 import Hero from "@/components/Hero";
 import { BusinessJsonLd } from "@/components/JsonLd";
 import TechStrip from "@/components/TechStrip";
+import ProjectTextCard from "@/components/ProjectTextCard";
+import { buildProjects, projectsMenu } from "@/components/projectsData";
 import { services } from "@/components/servicesData";
 import { articles, howWeWork, industries } from "@/components/siteData";
 import {
@@ -82,19 +84,37 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* Projects */}
+      <section id="projects" className="scroll-mt-24 py-16 md:py-20">
+        <Container className="space-y-10">
+          <SectionHeader
+            eyebrow="Projects"
+            title={projectsMenu.title}
+            link={{ href: "/projects", label: "See all projects" }}
+          />
+          <div className="grid gap-5 md:grid-cols-3">
+            {buildProjects
+              .filter((p) => p.onHome)
+              .map((p) => (
+                <ProjectTextCard key={p.slug} project={p} />
+              ))}
+          </div>
+        </Container>
+      </section>
+
       {/* Who we work with */}
-      <section id="who-we-work-with" className="scroll-mt-24 py-16 md:py-20">
+      <section id="who-we-work-with" className="scroll-mt-24 bg-ink-50 py-16 md:py-20">
         <Container className="space-y-10">
           <SectionHeader
             eyebrow="Who we work with"
             title="Providers, health tech companies and health insurers"
-            link={{ href: "/industries", label: "Industry details" }}
+            link={{ href: "/who-we-work-with", label: "More on who we work with" }}
           />
           <div className="grid md:grid-cols-3 gap-5">
             {industries.filter((i) => i.onHome !== false).map((i) => (
               <div
                 key={i.slug}
-                className="flex flex-col gap-3 rounded-xl border border-ink-100 p-7"
+                className="flex flex-col gap-3 rounded-xl border border-ink-100 bg-white p-7"
               >
                 <h3 className="text-xl font-bold text-ink">{i.title}</h3>
                 <BulletList items={i.problems.slice(0, 3)} />
@@ -113,14 +133,14 @@ export default function HomePage() {
               that fits small teams, free guides and tools, and work under state rural
               health programs.
             </p>
-            <ArrowLink href="/rural-health">Our commitment to rural healthcare</ArrowLink>
+            <ArrowLink href="/government#rural-health">Our commitment to rural healthcare</ArrowLink>
           </div>
         </Container>
       </section>
 
       {/* Common questions */}
       {questions.length > 0 && (
-        <section id="questions" className="scroll-mt-24 bg-ink-50 py-16 md:py-20">
+        <section id="questions" className="scroll-mt-24 py-16 md:py-20">
           <Container className="space-y-8">
             <SectionHeader
               eyebrow="Common questions"

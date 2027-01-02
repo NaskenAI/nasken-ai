@@ -60,8 +60,8 @@ const findings: { impact: "High" | "Medium" | "Low"; text: string }[] = [
 ];
 
 const impactStyles = {
-  High: "bg-coral-50 text-coral-700",
-  Medium: "bg-amber-50 text-amber-800",
+  High: "bg-ink-900 text-white",
+  Medium: "bg-sand-50 text-sand-700",
   Low: "bg-teal-50 text-teal-700",
 };
 

@@ -1,4 +1,5 @@
 import { company } from "@/components/company";
+import { projectPath, scribecheck, type BuildProject } from "@/components/projectsData";
 import { siteDescription } from "@/components/seo";
 import { founder, partnerPrograms } from "@/components/siteData";
 
@@ -77,5 +78,40 @@ export function AboutJsonLd() {
         ],
       }}
     />
+  );
+}
+
+// Project pages. Only released code is described as software.
+export function ProjectJsonLd({ project }: { project: BuildProject }) {
+  const site = "https://www.nasken.ai";
+  const url = `${site}${projectPath(project.slug)}`;
+  const crumbs = [
+    { name: "Home", item: site },
+    { name: "Projects", item: `${site}/projects` },
+    { name: project.name, item: url },
+  ];
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, ...c })),
+        }}
+      />
+      {project.slug === scribecheck.name && (
+        <JsonLd
+          data={{
+            "@type": "SoftwareSourceCode",
+            name: project.name,
+            description: project.metaDescription,
+            url,
+            codeRepository: scribecheck.github,
+            programmingLanguage: "Python",
+            license: "https://www.apache.org/licenses/LICENSE-2.0",
+            author: { "@type": "Organization", "@id": orgId, name: "Nasken" },
+          }}
+        />
+      )}
+    </>
   );
 }
