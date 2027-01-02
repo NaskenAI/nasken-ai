@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, Download, Search } from "lucide-react";
-import { type TopicKey, topicOf, topics } from "@/components/resourceTopics";
+import { resourceSlug, type TopicKey, topicOf, topics } from "@/components/resourceTopics";
 import {
   audienceLabels,
   formatDate,
@@ -183,6 +183,8 @@ export default function ResourceHub({
     const text = [
       r.title,
       r.description,
+      // The address has words the title may not, such as "consent".
+      resourceSlug(r.href).replace(/-/g, " "),
       typeLabels[r.type].one,
       topics[topicOf(r.href)].label,
       ...r.audiences.map((a) => audienceLabels[a]),
