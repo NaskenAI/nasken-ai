@@ -59,7 +59,7 @@ The form collects name, email, company (optional) and message, nothing else. The
 | `/assessment` | The two-week assessment: what we look at, what you get, an example finding, who it suits |
 | `/services` | Service lines, ways to work with us, work delivered, questions agencies ask |
 | `/rural-health` | What we're building for rural hospitals and clinics and its status, our commitments, free guides, state rural health programs |
-| `/resources` | Guides, templates and tools, with type and audience filters (`?type=&audience=`). The full list shows without JavaScript |
+| `/resources` | Guides, templates and tools, with a search box and topic, type and audience filters (`?topic=&type=&audience=&q=`). The full list shows without JavaScript |
 | `/resources/ai-inventory-template` | Guide and free Excel template for Massachusetts health insurers. The file is in `public/templates/` |
 | `/resources/cms-0057-f-deadlines` | Guide to the CMS prior authorization rule by plan type, with a free Excel checklist |
 | `/resources/ai-scribe-note-check` | Guide to reviewing AI scribe notes, with a free Excel review sheet |
@@ -102,7 +102,9 @@ components/
   ProjectCard.tsx       Project card and status labels
   ProjectExample.tsx    The made-up example on each project page
   demos/                The three demos. Logic and made-up data are plain functions, with tests in demos.test.ts
-  ResourceHub.tsx       Filters and cards on /resources
+  ResourceHub.tsx       Search, filters and cards on /resources
+  ResourceCover.tsx     The picture on each resource card, drawn as inline SVG
+  resourceTopics.ts     Topics on /resources, their colours and which resource belongs to each
   JsonLd.tsx            Structured data for the home page and /about
   ui.tsx                Shared building blocks: buttons, links, section headers, split sections, call-to-action band
   LegalDocument.tsx     Shared layout for the privacy policy and terms
@@ -125,6 +127,7 @@ public/                 Static assets
 - **Industries, how we work, engagement models, data handling, founder, FAQ:** edit `components/siteData.ts`.
 - **Case studies:** there is no page for these now. `/work` and `/products` redirect to `/projects`. Publish a case study only with the client's written permission.
 - **Resources:** add an item to `resources` in `components/siteData.ts`. A guide also needs its own page under `app/resources/`, built from `GuideLayout` or `QuestionLayout` in `components/guide.tsx`, which add the byline, dates and disclaimer. Never change `published`; update `lastReviewed` only after rechecking the sources. Link every number and legal statement to its source. Put templates in `public/templates/`.
+- **Resource topics and pictures:** a resource is known by its slug, the last part of its `href` without the file ending (`ai-pilot-planner` for `/templates/ai-pilot-planner.xlsx`). Give it a topic in `topicBySlug` in `components/resourceTopics.ts`; one that isn't listed goes under "Choosing and testing AI". Draw its picture under the same slug in `covers` in `components/ResourceCover.tsx`, on a 400×240 canvas, using the topic's colours; without one, the card shows a plain block of its topic's colour. Pictures repeat facts from the guides and templates, so change both together.
 - **Company facts:** `components/company.ts` and `components/siteData.ts` hold the registrations, codes, founder credentials, projects and milestones. An empty value is left off every page, so fill in the UEI, CAGE and NAICS codes there when they are known. Then print `/government/capability-statement` to PDF, save it in `public/` and link it from that page. Don't publish a street address.
 - **Site metadata:** set in `app/layout.tsx`. Each page also exports its own `metadata`. Keep titles under about 60 characters and descriptions under about 155, with the search term first, so search results show them whole. `components/JsonLd.tsx` outputs schema.org structured data on the home page and `/about`.
 - **Search engines:** when you add a page, add its path and date to `app/sitemap.ts`.
@@ -139,6 +142,7 @@ public/                 Static assets
   - Ink `#0B1F2A`: text and dark sections
   - Teal `#0E7C7B`: brand and accents
   - Coral `#F26C5A`: used sparingly for status labels
+  - Coral, yellow and purple are also topic colours on `/resources`, alongside teal: coral for AI scribes, teal for insurance rules, yellow for choosing and testing AI, purple for clinic staff rules. They are set in `components/resourceTopics.ts`, not in the Tailwind config
 - **Layout:** white navbar, dark home hero, light page banners, alternating white and light grey sections, dark call-to-action band and footer.
 - **Motion:** none beyond hover colours; animation is turned off for visitors whose device is set to reduce motion.
 
