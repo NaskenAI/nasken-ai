@@ -18,42 +18,44 @@ export type Topic = {
   mid: string;
 };
 
+// Teal and navy lead; coral and cream stay soft. Keep it that way: no bright
+// fills beyond these.
 export const topics: Record<TopicKey, Topic> = {
   scribes: {
     label: "AI scribes",
     dot: "#E84D38",
-    ground: "#F9B8AB",
+    ground: "#FCDDD6",
     onGround: "#4A140C",
-    pale: "#FDE6E0",
+    pale: "#FEF2EF",
     deep: "#902919",
-    mid: "#E84D38",
+    mid: "#F26C5A",
   },
   insurance: {
     label: "Insurance rules",
     dot: "#0E7C7B",
     ground: "#0A6968",
     onGround: "#FFFFFF",
-    pale: "#CFEDED",
+    pale: "#EAF7F7",
     deep: "#085554",
     mid: "#2FA5A4",
   },
   choosing: {
     label: "Choosing and testing AI",
-    dot: "#D9930D",
-    ground: "#F7C657",
-    onGround: "#3B2700",
-    pale: "#FDF0CC",
-    deep: "#704A00",
-    mid: "#D9930D",
+    dot: "#C08A2B",
+    ground: "#F8EFDC",
+    onGround: "#0B1F2A",
+    pale: "#FBF6EA",
+    deep: "#6B4A12",
+    mid: "#D3A550",
   },
   staff: {
     label: "Clinic staff rules",
-    dot: "#5B5FC7",
-    ground: "#4A4EA8",
+    dot: "#3F5C6B",
+    ground: "#28414E",
     onGround: "#FFFFFF",
-    pale: "#E4E5F8",
-    deep: "#35388A",
-    mid: "#7C80DB",
+    pale: "#EDF2F5",
+    deep: "#28414E",
+    mid: "#67828F",
   },
 };
 
@@ -78,6 +80,13 @@ const topicBySlug: Record<string, TopicKey> = {
   "chatgpt-patient-information": "staff",
   "clinic-ai-policy": "staff",
   "ai-policy-template-for-clinics": "staff",
+  // Projects, for the pictures on /projects and /rural-health.
+  "evidence-checker": "insurance",
+  "policy-to-rules": "insurance",
+  "payer-data-scorecard": "insurance",
+  "prior-authorization-metrics": "insurance",
+  "remote-patient-monitoring": "insurance",
+  interoperability: "insurance",
 };
 
 export const resourceSlug = (href: string) =>

@@ -5,6 +5,7 @@ import {
   buildProjects,
   howWeBuild,
   projectGroups,
+  projectPath,
   statusMeanings,
 } from "@/components/projectsData";
 import { pageMetadata } from "@/components/seo";
@@ -48,7 +49,15 @@ export default function ProjectsPage() {
                 className={`grid gap-5 md:grid-cols-2 ${items.length > 2 ? "lg:grid-cols-3" : ""}`}
               >
                 {items.map((p) => (
-                  <ProjectCard key={p.slug} project={p} showAudience />
+                  <ProjectCard
+                    key={p.slug}
+                    slug={p.slug}
+                    title={p.name}
+                    text={p.menuLine}
+                    audience={p.audience}
+                    statuses={p.statuses}
+                    links={[{ label: "See the project", href: projectPath(p.slug) }]}
+                  />
                 ))}
               </div>
             </Container>
@@ -91,18 +100,21 @@ export default function ProjectsPage() {
 
       <section className="bg-ink-50 py-16 md:py-20">
         <Container>
-          <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 rounded-xl border border-teal-100 bg-teal-50 p-7">
+          <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 rounded-2xl bg-teal-800 p-7 md:p-10">
             <div className="max-w-xl space-y-2">
-              <h2 className="font-display text-2xl font-extrabold tracking-tight text-ink">
+              <h2 className="font-display text-2xl font-extrabold tracking-tight text-white">
                 Help us test
               </h2>
-              <p className="text-base leading-relaxed text-ink-700">
+              <p className="text-base leading-relaxed text-teal-50">
                 We&apos;re looking for clinicians, utilization review nurses and payer data teams
                 to review made-up cases and tell us where we&apos;re wrong. Email us if
                 that&apos;s you.
               </p>
             </div>
-            <ButtonLink href={`mailto:${company.email}?subject=Help%20test%20a%20project`}>
+            <ButtonLink
+              href={`mailto:${company.email}?subject=Help%20test%20a%20project`}
+              variant="accent"
+            >
               Email us
             </ButtonLink>
           </div>

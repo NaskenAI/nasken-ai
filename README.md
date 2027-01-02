@@ -99,11 +99,14 @@ components/
   siteData.ts           Menu, industries, security practices, founder, projects, milestones, partner programs, resources, FAQs
   servicesData.ts       Services (with published flag)
   projectsData.ts       Projects we're building: status, copy and published flag
-  ProjectCard.tsx       Project card and status labels
+  ProjectCard.tsx       Project card with a picture, on /projects and /rural-health
+  ProjectTextCard.tsx   Project card without a picture (home page, related projects) and status labels
   ProjectExample.tsx    The made-up example on each project page
   demos/                The three demos. Logic and made-up data are plain functions, with tests in demos.test.ts
   ResourceHub.tsx       Search, filters and cards on /resources
-  ResourceCover.tsx     The picture on each resource card, drawn as inline SVG
+  ResourceCover.tsx     The picture on each resource and project card, drawn as inline SVG
+  PageArt.tsx           Pictures for the /about and /rural-health headers
+  IconTile.tsx          Small square with an icon, beside card headings
   resourceTopics.ts     Topics on /resources, their colours and which resource belongs to each
   JsonLd.tsx            Structured data for the home page and /about
   ui.tsx                Shared building blocks: buttons, links, section headers, split sections, call-to-action band
@@ -141,8 +144,10 @@ public/                 Static assets
 - **Colours** (defined in `tailwind.config.ts`):
   - Ink `#0B1F2A`: text and dark sections
   - Teal `#0E7C7B`: brand and accents
-  - Coral `#F26C5A`: used sparingly for status labels
-  - Coral, yellow and purple are also topic colours on `/resources`, alongside teal: coral for AI scribes, teal for insurance rules, yellow for choosing and testing AI, purple for clinic staff rules. They are set in `components/resourceTopics.ts`, not in the Tailwind config
+  - Coral `#F26C5A`: used sparingly, for status labels and small marks
+  - Teal and navy lead. Coral and cream stay soft, as backgrounds and small accents. No bright yellow or purple
+  - Topic colours for `/resources` are in `components/resourceTopics.ts`, not the Tailwind config: soft coral for AI scribes, teal for insurance rules, cream for choosing and testing AI, navy for clinic staff rules
+- **Pictures:** the pictures on resource and project cards are in `components/ResourceCover.tsx`, and the page header pictures are in `components/PageArt.tsx`. All are inline SVG.
 - **Layout:** white navbar, dark home hero, light page banners, alternating white and light grey sections, dark call-to-action band and footer.
 - **Motion:** none beyond hover colours; animation is turned off for visitors whose device is set to reduce motion.
 

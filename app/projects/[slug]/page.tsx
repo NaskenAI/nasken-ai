@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import CopyCode from "@/components/CopyCode";
 import { ProjectJsonLd } from "@/components/JsonLd";
 import PageHeader from "@/components/PageHeader";
-import ProjectCard, { StatusLabels } from "@/components/ProjectCard";
+import ProjectTextCard, { StatusLabels } from "@/components/ProjectTextCard";
 import ProjectExample from "@/components/ProjectExample";
 import { company } from "@/components/company";
 import MetricsDemo from "@/components/demos/MetricsDemo";
@@ -246,7 +246,7 @@ export default function ProjectPage({ params }: Props) {
                 />
                 <div className="grid gap-5 md:grid-cols-2">
                   {related.map((r) => (
-                    <ProjectCard key={r.slug} project={r} />
+                    <ProjectTextCard key={r.slug} project={r} />
                   ))}
                 </div>
                 {p.guide && (

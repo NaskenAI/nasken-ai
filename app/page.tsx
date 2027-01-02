@@ -1,7 +1,7 @@
 import Hero from "@/components/Hero";
 import { BusinessJsonLd } from "@/components/JsonLd";
 import TechStrip from "@/components/TechStrip";
-import ProjectCard from "@/components/ProjectCard";
+import ProjectTextCard from "@/components/ProjectTextCard";
 import { buildProjects, projectsMenu } from "@/components/projectsData";
 import { services } from "@/components/servicesData";
 import { articles, howWeWork, industries } from "@/components/siteData";
@@ -96,7 +96,7 @@ export default function HomePage() {
             {buildProjects
               .filter((p) => p.onHome)
               .map((p) => (
-                <ProjectCard key={p.slug} project={p} />
+                <ProjectTextCard key={p.slug} project={p} />
               ))}
           </div>
         </Container>

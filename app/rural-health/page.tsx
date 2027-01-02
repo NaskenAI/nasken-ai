@@ -1,4 +1,24 @@
 import type { Metadata } from "next";
+import {
+  ArrowLeftRight,
+  BookOpen,
+  Building2,
+  FileCheck2,
+  HeartHandshake,
+  Hospital,
+  Landmark,
+  Map as MapIcon,
+  ShieldCheck,
+  Stethoscope,
+  Video,
+  Wallet,
+  Wifi,
+} from "lucide-react";
+import IconTile from "@/components/IconTile";
+import { RuralScene } from "@/components/PageArt";
+import ProjectCard from "@/components/ProjectCard";
+import { Cover } from "@/components/ResourceCover";
+import { resourceSlug } from "@/components/resourceTopics";
 import { shareImage } from "@/components/seo";
 import PageHeader from "@/components/PageHeader";
 import { GuideTable, Sources, TextLink } from "@/components/guide";
@@ -6,11 +26,11 @@ import { articles, ruralCommitments, ruralHealth } from "@/components/siteData";
 import {
   ArrowLink,
   BulletList,
-  Chip,
   Container,
   CtaBand,
   SectionHeader,
   SmallLabel,
+  SmartLink,
 } from "@/components/ui";
 
 const { title, description } = ruralHealth.meta;
@@ -29,6 +49,41 @@ export const metadata: Metadata = {
   },
 };
 
+// Icons follow the order of the lists in siteData.ts.
+const audienceIcons = [Hospital, Building2, Stethoscope, HeartHandshake, Landmark];
+const helpIcons = [ArrowLeftRight, FileCheck2, ShieldCheck, MapIcon];
+const commitmentIcons = [Wallet, BookOpen, Landmark];
+const fundingIcons = [Wifi, Video];
+
+// The picture for each tool, by its title in siteData.ts.
+const workCovers: Record<string, string> = {
+  "Remote patient monitoring": "remote-patient-monitoring",
+  scribecheck: "scribecheck",
+  Interoperability: "interoperability",
+};
+
+// Key facts beside the program summary. They repeat the text in
+// ruralHealth.glance, so change both together.
+const programFacts = [
+  { big: "$50 billion", text: "over five federal fiscal years, 2026 to 2030" },
+  { big: "$100 million", text: "a year, at least, for every state" },
+  { big: "5% cap", text: "of a state's award, for replacing a certified EHR" },
+  { big: "Sept 30, 2027", text: "deadline to spend first-year funds" },
+];
+
+// Dates from ruralHealth.monitoringRules, so change both together.
+const monitoringDates = [
+  {
+    date: "January 1, 2027",
+    text: "New monitoring starts with a separately billable visit",
+  },
+  { date: "December 31, 2028", text: "Last day outside monitoring vendors are allowed" },
+  {
+    date: "January 1, 2029",
+    text: "Monitoring must be done by clinical staff the practice employs",
+  },
+];
+
 export default function RuralHealthPage() {
   const ruralGuides = ruralHealth.guides.hrefs.flatMap(
     (href) => articles.find((r) => r.href === href) ?? [],
@@ -43,6 +98,7 @@ export default function RuralHealthPage() {
         title={ruralHealth.title}
         description={ruralHealth.intro}
         links={ruralHealth.jumpLinks}
+        art={<RuralScene />}
       />
 
       {/* What we're working on */}
@@ -51,43 +107,30 @@ export default function RuralHealthPage() {
           <SectionHeader title={ruralHealth.work.title} />
           <div className="grid md:grid-cols-3 gap-5">
             {ruralHealth.work.items.map((item) => (
-              <div
+              <ProjectCard
                 key={item.title}
-                className="flex flex-col gap-3 rounded-xl border border-ink-100 bg-white p-7"
-              >
-                <div className="flex flex-wrap gap-2">
-                  {item.statuses.map((status) => (
-                    <Chip key={status} tone="status">{status}</Chip>
-                  ))}
-                </div>
-                <h3 className="text-[21px] font-bold text-ink">{item.title}</h3>
-                <p className="text-base text-ink-700 leading-relaxed">{item.text}</p>
-                {item.links && (
-                  <div className="mt-auto flex flex-col items-start">
-                    {item.links.map((l) => (
-                      <ArrowLink key={l.href} href={l.href}>
-                        {l.label}
-                      </ArrowLink>
-                    ))}
-                  </div>
-                )}
-              </div>
+                slug={workCovers[item.title] ?? ""}
+                title={item.title}
+                text={item.text}
+                statuses={item.statuses}
+                links={item.links}
+              />
             ))}
           </div>
         </Container>
       </section>
 
       {/* Who we work with */}
-      <section className="bg-ink-50 py-16 md:py-20">
-        <Container className="space-y-6">
-          <SectionHeader title={ruralHealth.audience.title} />
-          <ul className="flex flex-wrap gap-2.5">
-            {ruralHealth.audience.items.map((a) => (
-              <li
-                key={a}
-                className="rounded-3xl border border-ink-200 bg-white px-4 py-2.5 text-[15px] font-semibold text-ink"
-              >
-                {a}
+      <section className="bg-teal-800 py-14 text-white md:py-16">
+        <Container className="space-y-8">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight md:text-4xl">
+            {ruralHealth.audience.title}
+          </h2>
+          <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
+            {ruralHealth.audience.items.map((a, i) => (
+              <li key={a} className="flex items-center gap-4 lg:flex-col lg:items-start">
+                <IconTile icon={audienceIcons[i] ?? Hospital} onDark />
+                <span className="text-[17px] font-semibold leading-snug">{a}</span>
               </li>
             ))}
           </ul>
@@ -99,11 +142,12 @@ export default function RuralHealthPage() {
         <Container className="space-y-10">
           <SectionHeader title={ruralHealth.help.title} />
           <div className="grid md:grid-cols-2 gap-5">
-            {ruralHealth.help.items.map((h) => (
+            {ruralHealth.help.items.map((h, i) => (
               <div
                 key={h.title}
-                className="flex flex-col gap-3 rounded-xl border border-ink-100 bg-white p-7"
+                className="flex flex-col gap-3 rounded-2xl border border-ink-200 bg-white p-7"
               >
+                <IconTile icon={helpIcons[i] ?? MapIcon} />
                 <h3 className="text-[21px] font-bold text-ink">{h.title}</h3>
                 <p className="text-base text-ink-700 leading-relaxed">{h.text}</p>
                 <div className="mt-auto">
@@ -153,15 +197,16 @@ export default function RuralHealthPage() {
         <Container className="space-y-10">
           <SectionHeader title={ruralHealth.commitmentTitle} />
           <div className="grid md:grid-cols-3 gap-5">
-            {ruralCommitments.map((c) => (
-              <div
-                key={c.title}
-                className="flex flex-col gap-2 rounded-xl border border-ink-100 bg-white p-6"
-              >
-                <h3 className="text-[19px] font-bold text-ink">{c.title}</h3>
-                <p className="text-[15px] text-ink-500 leading-relaxed">{c.text}</p>
-              </div>
-            ))}
+            {ruralCommitments.map((c, i) => {
+              const Icon = commitmentIcons[i] ?? BookOpen;
+              return (
+                <div key={c.title} className="flex flex-col gap-3 rounded-2xl bg-teal-50 p-7">
+                  <Icon size={30} aria-hidden="true" className="text-teal-600" />
+                  <h3 className="text-xl font-bold text-ink">{c.title}</h3>
+                  <p className="text-base text-ink-700 leading-relaxed">{c.text}</p>
+                </div>
+              );
+            })}
           </div>
         </Container>
       </section>
@@ -171,10 +216,21 @@ export default function RuralHealthPage() {
         <section className="bg-ink-50 py-16 md:py-20">
           <Container className="space-y-8">
             <SectionHeader title={ruralHealth.guides.title} />
-            <ul className="grid md:grid-cols-2 gap-x-10 border-t border-ink-200">
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {ruralGuides.map((g) => (
-                <li key={g.href} className="border-b border-ink-200 py-3">
-                  <ArrowLink href={g.href}>{g.title}</ArrowLink>
+                <li
+                  key={g.href}
+                  className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white transition-shadow focus-within:shadow-lg hover:shadow-lg"
+                >
+                  <Cover slug={resourceSlug(g.href)} />
+                  <h3 className="p-5 text-[17px] font-bold leading-snug text-ink">
+                    <SmartLink
+                      href={g.href}
+                      className="after:absolute after:inset-0 after:rounded-2xl after:content-[''] group-hover:text-teal-700"
+                    >
+                      {g.title}
+                    </SmartLink>
+                  </h3>
                 </li>
               ))}
             </ul>
@@ -184,27 +240,49 @@ export default function RuralHealthPage() {
 
       {/* The program at a glance */}
       <section id="program" className="scroll-mt-24 py-16 md:py-20">
-        <Container className="space-y-6">
+        <Container className="space-y-8">
           <SectionHeader title={ruralHealth.glance.title} />
-          <div className="max-w-3xl space-y-5">
-            {ruralHealth.glance.groups.map((g) => (
-              <div key={g.title} className="space-y-2.5">
-                <h3 className="text-[19px] font-bold text-ink">{g.title}</h3>
-                <BulletList items={g.points} />
+          <div className="grid items-start gap-10 lg:grid-cols-[1fr_21rem] lg:gap-16">
+            <div className="max-w-3xl space-y-5">
+              {ruralHealth.glance.groups.map((g) => (
+                <div key={g.title} className="space-y-2.5">
+                  <h3 className="text-[19px] font-bold text-ink">{g.title}</h3>
+                  <BulletList items={g.points} />
+                </div>
+              ))}
+              <p className="text-base text-ink-700 leading-relaxed">
+                {ruralHealth.glance.text}
+              </p>
+              <div>
+                <h3 className="text-[19px] font-bold text-ink">
+                  {ruralHealth.glance.statePlans.title}
+                </h3>
+                <ul>
+                  {ruralHealth.glance.statePlans.links.map((l) => (
+                    <li key={l.href}>
+                      <ArrowLink href={l.href}>{l.label}</ArrowLink>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ))}
-            <p className="text-base text-ink-700 leading-relaxed">{ruralHealth.glance.text}</p>
-            <div>
-              <h3 className="text-[19px] font-bold text-ink">{ruralHealth.glance.statePlans.title}</h3>
-              <ul>
-                {ruralHealth.glance.statePlans.links.map((l) => (
-                  <li key={l.href}>
-                    <ArrowLink href={l.href}>{l.label}</ArrowLink>
-                  </li>
-                ))}
-              </ul>
+              <Sources
+                items={ruralHealth.glance.sources}
+                checked={ruralHealth.glance.checked}
+              />
             </div>
-            <Sources items={ruralHealth.glance.sources} checked={ruralHealth.glance.checked} />
+            <ul
+              aria-label="Key facts"
+              className="order-first grid gap-6 rounded-2xl bg-teal-50 p-7 sm:grid-cols-2 lg:order-none lg:grid-cols-1"
+            >
+              {programFacts.map((f) => (
+                <li key={f.big}>
+                  <p className="font-display text-3xl font-extrabold tracking-tight text-teal-700">
+                    {f.big}
+                  </p>
+                  <p className="text-base leading-snug text-ink-700">{f.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </Container>
       </section>
@@ -214,11 +292,12 @@ export default function RuralHealthPage() {
         <Container className="space-y-8">
           <SectionHeader title={ruralHealth.funding.title} intro={ruralHealth.funding.intro} />
           <div className="grid md:grid-cols-2 gap-5">
-            {ruralHealth.funding.items.map((f) => (
+            {ruralHealth.funding.items.map((f, i) => (
               <div
                 key={f.title}
-                className="flex flex-col gap-3 rounded-xl border border-ink-100 bg-white p-7"
+                className="flex flex-col gap-3 rounded-2xl border border-ink-200 bg-white p-7"
               >
+                <IconTile icon={fundingIcons[i] ?? Landmark} />
                 <h3 className="text-[21px] font-bold text-ink">{f.title}</h3>
                 <p className="text-base text-ink-700 leading-relaxed">{f.text}</p>
                 <div className="mt-auto flex flex-col items-start">
@@ -232,7 +311,9 @@ export default function RuralHealthPage() {
             ))}
           </div>
           <div className="space-y-2">
-            <p className="text-base text-ink-700 leading-relaxed">{ruralHealth.funding.text}</p>
+            <p className="text-base text-ink-700 leading-relaxed">
+              {ruralHealth.funding.text}
+            </p>
             <p className="text-sm text-ink-500">{ruralHealth.funding.checked}</p>
           </div>
         </Container>
@@ -245,13 +326,40 @@ export default function RuralHealthPage() {
             title={ruralHealth.monitoringRules.title}
             intro={ruralHealth.monitoringRules.intro}
           />
-          <div className="max-w-3xl space-y-5">
-            <BulletList items={ruralHealth.monitoringRules.points} />
-            <p className="text-sm text-ink-500 leading-relaxed">{ruralHealth.monitoringRules.note}</p>
-            <Sources
-              items={ruralHealth.monitoringRules.sources}
-              checked={ruralHealth.monitoringRules.checked}
-            />
+          <div className="grid items-start gap-10 lg:grid-cols-[1fr_21rem] lg:gap-16">
+            <div className="max-w-3xl space-y-5">
+              <BulletList items={ruralHealth.monitoringRules.points} />
+              <p className="text-sm text-ink-500 leading-relaxed">
+                {ruralHealth.monitoringRules.note}
+              </p>
+              <Sources
+                items={ruralHealth.monitoringRules.sources}
+                checked={ruralHealth.monitoringRules.checked}
+              />
+            </div>
+            <ol
+              aria-label="Dates to know"
+              className="order-first rounded-2xl bg-teal-50 p-7 lg:order-none"
+            >
+              {monitoringDates.map((m, i) => (
+                <li key={m.date} className="relative flex gap-4 pb-6 last:pb-0">
+                  {i < monitoringDates.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-0 left-[7px] top-6 w-0.5 bg-teal-200"
+                    />
+                  )}
+                  <span
+                    aria-hidden="true"
+                    className="mt-1.5 h-4 w-4 shrink-0 rounded-full bg-teal-500"
+                  />
+                  <div>
+                    <p className="text-lg font-bold text-ink">{m.date}</p>
+                    <p className="text-base leading-snug text-ink-700">{m.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </Container>
       </section>
@@ -272,10 +380,7 @@ export default function RuralHealthPage() {
         </Container>
       </section>
 
-      <CtaBand
-        title={ruralHealth.cta.title}
-        text={ruralHealth.cta.text}
-      />
+      <CtaBand title={ruralHealth.cta.title} text={ruralHealth.cta.text} />
     </>
   );
 }
