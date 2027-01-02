@@ -611,7 +611,7 @@ export const teamStatement =
 
 export const founder = {
   name: "Sandesh Gubbi Virupaksha",
-  // The name on LinkedIn, shown once on /about.
+  // The name on LinkedIn, and the one shown on /about.
   shortName: "Sandesh GV",
   role: "founder and CEO",
   // Used under every guide.

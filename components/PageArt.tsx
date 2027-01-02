@@ -76,26 +76,26 @@ const steps = [
 
 export function WorkSteps() {
   return (
-    <ol className="rounded-2xl bg-teal-800 p-8 text-white">
+    <ol className="rounded-2xl bg-teal-800 p-7 text-white">
       {steps.map((s, i) => (
-        <li key={s.big} className="relative flex gap-5 pb-7 last:pb-0">
+        <li key={s.big} className="relative flex gap-4 pb-5 last:pb-0">
           {i < steps.length - 1 && (
             <span
               aria-hidden="true"
-              className="absolute bottom-0 left-[9px] top-8 w-0.5 bg-teal-600"
+              className="absolute bottom-0 left-[7px] top-7 w-0.5 bg-teal-600"
             />
           )}
           <span
             aria-hidden="true"
-            className={`mt-2 h-5 w-5 shrink-0 rounded-full border-4 ${
+            className={`mt-1.5 h-4 w-4 shrink-0 rounded-full border-[3px] ${
               i === steps.length - 1
                 ? "border-white bg-white"
                 : "border-teal-300 bg-teal-800"
             }`}
           />
           <div>
-            <p className="font-display text-3xl font-extrabold tracking-tight">{s.big}</p>
-            <p className="text-[17px] text-teal-100">{s.text}</p>
+            <p className="font-display text-xl font-extrabold tracking-tight">{s.big}</p>
+            <p className="text-[15px] text-teal-100">{s.text}</p>
           </div>
         </li>
       ))}

@@ -10,7 +10,6 @@ import {
   LayoutGrid,
   Sparkles,
   Tag,
-  UserPlus,
   Users,
 } from "lucide-react";
 import IconTile from "@/components/IconTile";
@@ -24,7 +23,6 @@ import {
   credentials,
   founder,
   partnerPrograms,
-  teamStatement,
 } from "@/components/siteData";
 import { ArrowLink, Container, CtaBand, SectionHeader, SmartLink } from "@/components/ui";
 
@@ -81,7 +79,7 @@ export default function AboutPage() {
               {founder.photo ? (
                 <Image
                   src={founder.photo}
-                  alt={founder.name}
+                  alt={founder.shortName}
                   width={280}
                   height={350}
                   className="rounded-xl object-cover"
@@ -100,8 +98,7 @@ export default function AboutPage() {
               )}
               <div className="space-y-2">
                 <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight">
-                  {founder.name}{" "}
-                  <span className="whitespace-nowrap">({founder.shortName})</span>
+                  {founder.shortName}
                 </h2>
                 <p className="text-lg text-teal-100">Founder and CEO</p>
               </div>
@@ -141,28 +138,8 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* How we staff work */}
-      <section className="py-16 md:py-20">
-        <Container>
-          <div className="flex flex-col gap-5 rounded-2xl bg-teal-50 p-7 sm:flex-row sm:items-start md:p-9">
-            <span
-              aria-hidden="true"
-              className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white"
-            >
-              <UserPlus size={28} />
-            </span>
-            <div className="max-w-3xl space-y-2">
-              <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink">
-                How we staff work
-              </h2>
-              <p className="text-lg leading-relaxed text-ink-700">{teamStatement}</p>
-            </div>
-          </div>
-        </Container>
-      </section>
-
       {/* How we work */}
-      <section className="bg-ink-50 py-16 md:py-20">
+      <section className="py-16 md:py-20">
         <Container className="space-y-8">
           <SectionHeader title="How we work" />
           <ul className="grid gap-5 md:grid-cols-2">
