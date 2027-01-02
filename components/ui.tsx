@@ -77,7 +77,7 @@ export function ButtonLink({
   return (
     <SmartLink
       href={href}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors ${sizing} ${buttonStyles[variant]}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-lg py-2 text-center font-semibold transition-colors ${sizing} ${buttonStyles[variant]}`}
     >
       {children}
     </SmartLink>

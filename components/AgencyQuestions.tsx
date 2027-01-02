@@ -17,7 +17,7 @@ export default function AgencyQuestions({ tint = false }: { tint?: boolean }) {
         </dl>
         <div className="flex flex-wrap gap-x-8">
           <ArrowLink href="/security">Security and data</ArrowLink>
-          <ArrowLink href="/government">For government and prime contractors</ArrowLink>
+          <ArrowLink href="/government">For government and public health</ArrowLink>
         </div>
       </Container>
     </section>

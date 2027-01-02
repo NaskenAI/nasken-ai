@@ -270,7 +270,7 @@ function NavMenu({
         className={`absolute left-0 top-full bg-white shadow-lg ${
           wide
             ? "right-0 max-h-[calc(100vh-72px)] overflow-y-auto border-y border-ink-100"
-            : "min-w-[13rem] rounded-xl border border-ink-100 p-2"
+            : "w-max min-w-[13rem] rounded-xl border border-ink-100 p-2"
         }`}
       >
         {children(() => setOpen(false))}

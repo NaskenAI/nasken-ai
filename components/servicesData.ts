@@ -2,7 +2,7 @@
 //
 // Rules for this file:
 // - The services shown are for healthcare, public health and health insurers.
-//   Work outside healthcare is mentioned on /industries only.
+//   Work outside healthcare is mentioned on /who-we-work-with only.
 // - Describe what we can do and how it works. No clients, results, metrics,
 //   certifications or partner status that are not documented.
 // - Every published service needs a demo or existing work to link to.

@@ -45,7 +45,7 @@ export default function CapabilityStatementPage() {
   return (
     <Container className="py-12 print:max-w-none print:p-0">
       <div className="mb-8 print:hidden">
-        <ArrowLink href="/government">For government and prime contractors</ArrowLink>
+        <ArrowLink href="/government">Government and public health</ArrowLink>
       </div>
 
       <article className="space-y-7 rounded-xl border border-ink-100 bg-white p-7 text-[15px] leading-relaxed text-ink-700 md:p-10 print:space-y-4 print:border-0 print:p-0 print:text-[9.5pt] print:leading-snug">

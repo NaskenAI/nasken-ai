@@ -108,7 +108,7 @@ export default function HomePage() {
           <SectionHeader
             eyebrow="Who we work with"
             title="Providers, health tech companies and health insurers"
-            link={{ href: "/industries", label: "Industry details" }}
+            link={{ href: "/who-we-work-with", label: "More on who we work with" }}
           />
           <div className="grid md:grid-cols-3 gap-5">
             {industries.filter((i) => i.onHome !== false).map((i) => (
@@ -133,7 +133,7 @@ export default function HomePage() {
               that fits small teams, free guides and tools, and work under state rural
               health programs.
             </p>
-            <ArrowLink href="/rural-health">Our commitment to rural healthcare</ArrowLink>
+            <ArrowLink href="/government#rural-health">Our commitment to rural healthcare</ArrowLink>
           </div>
         </Container>
       </section>

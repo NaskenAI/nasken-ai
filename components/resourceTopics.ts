@@ -80,7 +80,7 @@ const topicBySlug: Record<string, TopicKey> = {
   "chatgpt-patient-information": "staff",
   "clinic-ai-policy": "staff",
   "ai-policy-template-for-clinics": "staff",
-  // Projects, for the pictures on /projects and /rural-health.
+  // Projects, for the pictures on /projects and /government.
   "evidence-checker": "insurance",
   "policy-to-rules": "insurance",
   "payer-data-scorecard": "insurance",

@@ -4,6 +4,16 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/industries",
+        destination: "/who-we-work-with",
+        permanent: true,
+      },
+      {
+        source: "/rural-health",
+        destination: "/government#rural-health",
+        permanent: true,
+      },
+      {
         source: "/training",
         destination: "/",
         permanent: true,

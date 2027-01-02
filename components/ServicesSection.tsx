@@ -40,7 +40,7 @@ export default function ServicesSection({
           <p className="max-w-3xl text-base text-ink-700 leading-relaxed">
             <strong className="text-ink">{rural.lead}</strong> {rural.text}
           </p>
-          <ArrowLink href="/rural-health">Our rural health work</ArrowLink>
+          <ArrowLink href="/government#rural-health">Our rural health work</ArrowLink>
         </div>
       </Container>
     </section>

@@ -50,7 +50,7 @@ export default function CustomerPage({ params }: Props) {
 
   return (
     <>
-      <PageHeader eyebrow="Who we help" title={c.title} description={c.intro} />
+      <PageHeader eyebrow="Who we work with" title={c.title} description={c.intro} />
 
       {/* Signs */}
       <section className="py-16 md:py-20">

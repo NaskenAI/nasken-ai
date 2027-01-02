@@ -52,21 +52,20 @@ The form collects name, email, company (optional) and message, nothing else. The
 | `/` | Hero, how we work, services, what we're building, who we work with, common questions, call to action |
 | `/projects` | Every project we're building, what the status labels mean, how we build |
 | `/projects/scribecheck`, `/projects/evidence-checker`, `/projects/policy-to-rules`, `/projects/payer-data-scorecard`, `/projects/prior-authorization-metrics` | One page per project, from `app/projects/[slug]/page.tsx`. The last three have a working demo on the page |
-| `/industries` | Healthcare providers, health tech companies, health insurers, and rural hospitals and clinics (with our rural commitments) |
+| `/who-we-work-with` | Healthcare providers, health tech companies, health insurers, and government and public health: common problems, typical first step, and a link to the page for each. `/industries` redirects here |
 | `/resources/ai-vendor-questions` | Guide to choosing an AI tool, with a free Excel scorecard |
 | `/resources/ai-pilot-plan` | Guide to planning an AI pilot, with a free Excel planner. The example figures on the page match the ones in the file |
 | `/for/health-insurers`, `/for/clinics-and-hospitals`, `/for/health-tech-companies` | A page for each type of customer: when to call, three starter projects, common questions. Text is in `components/customersData.ts` |
 | `/assessment` | The two-week assessment: what we look at, what you get, an example finding, who it suits |
 | `/services` | Service lines, ways to work with us, work delivered, questions agencies ask |
-| `/rural-health` | What we're building for rural hospitals and clinics and its status, our commitments, free guides, state rural health programs |
 | `/resources` | Guides, templates and tools, with a search box and topic, type and audience filters (`?topic=&type=&audience=&q=`). The full list shows without JavaScript |
 | `/resources/ai-inventory-template` | Guide and free Excel template for Massachusetts health insurers. The file is in `public/templates/` |
 | `/resources/cms-0057-f-deadlines` | Guide to the CMS prior authorization rule by plan type, with a free Excel checklist |
 | `/resources/ai-scribe-note-check` | Guide to reviewing AI scribe notes, with a free Excel review sheet |
 | `/resources/choose-healthcare-ai-consultant`, `/resources/chatgpt-patient-information`, `/resources/ai-scribe-patient-consent-massachusetts`, `/resources/ai-coverage-denials`, `/resources/clinic-ai-policy` | Question pages: one plain question each, with the short answer first and links to the official rules |
 | `/boston` | Healthcare AI consulting in Boston and Massachusetts, with the state and federal rules that apply |
-| `/about` | Company facts, partner programs, founder, how we staff and run work, milestones |
-| `/government` | Registrations, projects, credentials and contact details for government buyers and prime contractors |
+| `/about` | Company facts, partner programs, founder, how we work, milestones |
+| `/government` | Government, public health and rural health: what we do and who to contact, what we're building for rural hospitals and clinics and its status, our commitments, funding and Medicare rules in fold-out rows, questions, free guides, partner programs. `/rural-health` redirects to `#rural-health` |
 | `/government/capability-statement` | One-page capability statement that prints on US Letter. No PDF until the registration codes are in |
 | `/security` | How client data is handled. Other pages link here instead of repeating it |
 | `/accessibility`, `/ai-use` | Accessibility target and how to report a problem; how we use AI |
@@ -80,10 +79,10 @@ The form collects name, email, company (optional) and message, nothing else. The
 app/
   layout.tsx            Root layout: font, metadata, navbar, footer
   page.tsx              Home page
-  industries/page.tsx   Industries
+  who-we-work-with/page.tsx  Who we work with
   services/page.tsx     Services
   projects/             All projects, and one template for every project page
-  rural-health/page.tsx Rural health
+  government/           Government, public health and rural health; capability statement
   resources/page.tsx    Resources
   about/page.tsx        About
   contact/page.tsx      Contact
@@ -99,13 +98,14 @@ components/
   siteData.ts           Menu, industries, security practices, founder, projects, milestones, partner programs, resources, FAQs
   servicesData.ts       Services (with published flag)
   projectsData.ts       Projects we're building: status, copy and published flag
-  ProjectCard.tsx       Project card with a picture, on /projects and /rural-health
+  Accordion.tsx         Fold-out row (plain HTML, works without JavaScript), on /government
+  ProjectCard.tsx       Project card with a picture, on /projects and /government
   ProjectTextCard.tsx   Project card without a picture (home page, related projects) and status labels
   ProjectExample.tsx    The made-up example on each project page
   demos/                The three demos. Logic and made-up data are plain functions, with tests in demos.test.ts
   ResourceHub.tsx       Search, filters and cards on /resources
   ResourceCover.tsx     The picture on each resource and project card, drawn as inline SVG
-  PageArt.tsx           Pictures for the /about and /rural-health headers
+  PageArt.tsx           Pictures for the /about header and the rural health section of /government
   IconTile.tsx          Small square with an icon, beside card headings
   resourceTopics.ts     Topics on /resources, their colours and which resource belongs to each
   JsonLd.tsx            Structured data for the home page and /about

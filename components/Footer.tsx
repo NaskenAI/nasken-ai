@@ -27,7 +27,8 @@ export default function Footer() {
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 max-w-2xl">
             {navItems.flatMap((item) => ("children" in item ? item.children : { href: item.href, label: item.label })).map((item) => (
               <Link key={item.href} href={item.href} className={linkClass}>
-                {item.label}
+                {/* The menu calls this page "Overview", which says little on its own. */}
+                {item.href === "/who-we-work-with" ? "Who we work with" : item.label}
               </Link>
             ))}
             <Link href="/assessment" className={linkClass}>

@@ -982,7 +982,7 @@ const covers: Record<string, (t: Topic) => ReactNode> = {
     </>
   ),
 
-  // ---- Other tools on /rural-health ----
+  // ---- Other tools on /government ----
 
   "remote-patient-monitoring": (t) => {
     const readings = [128, 131, 127, 133, 130, 136, 141, 148];
