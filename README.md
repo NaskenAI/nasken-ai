@@ -143,10 +143,11 @@ public/                 Static assets
 - **Font:** Plus Jakarta Sans for headings and body text, stored in `assets/fonts/` and loaded with `next/font/local`, so builds don't depend on Google Fonts.
 - **Colours** (defined in `tailwind.config.ts`):
   - Ink `#0B1F2A`: text and dark sections
-  - Teal `#0E7C7B`: brand and accents
-  - Coral `#F26C5A`: used sparingly, for status labels and small marks
-  - Teal and navy lead. Coral and cream stay soft, as backgrounds and small accents. No bright yellow or purple
-  - Topic colours for `/resources` are in `components/resourceTopics.ts`, not the Tailwind config: soft coral for AI scribes, teal for insurance rules, cream for choosing and testing AI, navy for clinic staff rules
+  - Teal `#0E7C7B`: brand, accents and status labels
+  - Blue `#1F4E79` and its lighter shades: pictures and the AI scribes topic
+  - Sand `#D3A550`: the only warm colour, for errors, warnings, failed checks and small highlights. Say it in words too, such as "Fail", so the meaning never depends on colour
+  - Ink, teal and blue lead. No pink or red anywhere, including Tailwind's built-in `red`, `rose`, `pink` and `amber`
+  - Topic colours for `/resources` are in `components/resourceTopics.ts`, not the Tailwind config: blue for AI scribes, teal for insurance rules, sand for choosing and testing AI, navy for clinic staff rules
 - **Pictures:** the pictures on resource and project cards are in `components/ResourceCover.tsx`, and the page header pictures are in `components/PageArt.tsx`. All are inline SVG.
 - **Layout:** white navbar, dark home hero, light page banners, alternating white and light grey sections, dark call-to-action band and footer.
 - **Motion:** none beyond hover colours; animation is turned off for visitors whose device is set to reduce motion.

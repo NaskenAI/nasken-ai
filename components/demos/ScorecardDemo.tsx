@@ -111,8 +111,8 @@ export default function ScorecardDemo() {
         </div>
 
         <div className="min-w-0 space-y-5">
-          <Result>
-            <p className="text-lg font-bold text-ink">
+          <Result warn={found.length > 0}>
+            <p className={`text-lg font-bold ${found.length > 0 ? "text-sand-700" : "text-ink"}`}>
               {found.length === 0
                 ? `No problems found in ${card.insurer}'s data`
                 : `Found in ${card.insurer}'s data`}

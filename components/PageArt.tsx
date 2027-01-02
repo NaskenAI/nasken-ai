@@ -45,8 +45,8 @@ export function RuralScene() {
         strokeDasharray="1 8"
         strokeLinecap="round"
       />
-      <circle cx={136} cy={130} r={6} fill="#F26C5A" stroke="#fff" strokeWidth={2.5} />
-      <circle cx={347} cy={63} r={6} fill="#F26C5A" stroke="#fff" strokeWidth={2.5} />
+      <circle cx={136} cy={130} r={6} fill="#D3A550" stroke="#fff" strokeWidth={2.5} />
+      <circle cx={347} cy={63} r={6} fill="#D3A550" stroke="#fff" strokeWidth={2.5} />
       {/* Clinic */}
       <g transform="translate(74 148)">
         <path d="M-10 26 62-8l72 34z" fill="#28414E" />
@@ -89,7 +89,7 @@ export function WorkSteps() {
             aria-hidden="true"
             className={`mt-2 h-5 w-5 shrink-0 rounded-full border-4 ${
               i === steps.length - 1
-                ? "border-coral-300 bg-coral-300"
+                ? "border-white bg-white"
                 : "border-teal-300 bg-teal-800"
             }`}
           />

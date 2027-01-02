@@ -13,10 +13,11 @@ import {
 const edgeTests = runEdgeTests();
 
 function Verdict({ result, prefix }: { result: RuleResult; prefix?: string }) {
+  const warn = result.verdict !== "fits";
   return (
-    <Result>
+    <Result warn={warn}>
       {prefix && <p className="text-[15px] text-ink-600">{prefix}</p>}
-      <p className="text-lg font-bold text-ink">{result.title}</p>
+      <p className={`text-lg font-bold ${warn ? "text-sand-700" : "text-ink"}`}>{result.title}</p>
       {result.detail && <p className="text-base text-ink-700">{result.detail}</p>}
     </Result>
   );
@@ -136,7 +137,11 @@ export default function PolicyDemo() {
                   </th>
                   <td className="px-4 py-2.5">{verdictLabels[t.expected]}</td>
                   <td className="px-4 py-2.5">{verdictLabels[t.actual]}</td>
-                  <td className="px-4 py-2.5 font-semibold text-ink">
+                  <td
+                    className={`px-4 py-2.5 font-semibold ${
+                      t.actual === t.expected ? "text-ink" : "bg-sand-50 text-sand-700"
+                    }`}
+                  >
                     {t.actual === t.expected ? "Pass" : "Fail"}
                   </td>
                 </tr>

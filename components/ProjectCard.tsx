@@ -33,7 +33,7 @@ export default function ProjectCard({
           {statuses.map((s) => (
             <li
               key={s}
-              className="rounded-full bg-coral-50 px-2.5 py-1 text-[13px] font-semibold text-coral-700"
+              className="rounded-full bg-teal-50 px-2.5 py-1 text-[13px] font-semibold text-teal-700"
             >
               {s}
             </li>

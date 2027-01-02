@@ -194,7 +194,7 @@ function StatusTags({ statuses }: { statuses: string[] }) {
         <Fragment key={s}>
           {/* Keeps the words apart when the link is read out. */}
           <span className="sr-only">, </span>
-          <span className="whitespace-nowrap rounded-full bg-coral-50 px-2 py-0.5 text-xs font-semibold text-coral-700">
+          <span className="whitespace-nowrap rounded-full bg-teal-50 px-2 py-0.5 text-xs font-semibold text-teal-700">
             {s}
           </span>
         </Fragment>

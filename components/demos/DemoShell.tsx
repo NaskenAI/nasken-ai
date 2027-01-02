@@ -9,7 +9,7 @@ export function DemoShell({ children }: { children: ReactNode }) {
   return (
     <div className="space-y-8 rounded-2xl border border-ink-200 bg-white p-5 sm:p-8">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="rounded-full bg-coral-50 px-2.5 py-1 text-[13px] font-semibold text-coral-700">
+        <span className="rounded-full bg-teal-50 px-2.5 py-1 text-[13px] font-semibold text-teal-700">
           Early demo
         </span>
         <p className="text-[15px] text-ink-600">
@@ -88,10 +88,16 @@ export function Choices<T extends string>({
   );
 }
 
-// Results are read out by screen readers when they change.
-export function Result({ children }: { children: ReactNode }) {
+// Results are read out by screen readers when they change. `warn` marks a
+// failed check, a problem or a bad input. The words always say so too.
+export function Result({ warn = false, children }: { warn?: boolean; children: ReactNode }) {
   return (
-    <div role="status" className="rounded-xl border-l-4 border-teal-500 bg-ink-50 px-5 py-4">
+    <div
+      role="status"
+      className={`rounded-xl border-l-4 px-5 py-4 ${
+        warn ? "border-sand-400 bg-sand-50" : "border-teal-500 bg-ink-50"
+      }`}
+    >
       {children}
     </div>
   );

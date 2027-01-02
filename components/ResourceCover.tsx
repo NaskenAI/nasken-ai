@@ -168,27 +168,27 @@ function StateMap() {
     {
       label: "Everyone must agree or know",
       laws: everyoneStates,
-      fill: "#F26C5A",
-      color: "#300D08",
+      fill: "#1F4E79",
+      color: "#FFFFFF",
     },
     {
       label: "Depends, or unclear",
       laws: mixedStates,
-      fill: "#F9B8AB",
-      color: "#601B11",
+      fill: "#8FB6DA",
+      color: "#0B1F2A",
     },
     {
       label: "One person is enough",
       laws: onePersonStates,
       fill: "#FFFFFF",
-      color: "#902919",
+      color: "#1F4E79",
     },
   ];
   const s = 22;
   const gap = 2.5;
   return (
     <>
-      <rect width={W} height={H} fill="#FCE7E1" />
+      <rect width={W} height={H} fill="#DBE8F4" />
       {groups.map((g) =>
         g.laws.map(({ state }) => {
           const tile = tiles[state];
@@ -216,11 +216,11 @@ function StateMap() {
       {groups.map((g, i) => (
         <g key={g.label} transform={`translate(310 ${52 + i * 56})`}>
           <rect width={16} height={16} rx={4} fill={g.fill} />
-          <T x={22} y={13.5} size={17} weight={800} fill="#4A140C">
+          <T x={22} y={13.5} size={17} weight={800} fill="#0B1F2A">
             {g.laws.length}
           </T>
           {g.label.match(/.{1,13}(\s|$)/g)?.map((line, n) => (
-            <T key={line} x={0} y={31 + n * 13} size={11} weight={600} fill="#601B11">
+            <T key={line} x={0} y={31 + n * 13} size={11} weight={600} fill="#0B1F2A">
               {line.trim()}
             </T>
           ))}
@@ -281,7 +281,7 @@ const covers: Record<string, (t: Topic) => ReactNode> = {
         Yes, it is.
       </T>
       {[62, 112, 162].map((x, i) => (
-        <g key={x} fill={[t.mid, "#F9B8AB", "#0A6968"][i]}>
+        <g key={x} fill={[t.mid, "#A9C7E3", "#0A6968"][i]}>
           <circle cx={x} cy={176} r={15} />
           <path d={`M${x - 24} 240v-14a24 24 0 0 1 48 0v14z`} />
         </g>
@@ -305,18 +305,18 @@ const covers: Record<string, (t: Topic) => ReactNode> = {
         What the note says
       </T>
       <T x={28} y={140} size={16} weight={600} fill="#fff">
-        Ibuprofen 400 mg <tspan fill="#F9B8AB">twice daily</tspan>.
+        Ibuprofen 400 mg <tspan fill="#F3D89B">twice daily</tspan>.
       </T>
-      <rect x={28} y={168} width={344} height={46} rx={10} fill="#FCDDD6" />
+      <rect x={28} y={168} width={344} height={46} rx={10} fill="#F3E3C0" />
       <path
         d="M50 181l11 20H39z"
         fill="none"
-        stroke="#300D08"
+        stroke="#3B2700"
         strokeWidth={2.4}
         strokeLinejoin="round"
       />
-      <path d="M50 188v6" stroke="#300D08" strokeWidth={2.4} strokeLinecap="round" />
-      <T x={74} y={196} size={15} weight={800} fill="#300D08">
+      <path d="M50 188v6" stroke="#3B2700" strokeWidth={2.4} strokeLinecap="round" />
+      <T x={74} y={196} size={15} weight={800} fill="#3B2700">
         Changed fact: how often it&apos;s taken
       </T>
     </>
@@ -332,10 +332,10 @@ const covers: Record<string, (t: Topic) => ReactNode> = {
         { x: 268, label: "How serious" },
       ]}
       rows={[
-        ["Changed", "Medicines", "Could affect care", "#FCDDD6", "#902919"],
-        ["Left out", "Allergies", "Serious harm", "#F26C5A", "#300D08"],
-        ["Made up", "Examination", "Could affect care", "#FCDDD6", "#902919"],
-        ["Changed", "Symptoms", "Could affect care", "#FCDDD6", "#902919"],
+        ["Changed", "Medicines", "Could affect care", "#F3E3C0", "#6B4A12"],
+        ["Left out", "Allergies", "Serious harm", "#D3A550", "#0B1F2A"],
+        ["Made up", "Examination", "Could affect care", "#F3E3C0", "#6B4A12"],
+        ["Changed", "Symptoms", "Could affect care", "#F3E3C0", "#6B4A12"],
       ].map(([type, part, level, fill, color]) => (
         <g key={part}>
           <T x={44} y={24} weight={700}>
@@ -823,7 +823,7 @@ const covers: Record<string, (t: Topic) => ReactNode> = {
       {[50, 64, 78].map((y, i) => (
         <rect key={y} x={44} y={y} width={[96, 118, 84][i]} height={6} rx={3} fill="#E6EEF2" />
       ))}
-      <rect x={38} y={96} width={130} height={32} rx={6} fill="#FCDDD6" />
+      <rect x={38} y={96} width={130} height={32} rx={6} fill="#F3E3C0" />
       <T x={48} y={117} size={13.5} weight={700}>
         AHI: 15.0 / hour
       </T>
@@ -856,7 +856,7 @@ const covers: Record<string, (t: Topic) => ReactNode> = {
           <T x={14} y={23} size={13} weight={700} fill={c.ok ? "#fff" : ink}>
             {c.q}
           </T>
-          <T x={14} y={42} size={12.5} fill={c.ok ? "#CFEDED" : "#902919"}>
+          <T x={14} y={42} size={12.5} fill={c.ok ? "#CFEDED" : "#6B4A12"}>
             {c.a}
           </T>
         </g>
@@ -916,7 +916,7 @@ const covers: Record<string, (t: Topic) => ReactNode> = {
               y={189}
               size={13}
               weight={800}
-              fill={d.ok ? t.deep : "#FCDDD6"}
+              fill={d.ok ? t.deep : "#F3E3C0"}
               anchor="middle"
             >
               {d.ok ? "Yes" : "No"}
@@ -949,7 +949,7 @@ const covers: Record<string, (t: Topic) => ReactNode> = {
           <T x={240} y={24} size={14} fill={grey} anchor="middle">
             {a}
           </T>
-          <Pill x={314} y={8} w={40} fill="#FCDDD6" color="#902919">
+          <Pill x={314} y={8} w={40} fill="#F3E3C0" color="#6B4A12">
             {b}
           </Pill>
         </g>
@@ -1016,9 +1016,9 @@ const covers: Record<string, (t: Topic) => ReactNode> = {
             strokeWidth={3}
           />
         ))}
-        <circle cx={lastX} cy={lastY} r={9} fill="#F26C5A" stroke="#fff" strokeWidth={3} />
+        <circle cx={lastX} cy={lastY} r={9} fill="#D3A550" stroke="#fff" strokeWidth={3} />
         <rect x={214} y={66} width={118} height={32} rx={16} fill="#fff" />
-        <T x={273} y={87} size={13.5} weight={700} fill="#902919" anchor="middle">
+        <T x={273} y={87} size={13.5} weight={700} fill="#6B4A12" anchor="middle">
           May need a call
         </T>
       </>

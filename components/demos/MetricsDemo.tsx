@@ -93,7 +93,7 @@ export default function MetricsDemo() {
         </div>
 
         <div className="min-w-0 space-y-5">
-          <Result>
+          <Result warn={!chosen}>
             {chosen ? (
               <div className="space-y-3">
                 <div>
@@ -115,7 +115,7 @@ export default function MetricsDemo() {
                 <p className="text-[15px] text-ink-700">Total: {totalWords}</p>
               </div>
             ) : (
-              <p className="text-lg font-bold text-ink">
+              <p className="text-lg font-bold text-sand-700">
                 {problem ?? "These choices leave no requests to count."}
               </p>
             )}
@@ -184,9 +184,9 @@ export default function MetricsDemo() {
             />
           </Field>
         </div>
-        <Result>
+        <Result warn={"problem" in time}>
           {"problem" in time ? (
-            <p className="break-words text-lg font-bold text-ink">{time.problem}</p>
+            <p className="break-words text-lg font-bold text-sand-700">{time.problem}</p>
           ) : (
             <dl className="grid gap-3 sm:grid-cols-2">
               <div>

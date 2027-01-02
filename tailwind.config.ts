@@ -8,7 +8,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Medical AI palette: deep teal + warm coral accent
+        // Medical AI palette: deep teal and navy, with a soft sand accent
         ink: {
           DEFAULT: "#0B1F2A",
           50: "#F5F8FA",
@@ -36,18 +36,14 @@ const config: Config = {
           800: "#064140",
           900: "#042E2D",
         },
-        coral: {
-          DEFAULT: "#F26C5A",
-          50: "#FEF2EF",
-          100: "#FCDDD6",
-          200: "#F9B8AB",
-          300: "#F69280",
-          400: "#F26C5A",
-          500: "#E84D38",
-          600: "#C13721",
-          700: "#902919",
-          800: "#601B11",
-          900: "#300D08",
+        // The only warm color: notices and small highlights. No red or pink.
+        sand: {
+          DEFAULT: "#D3A550",
+          50: "#FBF6EA",
+          100: "#F8EFDC",
+          200: "#F3E3C0",
+          400: "#D3A550",
+          700: "#6B4A12",
         },
       },
       fontFamily: {

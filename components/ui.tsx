@@ -159,14 +159,14 @@ export function Chip({
   tone = "neutral",
 }: {
   children: ReactNode;
-  // "status" is for project and tool status labels, the only use of coral.
+  // "status" is for project and tool status labels.
   tone?: "accent" | "neutral" | "status";
 }) {
   return (
     <span
       className={`inline-flex items-center rounded-full px-2.5 py-1 text-[13px] font-semibold ${
         tone === "status"
-          ? "bg-coral-50 text-coral-700"
+          ? "bg-teal-50 text-teal-700"
           : tone === "accent"
           ? "bg-teal-50 text-teal-700"
           : "bg-white text-ink-500 ring-1 ring-inset ring-ink-200"

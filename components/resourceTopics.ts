@@ -18,17 +18,17 @@ export type Topic = {
   mid: string;
 };
 
-// Teal and navy lead; coral and cream stay soft. Keep it that way: no bright
-// fills beyond these.
+// Teal, navy and blue lead, with a little sand. No red or pink, and no bright
+// fills.
 export const topics: Record<TopicKey, Topic> = {
   scribes: {
     label: "AI scribes",
-    dot: "#E84D38",
-    ground: "#FCDDD6",
-    onGround: "#4A140C",
-    pale: "#FEF2EF",
-    deep: "#902919",
-    mid: "#F26C5A",
+    dot: "#3E7CB1",
+    ground: "#DBE8F4",
+    onGround: "#0B1F2A",
+    pale: "#EEF4FA",
+    deep: "#1F4E79",
+    mid: "#5B93C4",
   },
   insurance: {
     label: "Insurance rules",
